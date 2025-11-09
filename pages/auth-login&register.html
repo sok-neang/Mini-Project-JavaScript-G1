@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Signup</title>
+    <!-- ------- Bootstrap icon--------- -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- --------- Bootstrap main-------- -->
+    <link rel="stylesheet" href="../assets/css/bootstrap.css">
+    <!-- ---------- css style---------- -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body id="particles-js" class="position-relative">
+    <div class="container position-absolute">
+        <div class="card bg-transparent" id="card">
+            <!-- Login Form -->
+            <div class="form-box login-box bg-transparent">
+                <div class="d-flex justify-content-center align-items-center mb-5">
+                    <a href=""><img src="../assets/images/logo.png" width="50px" alt=""></a>
+                    <h2 class="ms-2 text-light">Blog</h2>
+                </div>
+                <form action="#" id="loginForm" method="POST" onsubmit="Login_Form(event)">
+                    <div class="input-box bg-transparent">
+                        <input class="bg-transparent" type="email" id="loginEmail" name="email" required>
+                        <label for="loginEmail">Email Address</label>
+                        <span class="icon"><i class="bi bi-envelope"></i></span>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" id="loginPassword" name="password" required>
+                        <label for="loginPassword">Password</label>
+                        <span class="icon"><i class="bi bi-lock"></i></span>
+                    </div>
+                    <button type="submit" class="btn btn-form" id="liveToastBtn">Login</button>
+                    <p class="switch letter-spacing text-light">Don't have an account? <a href="#" class="ps-1"
+                            id="signupLink">Sign Up</a></p>
+                </form>
+            </div>
+
+            <!-- ---- Register Form---- -->
+            <div class="form-box signup-box">
+                <div class="d-flex justify-content-center align-items-center mb-3">
+                    <a href=""><img src="../assets/images/logo.png" width="50px" alt=""></a>
+                    <h2 class="ms-2 text-light">Blog</h2>
+                </div>
+                <form action="#" id="singupForm" method="POST" onsubmit="Register_User(event)">
+                    <div class="input-box">
+                        <input type="text" id="firstName" name="firstName" required>
+                        <label for="firstName">First Name</label>
+                        <span class="icon"><i class="bi bi-person"></i></span>
+                    </div>
+                    <div class="input-box">
+                        <input type="text" id="lastName" name="lastName" required>
+                        <label for="lastName">Last Name</label>
+                        <span class="icon"><i class="bi bi-person"></i></span>
+                    </div>
+                    <div class="input-box">
+                        <input type="email" id="signupEmail" name="email" required>
+                        <label for="signupEmail">Email Address</label>
+                        <span class="icon"><i class="bi bi-envelope"></i></span>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" id="signupPassword" name="password" required>
+                        <label for="signupPassword">Password</label>
+                        <span class="icon"><i class="bi bi-lock"></i></span>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                        <label for="confirmPassword">Confirm Password</label>
+                        <span class="icon"><i class="bi bi-lock"></i></span>
+                    </div>
+                    <button type="submit" class="btn btn-form">Sign Up</button>
+                    <p class="switch letter-spacing text-light">Already have an account? <a href="#" id="loginLink">Login</a></p>
+                    <p id="result" class="text-danger"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- ---------toast-------------- -->
+    <section>
+        <div class="custom-toast-container">
+            <div id="liveToast" class="custom-toast">
+                <div class="toast-icon"></div>
+                <div class="toast-content">
+                    <strong class="toast-title">Login</strong>
+                    <span id="show_time" class="toast-time"></span>
+                    <p class="toast-message" id="toastBody"></p>
+                </div>
+                <button type="button" class="toast-close" onclick="hideToast()">✖</button>
+            </div>
+        </div>
+
+    </section>
+    <!-- ------------ Loading ------------- -->
+    <section>
+        <div id="loadingOverlay">
+            <div class="cube-loader">
+                <div class="cube"></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- -----toast script---- -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const toastTrigger = document.getElementById('liveToastBtn')
+        const toastLiveExample = document.getElementById('liveToast')
+        let toastBody = document.querySelector('#toastBody');
+        let showTime = document.getElementsByClassName('toast-time');
+
+
+        if (toastTrigger) {
+            const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample)
+            toastTrigger.addEventListener('click', () => {
+                toastBootstrap.show()
+            })
+        }
+    </script>
+
+    <script src="../assets/js/register.js"></script>
+    <script src="../assets/js/switch_page.js"></script>
+    <script src="../assets/js/login.js"></script>
+
+    <!---------- animation--------->
+    <script src="http://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="http://threejs.org/examples/js/libs/stats.min.js"></script>
+    <script src="../assets/vendor/animation.js"></script>
+
+</body>
+
+</html>
