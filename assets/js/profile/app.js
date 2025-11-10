@@ -1,3 +1,4 @@
+// -----> Profile Info in home page <-----
 let imgs = document.querySelectorAll('.profile');
 let adnim_name = document.querySelectorAll('.name');
 let anim_email = document.getElementById('email');
@@ -11,6 +12,7 @@ fetch(`http://blogs.csm.linkpc.net/api/v1/auth/profile`, {
 })
     .then(res => res.json())
     .then(data => {
+        // console.log(data);
         imgs.forEach(e =>{
             e.src = `${data.data.avatar}`;
         })
