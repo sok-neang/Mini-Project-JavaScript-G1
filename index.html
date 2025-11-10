@@ -38,21 +38,31 @@
                                 </li>
 
                                 <!-- My Articles -->
-                                <li class="menu-item" data-bs-toggle="dropdown">
-                                    <a href="#" class="menu-link">
+                                <li class="menu-item menu-item-dropdown">
+                                    <a href="#" class="menu-link" id="myArticlesDropdown">
                                         <i class="bi bi-stickies pe-2"></i>
                                         <div>My Articles</div>
-                                        <ul class="dropdown-menu">
-                                            <li><a class="dropdown-item" href="#">Action</a></li>
-                                            <li><a class="dropdown-item" href="#">Another action</a></li>
-                                            <li><a class="dropdown-item" href="#">Something else here</a></li>
-                                        </ul>
+                                        <i class="bi bi-chevron-down ms-auto dropdown-arrow"></i>
                                     </a>
+                                    <ul class="submenu">
+                                        <li>
+                                            <a href="pages/all-articles.html" class="submenu-link">
+                                                <i class="bi bi-list-ul me-2"></i>
+                                                All Articles
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="pages/create-article.html" class="submenu-link">
+                                                <i class="bi bi-plus-circle me-2"></i>
+                                                Create Article
+                                            </a>
+                                        </li>
+                                    </ul>
                                 </li>
 
                                 <!-- Categories -->
                                 <li class="menu-item">
-                                    <a href="#" class="menu-link">
+                                    <a href="pages/category.html" class="menu-link">
                                         <i class="bi bi-x-diamond pe-2"></i>
                                         <div>Category</div>
                                     </a>
@@ -149,10 +159,355 @@
                         </nav>
 
                         <!-- Content wrapper -->
-                        <div class="content-wrapper">
+                        <div class="content-wrapper mt-3">
                             <!-- Content -->
-                            <div>
+                            <div id="mainContent">
+                                <!-- Dashboard Content (Default) -->
+                                <div id="dashboard-content" class="content-section active">
+                                    <div class="card shadow-sm border-0">
+                                        <div class="card-header bg-white border-bottom py-3">
+                                            <div>
+                                                <h4 class="mb-1">All Articles</h4>
+                                                <p class="text-muted small mb-0">Browse all published articles</p>
+                                            </div>
+                                        </div>
+                                        <div class="card-body p-4">
+                                            <!-- Articles Grid -->
+                                            <div class="row g-3">
+                                                <!-- Article Card 1 -->
+                                                <div class="col-md-3">
+                                                    <div class="article-card">
+                                                        <div class="article-card-img">
+                                                            <img src="assets/images/logo.png" alt="Article"
+                                                                class="img-fluid">
+                                                            <span
+                                                                class="article-badge badge bg-primary-custom">Barca</span>
+                                                        </div>
+                                                        <div class="article-card-body">
+                                                            <h6 class="article-card-title">aaaa</h6>
+                                                            <p class="article-card-date">
+                                                                <i class="bi bi-calendar3 me-1"></i>
+                                                                <small>10 Nov 2025, 1:53 PM</small>
+                                                            </p>
+                                                            <a href="#" class="btn btn-outline-primary btn-sm w-100">
+                                                                <i class="bi bi-eye me-1"></i>View Article
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
 
+                                                <!-- Article Card 2 -->
+                                                <div class="col-md-3">
+                                                    <div class="article-card">
+                                                        <div class="article-card-img">
+                                                            <img src="assets/images/logo.png" alt="Article"
+                                                                class="img-fluid">
+                                                            <span
+                                                                class="article-badge badge bg-primary-custom">Technology</span>
+                                                        </div>
+                                                        <div class="article-card-body">
+                                                            <h6 class="article-card-title">Web Development Tips</h6>
+                                                            <p class="article-card-date">
+                                                                <i class="bi bi-calendar3 me-1"></i>
+                                                                <small>09 Nov 2025, 3:20 PM</small>
+                                                            </p>
+                                                            <a href="#" class="btn btn-outline-primary btn-sm w-100">
+                                                                <i class="bi bi-eye me-1"></i>View Article
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Article Card 3 -->
+                                                <div class="col-md-3">
+                                                    <div class="article-card">
+                                                        <div class="article-card-img">
+                                                            <img src="assets/images/logo.png" alt="Article"
+                                                                class="img-fluid">
+                                                            <span
+                                                                class="article-badge badge bg-primary-custom">Sport</span>
+                                                        </div>
+                                                        <div class="article-card-body">
+                                                            <h6 class="article-card-title">Latest Football News</h6>
+                                                            <p class="article-card-date">
+                                                                <i class="bi bi-calendar3 me-1"></i>
+                                                                <small>08 Nov 2025, 10:15 AM</small>
+                                                            </p>
+                                                            <a href="#" class="btn btn-outline-primary btn-sm w-100">
+                                                                <i class="bi bi-eye me-1"></i>View Article
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Article Card 4 -->
+                                                <div class="col-md-3">
+                                                    <div class="article-card">
+                                                        <div class="article-card-img">
+                                                            <img src="assets/images/logo.png" alt="Article"
+                                                                class="img-fluid">
+                                                            <span
+                                                                class="article-badge badge bg-primary-custom">News</span>
+                                                        </div>
+                                                        <div class="article-card-body">
+                                                            <h6 class="article-card-title">Breaking News Today</h6>
+                                                            <p class="article-card-date">
+                                                                <i class="bi bi-calendar3 me-1"></i>
+                                                                <small>07 Nov 2025, 5:45 PM</small>
+                                                            </p>
+                                                            <a href="#" class="btn btn-outline-primary btn-sm w-100">
+                                                                <i class="bi bi-eye me-1"></i>View Article
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Article Card 5 -->
+                                                <div class="col-md-3">
+                                                    <div class="article-card">
+                                                        <div class="article-card-img">
+                                                            <img src="assets/images/logo.png" alt="Article"
+                                                                class="img-fluid">
+                                                            <span
+                                                                class="article-badge badge bg-primary-custom">Education</span>
+                                                        </div>
+                                                        <div class="article-card-body">
+                                                            <h6 class="article-card-title">Learning Programming</h6>
+                                                            <p class="article-card-date">
+                                                                <i class="bi bi-calendar3 me-1"></i>
+                                                                <small>06 Nov 2025, 2:30 PM</small>
+                                                            </p>
+                                                            <a href="#" class="btn btn-outline-primary btn-sm w-100">
+                                                                <i class="bi bi-eye me-1"></i>View Article
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Article Card 6 -->
+                                                <div class="col-md-3">
+                                                    <div class="article-card">
+                                                        <div class="article-card-img">
+                                                            <img src="assets/images/logo.png" alt="Article"
+                                                                class="img-fluid">
+                                                            <span
+                                                                class="article-badge badge bg-primary-custom">Business</span>
+                                                        </div>
+                                                        <div class="article-card-body">
+                                                            <h6 class="article-card-title">Startup Success Stories</h6>
+                                                            <p class="article-card-date">
+                                                                <i class="bi bi-calendar3 me-1"></i>
+                                                                <small>05 Nov 2025, 9:00 AM</small>
+                                                            </p>
+                                                            <a href="#" class="btn btn-outline-primary btn-sm w-100">
+                                                                <i class="bi bi-eye me-1"></i>View Article
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Article Card 7 -->
+                                                <div class="col-md-3">
+                                                    <div class="article-card">
+                                                        <div class="article-card-img">
+                                                            <img src="assets/images/logo.png" alt="Article"
+                                                                class="img-fluid">
+                                                            <span
+                                                                class="article-badge badge bg-primary-custom">Health</span>
+                                                        </div>
+                                                        <div class="article-card-body">
+                                                            <h6 class="article-card-title">Healthy Living Tips</h6>
+                                                            <p class="article-card-date">
+                                                                <i class="bi bi-calendar3 me-1"></i>
+                                                                <small>04 Nov 2025, 11:20 AM</small>
+                                                            </p>
+                                                            <a href="#" class="btn btn-outline-primary btn-sm w-100">
+                                                                <i class="bi bi-eye me-1"></i>View Article
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Article Card 8 -->
+                                                <div class="col-md-3">
+                                                    <div class="article-card">
+                                                        <div class="article-card-img">
+                                                            <img src="assets/images/logo.png" alt="Article"
+                                                                class="img-fluid">
+                                                            <span
+                                                                class="article-badge badge bg-primary-custom">Entertainment</span>
+                                                        </div>
+                                                        <div class="article-card-body">
+                                                            <h6 class="article-card-title">Movie Reviews 2025</h6>
+                                                            <p class="article-card-date">
+                                                                <i class="bi bi-calendar3 me-1"></i>
+                                                                <small>03 Nov 2025, 7:15 PM</small>
+                                                            </p>
+                                                            <a href="#" class="btn btn-outline-primary btn-sm w-100">
+                                                                <i class="bi bi-eye me-1"></i>View Article
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pagination Info -->
+                                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                                <small class="text-muted">Showing 1 to 8 of 8 entries</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- All Articles Content -->
+                                <div id="all-articles-content" class="content-section">
+                                    <div class="card shadow-sm border-0">
+                                        <div class="card-header bg-white border-bottom py-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <h4 class="mb-1">My Articles</h4>
+                                                    <p class="text-muted small mb-0">Create and manage your articles</p>
+                                                </div>
+                                                <button class="btn btn-primary-custom" id="switchToCreateBtn">
+                                                    <i class="bi bi-plus-circle me-2"></i>Create Article
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <!-- Search Bar -->
+                                            <div class="mb-3">
+                                                <div class="search-box">
+                                                    <i class="bi bi-search"></i>
+                                                    <input type="search" class="form-control"
+                                                        placeholder="Search article...">
+                                                </div>
+                                            </div>
+
+                                            <!-- Articles Table -->
+                                            <div class="table-responsive">
+                                                <table class="table table-hover articles-table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Thumbnail</th>
+                                                            <th>Title</th>
+                                                            <th>Category</th>
+                                                            <th>Created At</th>
+                                                            <th>Actions</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>
+                                                                <div class="article-thumbnail">
+                                                                    <img src="assets/images/logo.png" alt="Thumbnail"
+                                                                        class="img-fluid rounded">
+                                                                </div>
+                                                            </td>
+                                                            <td class="fw-medium">aaaa</td>
+                                                            <td><span class="badge bg-primary-custom">Barca</span></td>
+                                                            <td class="text-muted small">10 Nov 2025, 1:53 PM</td>
+                                                            <td>
+                                                                <div class="action-buttons">
+                                                                    <button class="btn btn-sm btn-outline-primary"
+                                                                        title="Edit">
+                                                                        <i class="bi bi-pencil"></i>
+                                                                    </button>
+                                                                    <button class="btn btn-sm btn-outline-danger"
+                                                                        title="Delete">
+                                                                        <i class="bi bi-trash"></i>
+                                                                    </button>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+
+                                            <!-- Pagination Info -->
+                                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                                <small class="text-muted">Showing 1 to 1 of 1 entries</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Create Article Content -->
+                                <div id="create-article-content" class="content-section">
+                                    <div class="card shadow-sm border-0">
+                                        <div class="card-header bg-white border-bottom py-3">
+                                            <div>
+                                                <h4 class="mb-1">Create Article</h4>
+                                                <p class="text-muted small mb-0">Compose a new article and publish it to
+                                                    your platform.</p>
+                                            </div>
+                                        </div>
+                                        <div class="card-body p-4">
+                                            <form class="create-article-form">
+                                                <!-- Title -->
+                                                <div class="mb-4">
+                                                    <label for="articleTitle" class="form-label fw-semibold">
+                                                        Title <span class="text-danger">*</span>
+                                                    </label>
+                                                    <input type="text" class="form-control form-control-custom"
+                                                        id="articleTitle" placeholder="Title of the article" required>
+                                                </div>
+
+                                                <!-- Category -->
+                                                <div class="mb-4">
+                                                    <label for="articleCategory" class="form-label fw-semibold">
+                                                        Category <span class="text-danger">*</span>
+                                                    </label>
+                                                    <select class="form-select form-control-custom" id="articleCategory"
+                                                        required>
+                                                        <option value="" selected disabled>Select a category</option>
+                                                        <option value="technology">Technology</option>
+                                                        <option value="sports">Sports</option>
+                                                        <option value="business">Business</option>
+                                                        <option value="entertainment">Entertainment</option>
+                                                        <option value="health">Health</option>
+                                                    </select>
+                                                </div>
+
+                                                <!-- Thumbnail -->
+                                                <div class="mb-4">
+                                                    <label for="articleThumbnail" class="form-label fw-semibold">
+                                                        Thumbnail <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="thumbnail-upload">
+                                                        <input type="file" class="form-control form-control-custom"
+                                                            id="articleThumbnail" accept="image/*" required>
+                                                        <div class="thumbnail-preview mt-2" id="thumbnailPreview">
+                                                            <img src="" alt="Preview" class="img-fluid rounded d-none"
+                                                                id="previewImage">
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Content -->
+                                                <div class="mb-4">
+                                                    <label for="articleContent" class="form-label fw-semibold">
+                                                        Content <span class="text-danger">*</span>
+                                                    </label>
+                                                    <textarea class="form-control form-control-custom"
+                                                        id="articleContent" rows="8"
+                                                        placeholder="Write your article content here..."
+                                                        required></textarea>
+                                                </div>
+
+                                                <!-- Action Buttons -->
+                                                <div class="d-flex gap-2 mt-4">
+                                                    <button type="button" class="btn btn-outline-secondary flex-fill"
+                                                        id="backToArticlesBtn">
+                                                        <i class="bi bi-arrow-left me-2"></i>Back to Articles
+                                                    </button>
+                                                    <button type="submit" class="btn btn-primary-custom flex-fill">
+                                                        <i class="bi bi-send me-2"></i>Publish Now
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
                             <!-- Footer -->
@@ -171,6 +526,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../assets/js/app.js"></script>
     <script src="../assets/js/logout.js"></script>
+    <script src="../assets/js/articles.js"></script>
 </body>
 
 </html>
