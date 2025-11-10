@@ -38,10 +38,15 @@
                                 </li>
 
                                 <!-- My Articles -->
-                                <li class="menu-item">
+                                <li class="menu-item" data-bs-toggle="dropdown">
                                     <a href="#" class="menu-link">
                                         <i class="bi bi-stickies pe-2"></i>
                                         <div>My Articles</div>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">Action</a></li>
+                                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                        </ul>
                                     </a>
                                 </li>
 
@@ -80,8 +85,8 @@
                                             </a>
                                         </div>
                                         <div class="dropdown position-relative">
-                                            <a class="d-flex align-items-center gap-2 text-decoration-none user-profile" href="#"
-                                                data-bs-toggle="dropdown">
+                                            <a class="d-flex align-items-center gap-2 text-decoration-none user-profile"
+                                                href="#" data-bs-toggle="dropdown">
                                                 <img id="profile" class="rounded-circle profile" width="30" height="30">
                                                 <div class="d-flex flex-column lh-1">
                                                     <span id="name" class=" name"></span>
@@ -130,7 +135,7 @@
 
                                                 <li>
                                                     <a class="dropdown-item logout d-flex align-items-center gap-3 py-2 text-danger"
-                                                        href="#" >
+                                                        href="#">
                                                         <i class="bi bi-box-arrow-right fs-5"></i>
                                                         Log Out
                                                     </a>

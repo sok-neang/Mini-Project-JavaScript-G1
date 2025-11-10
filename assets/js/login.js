@@ -24,12 +24,16 @@ function Login_Form(event) {
     })
         .then(res => res.json())
         .then(data => {
-                toastBody.innerHTML = data.message;
                 showTime.innerHTML = time + " sec";
+                console.log(data.result);
                 // toast_icon.innerHTML.classList.add('toast-success');
                 localStorage.setItem('token',data.data.token);
-                location.href = 'home.html';
-                
+                if(data.result){
+                    location.href = '../index.html';
+                }
+                else {
+                    toastBody.innerHTML = data.message;
+                }
                 document.getElementById("loginForm").reset();
         })
         .catch(err =>{

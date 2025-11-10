@@ -75,7 +75,7 @@
 
 }
 
-/* =========== Global Style =========== */
+/* =========== Start Global Style =========== */
 
 body{
   font-family: var(--font-main);
@@ -111,8 +111,6 @@ a{
   background-color: var(--bg-card);
   border: none;
 }
-
-/* ======================================= */
 
 #particles-js {
   height: 100vh;
@@ -155,27 +153,6 @@ a{
   padding: 40px;
 }
 
-.login-box {
-  transform: rotateY(0deg);
-}
-
-.signup-box {
-  transform: rotateY(180deg);
-}
-
-.profile-box {
-  transform: rotateY(0deg);
-
-}
-
-.edit-profile-box {
-  transform: rotateY(180deg);
-}
-
-.card.flipped {
-  transform: rotateY(180deg);
-}
-
 .input-box {
   background-color: transparent;
   position: relative;
@@ -210,13 +187,6 @@ a{
   color: rgb(106, 40, 221);
 }
 
-.icon {
-  position: absolute;
-  right: 0;
-  top: 10px;
-}
-
-/* Buttons */
 .btn-form {
   width: 100%;
   padding: 10px;
@@ -231,6 +201,34 @@ a{
 
 .btn-form:hover {
   transform: scale(1.05);
+}
+
+/* =========== End Global Style =========== */
+
+.login-box {
+  transform: rotateY(0deg);
+}
+
+.signup-box {
+  transform: rotateY(180deg);
+}
+
+.profile-box {
+  transform: rotateY(0deg);
+}
+
+.edit-profile-box {
+  transform: rotateY(180deg);
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.icon {
+  position: absolute;
+  right: 0;
+  top: 10px;
 }
 
 .switch {
