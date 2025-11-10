@@ -24,12 +24,12 @@
                 </div>
                 <form action="#" id="loginForm" method="POST" onsubmit="Login_Form(event)">
                     <div class="input-box bg-transparent">
-                        <input class="bg-transparent" type="email" id="loginEmail" name="email" required>
+                        <input class="bg-transparent" type="email" id="loginEmail" name="email" placeholder=" ">
                         <label for="loginEmail">Email Address</label>
                         <span class="icon"><i class="bi bi-envelope"></i></span>
                     </div>
                     <div class="input-box">
-                        <input type="password" id="loginPassword" name="password" required>
+                        <input type="password" id="loginPassword" name="password" placeholder=" ">
                         <label for="loginPassword">Password</label>
                         <span class="icon"><i class="bi bi-lock"></i></span>
                     </div>
@@ -47,33 +47,37 @@
                 </div>
                 <form action="#" id="singupForm" method="POST" onsubmit="Register_User(event)">
                     <div class="input-box">
-                        <input type="text" id="firstName" name="firstName" required>
+                        <input type="text" id="firstName" name="firstName" placeholder=" ">
                         <label for="firstName">First Name</label>
                         <span class="icon"><i class="bi bi-person"></i></span>
                     </div>
+                    <p id="validate-fisrtName"></p>
                     <div class="input-box">
-                        <input type="text" id="lastName" name="lastName" required>
+                        <input type="text" id="lastName" name="lastName" placeholder=" ">
                         <label for="lastName">Last Name</label>
                         <span class="icon"><i class="bi bi-person"></i></span>
                     </div>
+                    <p id="validate-LastName"></p>
                     <div class="input-box">
-                        <input type="email" id="signupEmail" name="email" required>
+                        <input type="email" id="signupEmail" name="email" placeholder=" ">
                         <label for="signupEmail">Email Address</label>
                         <span class="icon"><i class="bi bi-envelope"></i></span>
                     </div>
+                    <p id="validate-Email"></p>
                     <div class="input-box">
-                        <input type="password" id="signupPassword" name="password" required>
+                        <input type="password" id="signupPassword" name="password" placeholder=" ">
                         <label for="signupPassword">Password</label>
                         <span class="icon"><i class="bi bi-lock"></i></span>
                     </div>
+                    <p id="validate-Password"></p>
                     <div class="input-box">
-                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder=" ">
                         <label for="confirmPassword">Confirm Password</label>
                         <span class="icon"><i class="bi bi-lock"></i></span>
                     </div>
+                    <p id="validate-conPassword"></p>
                     <button type="submit" class="btn btn-form">Sign Up</button>
                     <p class="switch letter-spacing text-light">Already have an account? <a href="#" id="loginLink">Login</a></p>
-                    <p id="result" class="text-danger"></p>
                 </form>
             </div>
         </div>

@@ -15,7 +15,7 @@ document.querySelector('.logout').addEventListener('click', function(event) {
     .then(data => {
         console.log("Logged out:", data);
         localStorage.clear();
-        window.location.href = "login.html";
+        location.href = "/login.html";
     })
     .catch(err => {
         console.error("Logout error:", err);

@@ -3,6 +3,7 @@ const BASE_URL = "http://blogs.csm.linkpc.net/api/v1";
 let email = document.getElementById('loginEmail');
 let password = document.getElementById('loginPassword');
 let toast_icon = document.getElementsByClassName('toast-icon');
+
 function Login_Form(event) {
     event.preventDefault();
     loadingOverlay.style.display = "flex";
@@ -26,10 +27,8 @@ function Login_Form(event) {
         .then(data => {
                 toastBody.innerHTML = data.message;
                 showTime.innerHTML = time + " sec";
-                // toast_icon.innerHTML.classList.add('toast-success');
                 localStorage.setItem('token',data.data.token);
                 location.href = 'home.html';
-                
                 document.getElementById("loginForm").reset();
         })
         .catch(err =>{

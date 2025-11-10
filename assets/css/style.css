@@ -203,8 +203,8 @@ a{
   transition: 0.3s;
 }
 
-.input-box input:focus ~ label,
-.input-box input:valid ~ label {
+.input-box input:not(:placeholder-shown) + label,
+.input-box input:focus + label {
   top: -20px;
   font-size: 12px;
   color: rgb(106, 40, 221);
