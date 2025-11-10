@@ -1,4 +1,3 @@
-
 const BASE_URL = "http://blogs.csm.linkpc.net/api/v1";
 let email = document.getElementById('loginEmail');
 let password = document.getElementById('loginPassword');
@@ -24,6 +23,7 @@ function Login_Form(event) {
     })
         .then(res => res.json())
         .then(data => {
+            console.log(data)
                 showTime.innerHTML = time + " sec";
                 console.log(data.result);
                 // toast_icon.innerHTML.classList.add('toast-success');
