@@ -24,6 +24,7 @@ function Login_Form(event) {
     })
         .then(res => res.json())
         .then(data => {
+            console.log(data)
                 showTime.innerHTML = time + " sec";
                 console.log(data.result);
                 // toast_icon.innerHTML.classList.add('toast-success');
