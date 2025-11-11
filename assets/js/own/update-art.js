@@ -5,6 +5,10 @@ let myToken = localStorage.getItem("token");
 let articleTitle = document.getElementById("articleTitle");
 let articleContent = document.getElementById("articleContent");
 let articleCategory = document.getElementById("articleCategory");
+let checkGateg = document.getElementById("checkGateg");
+
+let haveCateg = null;
+console.log(checkGateg);
 
 function getAllArt() {
   fetch(`${BASE_URL}/articles/${idArt}`, {
@@ -16,12 +20,19 @@ function getAllArt() {
   })
     .then((res) => res.json())
     .then((data) => {
-      console.log(data);
-      console.log();
+      if (data.data.category == null) {
+        articleCategory.options[0].text = "Please select category";
+      } else {
+        articleCategory.options[0].text = data.data.category.name;
+        articleCategory.options[0].value = data.data.category.id;
+        console.log(data.data.category.name);
+        haveCateg = data.data.category.name;
+      }
       articleTitle.value = data.data.title;
-      articleContent.value = data.data.content  ;
-    })
+      articleContent.value = data.data.content;
+    });
 }
+console.log(haveCateg);
 getAllArt();
 function getAllCateg() {
   fetch(`${BASE_URL}/categories`, {

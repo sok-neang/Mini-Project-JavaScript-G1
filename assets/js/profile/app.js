@@ -12,7 +12,6 @@ fetch(`http://blogs.csm.linkpc.net/api/v1/auth/profile`, {
 })
     .then(res => res.json())
     .then(data => {
-        // console.log(data);
         imgs.forEach(e =>{
             e.src = `${data.data.avatar}`;
         })
