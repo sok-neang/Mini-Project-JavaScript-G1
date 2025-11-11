@@ -1,118 +1,167 @@
-// Article Management JavaScript
 
-document.addEventListener('DOMContentLoaded', function () {
-    // Sidebar Dropdown Toggle
-    const myArticlesDropdown = document.getElementById('myArticlesDropdown');
-    if (myArticlesDropdown) {
-        myArticlesDropdown.addEventListener('click', function (e) {
+// API Configuration
+const API_BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
+
+// Wait for page to load
+window.onload = function () {
+
+    // 1. Toggle dropdown menu in sidebar
+    const dropdown = document.getElementById('myArticlesDropdown');
+    if (dropdown) {
+        dropdown.onclick = (e) => {
             e.preventDefault();
-            const parentLi = this.closest('.menu-item-dropdown');
-            parentLi.classList.toggle('open');
-        });
+            dropdown.closest('.menu-item-dropdown').classList.toggle('open');
+        };
     }
 
-    // Thumbnail Preview Functionality
-    const thumbnailInput = document.getElementById('articleThumbnail');
-    const previewImage = document.getElementById('previewImage');
+    // 2. Show image preview when file selected
+    const imageInput = document.getElementById('articleThumbnail');
+    const preview = document.getElementById('previewImage');
 
-    if (thumbnailInput) {
-        thumbnailInput.addEventListener('change', function (e) {
+    if (imageInput) {
+        imageInput.onchange = (e) => {
             const file = e.target.files[0];
             if (file) {
                 const reader = new FileReader();
-                reader.onload = function (e) {
-                    previewImage.src = e.target.result;
-                    previewImage.classList.remove('d-none');
-                }
+                reader.onload = (e) => {
+                    preview.src = e.target.result;
+                    preview.classList.remove('d-none');
+                };
                 reader.readAsDataURL(file);
             }
-        });
+        };
     }
 
-    // Create Article Form Submission
-    const createArticleForm = document.querySelector('.create-article-form');
-    if (createArticleForm) {
-        createArticleForm.addEventListener('submit', function (e) {
+    // 3. Handle create article form
+    const form = document.querySelector('.create-article-form');
+    if (form) {
+        form.onsubmit = async (e) => {
             e.preventDefault();
 
-            // Get form values
+            // Get form data
             const title = document.getElementById('articleTitle').value;
             const category = document.getElementById('articleCategory').value;
             const content = document.getElementById('articleContent').value;
-            const thumbnail = document.getElementById('articleThumbnail').files[0];
+            const image = document.getElementById('articleThumbnail').files[0];
 
-            // Validate form
-            if (!title || !category || !content || !thumbnail) {
-                showToast('Error', 'Please fill in all required fields', 'error');
+            // Check if all fields filled
+            if (!title || !category || !content || !image) {
+                showToast('Error', 'Please fill all fields', 'error');
                 return;
             }
 
-            // Here you would typically send the data to your backend
-            console.log('Article Data:', {
-                title,
-                category,
-                content,
-                thumbnail: thumbnail.name
-            });
+            try {
+                // Step 1: Create article
+                const articleData = {
+                    title: title,
+                    category: category,
+                    content: content
+                };
 
-            // Show success message
-            showToast('Success', 'Article published successfully!', 'success');
+                const createResponse = await fetch(`${API_BASE_URL}/articles`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(articleData)
+                });
 
-            // Reset form
-            createArticleForm.reset();
-            previewImage.classList.add('d-none');
+                if (!createResponse.ok) {
+                    throw new Error('Failed to create article');
+                }
 
-            // Redirect to All Articles page
-            setTimeout(() => {
-                window.location.href = 'all-articles.html';
-            }, 1500);
-        });
+                const createdArticle = await createResponse.json();
+                const articleId = createdArticle.id;
+
+                // Step 2: Upload thumbnail
+                const formData = new FormData();
+                formData.append('thumbnail', image);
+
+                const uploadResponse = await fetch(`${API_BASE_URL}/articles/${articleId}/thumbnail`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!uploadResponse.ok) {
+                    throw new Error('Failed to upload thumbnail');
+                }
+
+                // Success!
+                showToast('Success', 'Article published!', 'success');
+
+                // Clear form and redirect
+                form.reset();
+                preview.classList.add('d-none');
+                setTimeout(() => window.location.href = 'all-articles.html', 1500);
+
+            } catch (error) {
+                console.error('Error:', error);
+                showToast('Error', 'Failed to publish article', 'error');
+            }
+        };
     }
 
-    // Search functionality
-    const searchInput = document.querySelector('.search-box input');
-    if (searchInput) {
-        searchInput.addEventListener('input', function (e) {
-            const searchTerm = e.target.value.toLowerCase();
-            const tableRows = document.querySelectorAll('.articles-table tbody tr');
+    // 4. Search articles
+    const searchBox = document.querySelector('.search-box input');
+    if (searchBox) {
+        searchBox.oninput = (e) => {
+            const search = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('.articles-table tbody tr');
 
-            tableRows.forEach(row => {
+            rows.forEach(row => {
                 const title = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
                 const category = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
-
-                if (title.includes(searchTerm) || category.includes(searchTerm)) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
+                row.style.display = (title.includes(search) || category.includes(search)) ? '' : 'none';
             });
-        });
+        };
     }
 
-    // Delete article functionality
-    const deleteButtons = document.querySelectorAll('.btn-outline-danger');
-    deleteButtons.forEach(button => {
-        button.addEventListener('click', function () {
-            if (confirm('Are you sure you want to delete this article?')) {
+    // 5. Delete article
+    document.querySelectorAll('.btn-outline-danger').forEach(btn => {
+        btn.onclick = async function () {
+            if (confirm('Delete this article?')) {
                 const row = this.closest('tr');
-                row.remove();
-                showToast('Success', 'Article deleted successfully', 'success');
+                const articleId = row.getAttribute('data-article-id'); // You need to add this attribute to your table rows
+
+                try {
+                    // Delete thumbnail first
+                    if (articleId) {
+                        const response = await fetch(`${API_BASE_URL}/articles/${articleId}/thumbnail`, {
+                            method: 'DELETE'
+                        });
+
+                        if (!response.ok) {
+                            throw new Error('Failed to delete thumbnail');
+                        }
+                    }
+
+                    // Remove row from table
+                    row.remove();
+                    showToast('Success', 'Article deleted', 'success');
+
+                } catch (error) {
+                    console.error('Error:', error);
+                    showToast('Error', 'Failed to delete article', 'error');
+                }
             }
-        });
+        };
     });
-});
+};
 
-// Toast notification function
+// Show notification message
 function showToast(title, message, type = 'success') {
-    const toastContainer = document.querySelector('.custom-toast-container') || createToastContainer();
+    let container = document.querySelector('.custom-toast-container');
+    if (!container) {
+        container = document.createElement('div');
+        container.className = 'custom-toast-container';
+        document.body.appendChild(container);
+    }
 
+    const icon = type === 'success' ? 'toast-success' : 'toast-fail';
     const toast = document.createElement('div');
     toast.className = `custom-toast ${type}`;
-
-    const iconClass = type === 'success' ? 'toast-success' : 'toast-fail';
-
     toast.innerHTML = `
-        <div class="toast-icon ${iconClass}"></div>
+        <div class="toast-icon ${icon}"></div>
         <div class="flex-grow-1">
             <div>
                 <span class="toast-title">${title}</span>
@@ -120,24 +169,10 @@ function showToast(title, message, type = 'success') {
             </div>
             <div class="toast-message">${message}</div>
         </div>
-        <button class="toast-close" onclick="this.parentElement.remove()">×</button>
+        <button class="toast-close" onclick="this.remove()">×</button>
     `;
 
-    toastContainer.appendChild(toast);
-
-    // Trigger animation
+    container.appendChild(toast);
     setTimeout(() => toast.classList.add('show'), 10);
-
-    // Auto remove after 5 seconds
-    setTimeout(() => {
-        toast.classList.remove('show');
-        setTimeout(() => toast.remove(), 500);
-    }, 5000);
-}
-
-function createToastContainer() {
-    const container = document.createElement('div');
-    container.className = 'custom-toast-container';
-    document.body.appendChild(container);
-    return container;
+    setTimeout(() => toast.remove(), 5000);
 }
