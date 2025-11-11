@@ -24,14 +24,21 @@
                 </div>
                 <form action="#" id="loginForm" method="POST" onsubmit="Login_Form(event)">
                     <div class="input-box bg-transparent">
-                        <input class="bg-transparent" type="email" id="loginEmail" name="email" value="kimhabsmos10@gmail.com" required>
+                        <input class="bg-transparent" type="email" id="loginEmail" name="email"
+                            value="admin@example.com" placeholder=" ">
                         <label for="loginEmail">Email Address</label>
                         <span class="icon"><i class="bi bi-envelope"></i></span>
+                        <small id="validate-loginEmail" class="text-danger d-block mt-1"></small>
                     </div>
-                    <div class="input-box">
-                        <input type="password" id="loginPassword" name="password" value="Kimhab!123" required>
+                    <div class="input-box position-relative">
+                        <input type="password" id="loginPassword" name="password"  placeholder=" ">
                         <label for="loginPassword">Password</label>
-                        <span class="icon"><i class="bi bi-lock"></i></span>
+                        <button type="button"
+                            class="btn btn-link position-absolute end-0 top-50 translate-middle-y px-3 py-0"
+                            tabindex="-1" onclick="togglePassword('loginPassword', this)">
+                            <i class="bi bi-lock text-light"></i>
+                        </button>
+                        <small id="validate-loginPassword" class="text-danger d-block mt-1"></small>
                     </div>
                     <button type="submit" class="btn btn-form" id="liveToastBtn">Login</button>
                     <p class="switch letter-spacing text-light">Don't have an account? <a href="#" class="ps-1"
@@ -46,39 +53,49 @@
                     <a href=""><img src="../assets/images/logo.png" width="50px" alt=""></a>
                     <h2 class="ms-2 text-light">Blog</h2>
                 </div>
-                <form action="#" id="singupForm" method="POST" onsubmit="Register_User(event)">
+                <form action="#" id="signupForm" method="POST" onsubmit="Register_User(event)">
                     <div class="input-box">
                         <input type="text" id="firstName" name="firstName" placeholder=" ">
                         <label for="firstName">First Name</label>
                         <span class="icon"><i class="bi bi-person"></i></span>
+                        <small id="validate-firstName" class="text-danger d-block mt-1"></small>
                     </div>
-                    <p id="validate-fisrtName"></p>
                     <div class="input-box">
                         <input type="text" id="lastName" name="lastName" placeholder=" ">
                         <label for="lastName">Last Name</label>
                         <span class="icon"><i class="bi bi-person"></i></span>
+                        <small id="validate-lastName" class="text-danger d-block mt-1"></small>
                     </div>
-                    <p id="validate-LastName"></p>
                     <div class="input-box">
                         <input type="email" id="signupEmail" name="email" placeholder=" ">
                         <label for="signupEmail">Email Address</label>
                         <span class="icon"><i class="bi bi-envelope"></i></span>
+                        <small id="validate-Email" class="text-danger d-block mt-1"></small>
                     </div>
-                    <p id="validate-Email"></p>
-                    <div class="input-box">
+                    <div class="input-box position-relative">
                         <input type="password" id="signupPassword" name="password" placeholder=" ">
                         <label for="signupPassword">Password</label>
-                        <span class="icon"><i class="bi bi-lock"></i></span>
+                        <button type="button"
+                            class="btn btn-link position-absolute end-0 top-50 translate-middle-y px-3 py-0"
+                            tabindex="-1" onclick="togglePassword('signupPassword', this)">
+                            <i class="bi bi-lock text-light"></i>
+                        </button>
+                        <small id="validate-Password" class="text-danger d-block mt-1"></small>
                     </div>
-                    <p id="validate-Password"></p>
-                    <div class="input-box">
+                    <div class="input-box position-relative">
                         <input type="password" id="confirmPassword" name="confirmPassword" placeholder=" ">
                         <label for="confirmPassword">Confirm Password</label>
-                        <span class="icon"><i class="bi bi-lock"></i></span>
+                        <button type="button"
+                            class="btn btn-link position-absolute end-0 top-50 translate-middle-y px-3 py-0"
+                            tabindex="-1" onclick="togglePassword('confirmPassword', this)">
+                            <i class="bi bi-lock text-light"></i>
+                        </button>
+                        <small id="validate-conPassword" class="text-danger d-block mt-1"></small>
                     </div>
-                    <p id="validate-conPassword"></p>
                     <button type="submit" class="btn btn-form">Sign Up</button>
-                    <p class="switch letter-spacing text-light">Already have an account? <a href="#" id="loginLink">Login</a></p>
+                    <p class="switch letter-spacing text-light">Already have an account? <a href="#"
+                            id="loginLink">Login</a></p>
+                    <p id="result" class="text-danger"></p>
                 </form>
             </div>
         </div>
@@ -96,8 +113,8 @@
                 <button type="button" class="toast-close" onclick="hideToast()">✖</button>
             </div>
         </div>
-
     </section>
+
     <!-------------- Loading Action------------- -->
     <section>
         <div id="loadingOverlay">
@@ -128,8 +145,9 @@
         }
     </script>
 
-    <script src="../assets/js/register.js"></script>
-    <script src="../assets/js/switch_page.js"></script>
+    <script src="../assets/js/authentication/show_pass.js"></script>
+    <script src="../assets/js/authentication/register.js"></script>
+    <script src="../assets/vendor/switch_page.js"></script>
     <script src="../assets/js/authentication/login.js"></script>
 
     <!---------- animation--------->
