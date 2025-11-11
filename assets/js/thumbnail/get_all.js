@@ -7,7 +7,7 @@ function getAll() {
     headers: {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
-      ...(authToken && { 'Authorization': `Bearer ${authToken}` }) // add only if token exists
+      ...(authToken && { 'Authorization': `Bearer ${authToken}` })
     }
   })
     .then(response => {
