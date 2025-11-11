@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Updage Article</title>
+    <!-- ------- Bootstrap icon--------- -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- --------- Bootstrap main-------- -->
+    <link rel="stylesheet" href="../assets/css/bootstrap.css">
+    <!------------ css style------------>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+    <div class="formUpdateArt">
+        <div class="container p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>✏️ Update Article</h2>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form onsubmit="updateArt(event)">
+                        <div class="mb-3">
+                            <label for="articleTitle" class="form-label fw-bold">Title <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="articleTitle" name="title"
+                                 required>
+                            <div class="form-text">The main title of your article.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="articleCategory" class="form-label fw-bold">Category <span
+                                    class="text-danger">*</span></label>
+                            <select class="form-select" id="articleCategory" name="category" required>
+                                <option disabled selected>Select a Category</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label for="articleContent" class="form-label fw-bold">Content <span
+                                    class="text-danger">*</span></label>
+                            <textarea class="form-control" id="articleContent" name="content" required>
+                            </textarea>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-end">
+                            <a href="all-articles.html" class="btn btn-light me-2">Cancel</a>
+                            <button type="submit" class="btn btn-primary"
+                                style="background-color: #6f42c1; border-color: #6f42c1;" id="btnUpdate">
+                                <i class="bi bi-save me-1"></i> Update Article
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to js file -->
+    <script src="../assets/js/own/update-art.js"></script>
+</body>
+
+</html>

@@ -13,12 +13,11 @@ function getAllArt() {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${myToken}`,
-    },
+    }
   })
     .then((res) => res.json())
     .then((data) => {
       console.log(data);
-      // console.log(data.data.items);
       let itemsArt = data.data.items;
       console.log(itemsArt);
       itemsArt.forEach((element) => {
@@ -41,7 +40,7 @@ function getAllArt() {
                 <td>
                     <div class="action-buttons">
                         <button class="btn btn-sm btn-outline-primary"
-                            title="Edit">
+                            title="Edit" onclick="updateArt(${element.id})">
                             <i class="bi bi-pencil"></i>
                         </button>
                         <button class="btn btn-sm btn-outline-danger"
@@ -60,3 +59,8 @@ function getAllArt() {
     });
 }
 getAllArt();
+
+function updateArt(idArt){
+  localStorage.setItem('idArt', idArt);
+  location.href = 'update-art.html'
+}
