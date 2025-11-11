@@ -1,8 +1,3 @@
-// ===== Article Management with API Integration =====
-// API Endpoints:
-// 1. POST   /articles              - Create new article
-// 2. POST   /articles/{id}/thumbnail - Upload thumbnail
-// 3. DELETE /articles/{id}/thumbnail - Delete thumbnail
 
 // API Configuration
 const API_BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
