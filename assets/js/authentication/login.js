@@ -23,13 +23,10 @@ function Login_Form(event) {
   })
     .then((res) => res.json())
     .then((data) => {
-      console.log(data);
       showTime.innerHTML = time + " sec";
-      console.log(data.result);
-      // toast_icon.innerHTML.classList.add('toast-success');
       localStorage.setItem("token", data.data.token);
       if (data.result) {
-        location.href = "../index.html";
+        location.href = "../pages/home.html";
       } else {
         toastBody.innerHTML = data.message;
       }

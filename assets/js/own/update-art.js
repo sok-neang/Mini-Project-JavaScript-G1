@@ -50,6 +50,7 @@ getAllCateg();
 
 function updateArt(event) {
   event.preventDefault();
+  console.log(Number(articleCategory.value));
   let datas = {
     title: articleTitle.value,
     content: articleContent.value,
