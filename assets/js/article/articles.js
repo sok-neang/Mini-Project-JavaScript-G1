@@ -1,152 +1,6 @@
-
-// API Configuration
 const API_BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
-
-// Wait for page to load
-window.onload = function () {
-
-    // 1. Toggle dropdown menu in sidebar
-    const dropdown = document.getElementById('myArticlesDropdown');
-    if (dropdown) {
-        dropdown.onclick = (e) => {
-            e.preventDefault();
-            dropdown.closest('.menu-item-dropdown').classList.toggle('open');
-        };
-    }
-
-    // 2. Show image preview when file selected
-    const imageInput = document.getElementById('articleThumbnail');
-    const preview = document.getElementById('previewImage');
-
-    if (imageInput) {
-        imageInput.onchange = (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    preview.src = e.target.result;
-                    preview.classList.remove('d-none');
-                };
-                reader.readAsDataURL(file);
-            }
-        };
-    }
-
-    // 3. Handle create article form
-    const form = document.querySelector('.create-article-form');
-    if (form) {
-        form.onsubmit = async (e) => {
-            e.preventDefault();
-
-            // Get form data
-            const title = document.getElementById('articleTitle').value;
-            const category = document.getElementById('articleCategory').value;
-            const content = document.getElementById('articleContent').value;
-            const image = document.getElementById('articleThumbnail').files[0];
-
-            // Check if all fields filled
-            if (!title || !category || !content || !image) {
-                showToast('Error', 'Please fill all fields', 'error');
-                return;
-            }
-
-            try {
-                // Step 1: Create article
-                const articleData = {
-                    title: title,
-                    category: category,
-                    content: content
-                };
-
-                const createResponse = await fetch(`${API_BASE_URL}/articles`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(articleData)
-                });
-
-                if (!createResponse.ok) {
-                    throw new Error('Failed to create article');
-                }
-
-                const createdArticle = await createResponse.json();
-                const articleId = createdArticle.id;
-
-                // Step 2: Upload thumbnail
-                const formData = new FormData();
-                formData.append('thumbnail', image);
-
-                const uploadResponse = await fetch(`${API_BASE_URL}/articles/${articleId}/thumbnail`, {
-                    method: 'POST',
-                    body: formData
-                });
-
-                if (!uploadResponse.ok) {
-                    throw new Error('Failed to upload thumbnail');
-                }
-
-                // Success!
-                showToast('Success', 'Article published!', 'success');
-
-                // Clear form and redirect
-                form.reset();
-                preview.classList.add('d-none');
-                setTimeout(() => window.location.href = 'all-articles.html', 1500);
-
-            } catch (error) {
-                console.error('Error:', error);
-                showToast('Error', 'Failed to publish article', 'error');
-            }
-        };
-    }
-
-    // 4. Search articles
-    const searchBox = document.querySelector('.search-box input');
-    if (searchBox) {
-        searchBox.oninput = (e) => {
-            const search = e.target.value.toLowerCase();
-            const rows = document.querySelectorAll('.articles-table tbody tr');
-
-            rows.forEach(row => {
-                const title = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
-                const category = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
-                row.style.display = (title.includes(search) || category.includes(search)) ? '' : 'none';
-            });
-        };
-    }
-
-    // 5. Delete article
-    document.querySelectorAll('.btn-outline-danger').forEach(btn => {
-        btn.onclick = async function () {
-            if (confirm('Delete this article?')) {
-                const row = this.closest('tr');
-                const articleId = row.getAttribute('data-article-id'); // You need to add this attribute to your table rows
-
-                try {
-                    // Delete thumbnail first
-                    if (articleId) {
-                        const response = await fetch(`${API_BASE_URL}/articles/${articleId}/thumbnail`, {
-                            method: 'DELETE'
-                        });
-
-                        if (!response.ok) {
-                            throw new Error('Failed to delete thumbnail');
-                        }
-                    }
-
-                    // Remove row from table
-                    row.remove();
-                    showToast('Success', 'Article deleted', 'success');
-
-                } catch (error) {
-                    console.error('Error:', error);
-                    showToast('Error', 'Failed to delete article', 'error');
-                }
-            }
-        };
-    });
-};
+const TOKEN = localStorage.getItem('token') || '';
+console.log(TOKEN);
 
 // Show notification message
 function showToast(title, message, type = 'success') {
@@ -176,3 +30,123 @@ function showToast(title, message, type = 'success') {
     setTimeout(() => toast.classList.add('show'), 10);
     setTimeout(() => toast.remove(), 5000);
 }
+
+// Fetch categories (Promise style)
+function getAllCateg() {
+    const select = document.getElementById('articleCategory');
+    if (!select) return;
+    fetch(`${API_BASE_URL}/categories`, {
+        headers: {
+            'Accept': 'application/json',
+            'Authorization': 'Bearer ' + TOKEN,
+            'Content-Type': 'application/json'
+        }
+    })
+        .then((res) => res.json())
+        .then(data => {
+            const items = (data && data.data && data.data.items) ? data.data.items : [];
+            items.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.id;
+                opt.textContent = item.name;
+                select.appendChild(opt);
+            });
+        })
+        .catch(err => console.error('Error fetching categories:', err));
+}
+
+// Wait for page to load
+window.onload = function () {
+    // 1) Sidebar dropdown
+    const dropdown = document.getElementById('myArticlesDropdown');
+    if (dropdown) {
+        dropdown.onclick = (e) => {
+            e.preventDefault();
+            dropdown.closest('.menu-item-dropdown').classList.toggle('open');
+        };
+    }
+
+    // 2) Image preview
+    const imageInput = document.getElementById('articleThumbnail');
+    const preview = document.getElementById('previewImage');
+    if (imageInput && preview) {
+        imageInput.onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                preview.src = ev.target.result;
+                preview.classList.remove('d-none');
+            };
+            reader.readAsDataURL(file);
+        };
+    }
+
+    // 3) Create article (Publish Now)
+    let form = document.querySelector('.create-article-form');
+    if (form) {
+        form.onsubmit = function (e) {
+            e.preventDefault();
+            let title = document.getElementById('articleTitle').value.trim();
+            let categoryRaw = document.getElementById('articleCategory').value;
+            let categoryId = categoryRaw ? Number(categoryRaw) : null;
+            let content = document.getElementById('articleContent').value.trim();
+            let image = document.getElementById('articleThumbnail').files[0];
+
+            if (!title || !categoryId || !content || !image) {
+                showToast('Error', 'Please fill all fields', 'error');
+                return;
+            }
+
+            if (title.length < 3) {
+                showToast('Error', 'Title must be at least 3 characters', 'error');
+                return;
+            }
+            if (content.length < 10) {
+                showToast('Error', 'Content must be at least 10 characters', 'error');
+                return;
+            }
+
+            fetch(`${API_BASE_URL}/articles`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': "Bearer " + TOKEN,
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ title, content, categoryId })
+            })
+                .then((res) => res.json())
+                .then(function (created) {
+                    var articleId = created.id;
+                    var formData = new FormData();
+                    formData.append('thumbnail', image);
+                    return fetch(API_BASE_URL + '/articles/' + articleId + '/thumbnail', {
+                        method: 'POST',
+                        headers: { 'Authorization': 'Bearer ' + TOKEN },
+                        body: formData
+                    });
+                })
+                .then(() => {
+                    showToast('Success', 'Article published!', 'success');
+                    form.reset();
+                    if (preview) preview.classList.add('d-none');
+                    setTimeout(() => { window.location.href = 'all-articles.html'; }, 1200);
+                })
+                .catch(err => {
+                    let msg = 'Failed to publish article';
+                    if (err) {
+                        if (typeof err === 'string') msg = err;
+                        else if (err.message) msg = err.message;
+                        else if (err.errors) msg = Object.values(err.errors).join(', ');
+                    }
+                    console.error('Publish error', err);
+                    showToast('Error', msg, 'error');
+                })
+
+        };
+    }
+
+    // 4) Load categories
+    getAllCateg();
+};
