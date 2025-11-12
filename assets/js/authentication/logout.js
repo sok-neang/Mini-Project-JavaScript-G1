@@ -1,9 +1,13 @@
 document.querySelector('.logout').addEventListener('click', function(event) {
     event.preventDefault();
 
-    if (!confirm("Are you sure you want to log out?")) {
-        return;
-    }
+    const logoutModal = new bootstrap.Modal(document.getElementById('logoutModal'));
+    logoutModal.show();
+});
+
+document.getElementById('confirmLogoutBtn').addEventListener('click', function() {
+    const logoutModal = bootstrap.Modal.getInstance(document.getElementById('logoutModal'));
+    logoutModal.hide();
 
     fetch("http://blogs.csm.linkpc.net/api/v1/auth/logout", {
         method: 'DELETE',
@@ -15,7 +19,11 @@ document.querySelector('.logout').addEventListener('click', function(event) {
     .then(data => {
         console.log("Logged out:", data);
         localStorage.clear();
+<<<<<<< HEAD
         window.location.href = "../pages/auth-login&register.html";
+=======
+        location.href = "../index.html";
+>>>>>>> origin/main
     })
     .catch(err => {
         console.error("Logout error:", err);

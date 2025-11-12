@@ -1,14 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+<<<<<<< HEAD
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+=======
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Signup</title>
+>>>>>>> origin/main
     <!-- ------- Bootstrap icon--------- -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
     />
     <!-- --------- Bootstrap main-------- -->
+<<<<<<< HEAD
     <link rel="stylesheet" href="../assets/css/bootstrap.css" />
     <!-- ---------- css style---------- -->
     <link rel="stylesheet" href="../assets/css/style.css" />
@@ -74,6 +83,97 @@
                   </li>
                 </ul>
               </aside>
+=======
+    <link rel="stylesheet" href="assets/css/bootstrap.css">
+    <!------------ css style------------>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body id="particles-js" class="position-relative">
+    <div class="container position-absolute">
+        <div class="card bg-transparent" id="card">
+            <!-- Login Form -->
+            <div class="form-box login-box bg-transparent">
+                <div class="d-flex justify-content-center align-items-center mb-5">
+                    <a href=""><img src="assets/images/logo.png" width="50px" alt=""></a>
+                    <h2 class="ms-2 text-light">Blog</h2>
+                </div>
+                <form action="#" id="loginForm" method="POST" onsubmit="Login_Form(event)">
+                    <div class="input-box bg-transparent">
+                        <input class="bg-transparent" type="email" id="loginEmail" name="email"
+                            value="admin@example.com" placeholder=" ">
+                        <label for="loginEmail">Email Address</label>
+                        <span class="icon"><i class="bi bi-envelope"></i></span>
+                        <small id="validate-loginEmail" class="text-danger d-block mt-1"></small>
+                    </div>
+                    <div class="input-box position-relative">
+                        <input type="password" id="loginPassword" name="password"  placeholder=" ">
+                        <label for="loginPassword">Password</label>
+                        <button type="button"
+                            class="btn btn-link position-absolute end-0 top-50 translate-middle-y px-3 py-0"
+                            tabindex="-1" onclick="togglePassword('loginPassword', this)">
+                            <i class="bi bi-lock text-light"></i>
+                        </button>
+                        <small id="validate-loginPassword" class="text-danger d-block mt-1"></small>
+                    </div>
+                    <button type="submit" class="btn btn-form" id="liveToastBtn">Login</button>
+                    <p class="switch letter-spacing text-light">Don't have an account? <a href="#" class="ps-1"
+                            id="signupLink">Sign Up</a></p>
+                    <a href="pages/all-articles.html"></a>
+                </form>
+            </div>
+
+            <!-- ---- Register Form---- -->
+            <div class="form-box signup-box">
+                <div class="d-flex justify-content-center align-items-center mb-3">
+                    <a href=""><img src="assets/images/logo.png" width="50px" alt=""></a>
+                    <h2 class="ms-2 text-light">Blog</h2>
+                </div>
+                <form action="#" id="signupForm" method="POST" onsubmit="Register_User(event)">
+                    <div class="input-box">
+                        <input type="text" id="firstName" name="firstName" placeholder=" ">
+                        <label for="firstName">First Name</label>
+                        <span class="icon"><i class="bi bi-person"></i></span>
+                        <small id="validate-firstName" class="text-danger d-block mt-1"></small>
+                    </div>
+                    <div class="input-box">
+                        <input type="text" id="lastName" name="lastName" placeholder=" ">
+                        <label for="lastName">Last Name</label>
+                        <span class="icon"><i class="bi bi-person"></i></span>
+                        <small id="validate-lastName" class="text-danger d-block mt-1"></small>
+                    </div>
+                    <div class="input-box">
+                        <input type="email" id="signupEmail" name="email" placeholder=" ">
+                        <label for="signupEmail">Email Address</label>
+                        <span class="icon"><i class="bi bi-envelope"></i></span>
+                        <small id="validate-Email" class="text-danger d-block mt-1"></small>
+                    </div>
+                    <div class="input-box position-relative">
+                        <input type="password" id="signupPassword" name="password" placeholder=" ">
+                        <label for="signupPassword">Password</label>
+                        <button type="button"
+                            class="btn btn-link position-absolute end-0 top-50 translate-middle-y px-3 py-0"
+                            tabindex="-1" onclick="togglePassword('signupPassword', this)">
+                            <i class="bi bi-lock text-light"></i>
+                        </button>
+                        <small id="validate-Password" class="text-danger d-block mt-1"></small>
+                    </div>
+                    <div class="input-box position-relative">
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder=" ">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <button type="button"
+                            class="btn btn-link position-absolute end-0 top-50 translate-middle-y px-3 py-0"
+                            tabindex="-1" onclick="togglePassword('confirmPassword', this)">
+                            <i class="bi bi-lock text-light"></i>
+                        </button>
+                        <small id="validate-conPassword" class="text-danger d-block mt-1"></small>
+                    </div>
+                    <button type="submit" class="btn btn-form">Sign Up</button>
+                    <p class="switch letter-spacing text-light">Already have an account? <a href="#"
+                            id="loginLink">Login</a></p>
+                    <p id="result" class="text-danger"></p>
+                </form>
+>>>>>>> origin/main
             </div>
           </div>
           <div class="col-9">
@@ -452,13 +552,76 @@
             </div>
           </div>
         </div>
+<<<<<<< HEAD
       </div>
     </main>
+=======
+    </div>
+    <!-----------toast-------------- -->
+    <section>
+        <div class="custom-toast-container">
+            <div id="liveToast" class="custom-toast">
+                <div class="toast-icon"></div>
+                <div class="toast-content">
+                    <strong class="toast-title">Login</strong>
+                    <span id="show_time" class="toast-time"></span>
+                    <p class="toast-message" id="toastBody"></p>
+                </div>
+                <button type="button" class="toast-close" onclick="hideToast()">✖</button>
+            </div>
+        </div>
+    </section>
+>>>>>>> origin/main
 
+    <!-------------- Loading Action------------- -->
+    <section>
+        <div id="loadingOverlay">
+            <div class="cube-loader">
+                <div class="cube"></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- -----toast script---- -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<<<<<<< HEAD
     <script src="../assets/js/app.js"></script>
     <script src="../assets/js/logout.js"></script>
     <script src="../assets/js/articles.js"></script>
     <script src="../assets/js/thumbnail/get_all.js"></script>
   </body>
 </html>
+=======
+    <script>
+        const toastTrigger = document.getElementById('liveToastBtn')
+        const toastLiveExample = document.getElementById('liveToast')
+        let toastBody = document.querySelector('#toastBody');
+        let showTime = document.getElementsByClassName('toast-time');
+
+
+        if (toastTrigger) {
+            const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample)
+            toastTrigger.addEventListener('click', () => {
+                toastBootstrap.show()
+            })
+        }
+    </script>
+
+    <script src="assets/js/authentication/show_pass.js"></script>
+    <script src="assets/js/authentication/register.js"></script>
+    <script src="assets/vendor/switch_page.js"></script>
+    <script src="assets/js/authentication/login.js"></script>
+
+    <!---------- animation--------->
+    <script src="http://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="http://threejs.org/examples/js/libs/stats.min.js"></script>
+    <script src="assets/vendor/animation.js"></script>
+
+</body>
+
+</html>
+>>>>>>> origin/main
