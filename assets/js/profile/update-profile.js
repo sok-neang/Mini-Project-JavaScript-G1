@@ -7,6 +7,10 @@ function EditProfile(event) {
     let lastName = document.getElementById('lastName').value;
     let email = document.getElementById('email').value;
 
+    const toastEl = document.getElementById('liveToast');
+    const toastBody = document.getElementById('toastBody');
+    const toastIcon = document.querySelector('.toast-icon');
+
     let data = {
         firstName: firstName,
         lastName: lastName,
@@ -23,6 +27,18 @@ function EditProfile(event) {
     })
         .then(res => res.json())
         .then(data => {
-            alert("Successfuly")
+            console.log(data)
+            if(data.result == true){
+                toastIcon.style.backgroundColor = '#28a745';
+                toastBody.innerHTML = "Update successfully"
+                if (toastEl) new bootstrap.Toast(toastEl).show();
+                getProfile();
+            }
+            else{
+                toastIcon.style.backgroundColor = '#dc3545';
+                toastBody.innerHTML = data.message;
+                if (toastEl) new bootstrap.Toast(toastEl).show();
+                getProfile();
+            }
         })
 }
