@@ -6,9 +6,46 @@ let saveCategoryBtn = document.getElementById("saveCategoryBtn");
 let ShowError = document.getElementById("ShowError");
 let createCategoryForm = document.getElementById("createCategoryForm");
 let cancelCategoryBtn = document.getElementById("cancelCategoryBtn");
+const loading = document.getElementById("loadingOverlay");
 
 // ----->  Add New Category <-----
 let token = localStorage.getItem("token");
+
+// ----->  get all categories <-----
+function getAllCategory() {
+  loading.style.display = "flex";
+  fetch(
+    base_url + "/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC"
+  )
+    .then((res) => res.json())
+    .then((data) => {
+      let category = data.data.items;
+      category.forEach((el) => {
+        category_tableBody.innerHTML += `<tr data-category="${el.name}">
+                <td class="fw-medium">${el.name}</td>
+                <td>
+                    <div class="action-buttons">
+                        <button data-bs-target="#editCategoryModal" data-bs-toggle="modal"
+                            class="btn btn-sm btn-outline-primary edit-category-btn"
+                            title="Edit" data-name="${el.name}" onclick="editCategory(${el.id})">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button
+                            data-bs-toggle="modal" data-bs-target="#deleteCategoryModal"
+                            class="btn btn-sm btn-outline-danger delete-category-btn"
+                            title="Delete" onclick="deleteCategory(${el.id})">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>`;
+      });
+      loading.style.display = "none";
+    });
+}
+getAllCategory();
+
+// ----->
 saveCategoryBtn.addEventListener("click", function () {
   fetch(base_url + "/categories", {
     method: "POST",
@@ -43,18 +80,16 @@ cancelCategoryBtn.addEventListener("click", function () {
 let category_id;
 let newCategory;
 function editCategory(id) {
+  loading.style.display = "flex";
   fetch(base_url + `/categories/${id}`)
     .then((res) => res.json())
     .then((data) => {
-      console.log(id);
-      console.log(data);
       let name = data.data.name;
-      console.log(name);
       editCategoryName.value = `${name}`;
       category_id = id;
     });
-    
-    // remove style from bntDelete cuz it's have error when we click btn close in modal
+    loading.style.display = "none";
+  // remove style from bntDelete cuz it's have error when we click btn close in modal
   document.getElementById("btnClose").onclick = () => {
     document.getElementById("editCategoryModal").removeAttribute("style");
   };
@@ -62,7 +97,7 @@ function editCategory(id) {
 document
   .getElementById("updateCategoryBtn")
   .addEventListener("click", function () {
-    console.log(category_id);
+    loading.style.display = "flex";
     fetch(base_url + `/categories/${category_id}`, {
       method: "PUT",
       headers: {
@@ -75,10 +110,11 @@ document
     })
       .then((res) => res.json())
       .then((data) => {
-        getAllCategory();
         document.getElementById("editCategoryModal").classList.add("d-none");
         document.getElementById("editCategoryModal").classList.remove("show");
+        getAllCategory();
       });
+      loading.style.display = "none";
   });
 
 // -----> Delete Category <-----
@@ -106,35 +142,3 @@ function deleteCategory(id) {
     document.getElementById("deleteCategoryModal").removeAttribute("style");
   };
 }
-
-// ----->  get all categories <-----
-function getAllCategory() {
-  fetch(
-    base_url + "/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC"
-  )
-    .then((res) => res.json())
-    .then((data) => {
-      let category = data.data.items;
-      category.forEach((el) => {
-        category_tableBody.innerHTML += `<tr data-category="${el.name}">
-                <td class="fw-medium">${el.name}</td>
-                <td>
-                    <div class="action-buttons">
-                        <button data-bs-target="#editCategoryModal" data-bs-toggle="modal"
-                            class="btn btn-sm btn-outline-primary edit-category-btn"
-                            title="Edit" data-name="${el.name}" onclick="editCategory(${el.id})">
-                            <i class="bi bi-pencil"></i>
-                        </button>
-                        <button
-                            data-bs-toggle="modal" data-bs-target="#deleteCategoryModal"
-                            class="btn btn-sm btn-outline-danger delete-category-btn"
-                            title="Delete" onclick="deleteCategory(${el.id})">
-                            <i class="bi bi-trash"></i>
-                        </button>
-                    </div>
-                </td>
-            </tr>`;
-      });
-    });
-}
-getAllCategory();
