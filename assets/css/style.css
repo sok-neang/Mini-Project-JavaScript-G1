@@ -210,6 +210,12 @@ a {
   transform: scale(1.05);
 }
 
+img{
+  width: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
 /* =========== End Global Style =========== */
 
 .login-box {
@@ -827,6 +833,14 @@ a {
 .search-box .form-control:focus {
   border-color: var(--primary-purple);
   box-shadow: 0 0 0 0.2rem rgba(123, 87, 224, 0.15);
+}
+
+/* ==========================================
+            Article Page
+========================================== */
+
+.content-update {
+  width: 1000px;
 }
 
 /* Articles Table */

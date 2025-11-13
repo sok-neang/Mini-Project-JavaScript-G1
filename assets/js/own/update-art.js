@@ -6,11 +6,32 @@ let articleTitle = document.getElementById("articleTitle");
 let articleContent = document.getElementById("articleContent");
 let articleCategory = document.getElementById("articleCategory");
 let checkGateg = document.getElementById("checkGateg");
+let imgArtShow = document.getElementById("imgArt");
+let inImgArt = document.getElementById("articleImage");
 
-let haveCateg = null;
-console.log(checkGateg);
+function getImage() {
+  console.log(idArt);
+  let file = inImgArt.files[0];
+  if (file) {
+    imgArtShow.src = URL.createObjectURL(file);
 
-function getAllArt() {
+    let formData = new FormData();
+    formData.append("thumbnail", file);
+    fetch(`${BASE_URL}/articles/${idArt}/thumbnail`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${myToken}`,
+      },
+      body: formData,
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        alert("succes update");
+      });
+  }
+}
+
+function getArt() {
   fetch(`${BASE_URL}/articles/${idArt}`, {
     method: "GET",
     headers: {
@@ -19,44 +40,48 @@ function getAllArt() {
     },
   })
     .then((res) => res.json())
-    .then((data) => {
-      if (data.data.category == null) {
-        articleCategory.options[0].text = "Please select category";
-      } else {
-        articleCategory.options[0].text = data.data.category.name;
-        articleCategory.options[0].value = data.data.category.id;
-        console.log(data.data.category.name);
-        haveCateg = data.data.category.name;
-      }
-      articleTitle.value = data.data.title;
-      articleContent.value = data.data.content;
-    });
-}
-console.log(haveCateg);
-getAllArt();
-function getAllCateg() {
-  fetch(`${BASE_URL}/categories`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${myToken}`,
-    },
-  })
-    .then((res) => res.json())
-    .then((data) => {
-      //   -----> store
-      let itemsCateg = data.data.items;
-      itemsCateg.forEach((element) => {
-        articleCategory.innerHTML += `
+    .then((artID) => {
+      fetch(`${BASE_URL}/categories`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${myToken}`,
+        },
+      })
+        .then((res) => res.json())
+        .then((dataCateg) => {
+          // -----> store to short syntax
+          let itemsCateg = dataCateg.data.items;
+          if (artID.data.category == null) {
+            articleCategory.options[0].text = "Please select category";
+            itemsCateg.forEach((element) => {
+              articleCategory.innerHTML += `
             <option value="${element.id}">${element.name}</option>
         `;
-      });
-    })
-    .catch((err) => {})
-    .finally(() => {
-      // loadingOverlay.style.display = "none";
+            });
+          } else {
+            articleCategory.options[0].text = artID.data.category.name;
+            articleCategory.options[0].value = artID.data.category.id;
+
+            // -----> filter fin differrent id catagory
+            const filDiffCateg = itemsCateg.filter(
+              (itemsCateg) => itemsCateg.id != artID.data.category.id
+            );
+            filDiffCateg.forEach((element) => {
+              articleCategory.innerHTML += `
+            <option value="${element.id}">${element.name}</option>
+        `;
+            });
+          }
+        });
+
+      articleTitle.value = artID.data.title;
+      articleContent.value = artID.data.content;
+      imgArtShow.src = artID.data.thumbnail;
     });
 }
+getArt();
+function getAllCateg() {}
 getAllCateg();
 
 function updateArt(event) {

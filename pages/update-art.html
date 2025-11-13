@@ -4,64 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Updage Article</title>
-    <!-- ------- Bootstrap icon--------- -->
+    <title>Update Article</title>
+
+    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <!-- --------- Bootstrap main-------- -->
+
+    <!-- Bootstrap Core -->
     <link rel="stylesheet" href="../assets/css/bootstrap.css">
-    <!------------ css style------------>
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
-<body>
-    <div class="formUpdateArt">
-        <div class="container p-4">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2>✏️ Update Article</h2>
+<body class="bg-light">
+
+    <div class="content-update py-5 m-auto">
+
+        <!-- Page Title -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">
+                <i class="bi bi-pencil-square text-primary"></i> Update Article
+            </h2>
+        </div>
+
+        <!-- Card -->
+        <div class="card-img d-flex">
+                <!-- Image Upload -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Image <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control form-control-lg" id="articleImage" onchange="getImage()" required>
+
+                        <!-- Preview -->
+                        <div class="mt-3 d-flex justify-content-start">
+                            <div class="border rounded-3 shadow-sm overflow-hidden" style="width:150px; height:150px;">
+                                <img id="imgArt" src="" class="img-fluid w-100 h-100 object-fit-cover" alt="">
+                            </div>
+                        </div>
+                    </div>
             </div>
+        <div class="card border-0 shadow-sm rounded-4 p-3">
+            <div class="card-body p-4">
+                <form onsubmit="updateArt(event)">
 
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <form onsubmit="updateArt(event)">
-                        <div class="mb-3">
-                            <label for="articleTitle" class="form-label fw-bold">Title <span
-                                    class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="articleTitle" name="title"
-                                 required>
-                            <div class="form-text">The main title of your article.</div>
-                        </div>
+                    <!-- Title -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control form-control-lg" id="articleTitle" required>
+                        <small class="text-muted">Main title of your article.</small>
+                    </div>
 
-                        <div class="mb-3">
-                            <label for="articleCategory" class="form-label fw-bold">Category <span
-                                    class="text-danger">*</span></label>
-                            <select class="form-select" id="articleCategory" name="category" required>
-                                <option value="" disabled selected id="checkGateg"></option>
-                            </select>
-                        </div>
-                        <div class="mb-4">
-                            <label for="articleContent" class="form-label fw-bold">Content <span
-                                    class="text-danger">*</span></label>
-                            <textarea class="form-control" id="articleContent" name="content" required>
-                            </textarea>
-                        </div>
+                    <!-- Category -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+                        <select class="form-select form-select-lg" id="articleCategory" required>
+                            <option value="" disabled selected id="checkGateg">Select a category...</option>
+                        </select>
+                    </div>
 
-                        <hr>
+                    <!-- Content -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Content <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="articleContent" rows="6" required></textarea>
+                    </div>
 
-                        <div class="d-flex justify-content-end">
-                            <a href="all-articles.html" class="btn btn-light me-2">Cancel</a>
-                            <button type="submit" class="btn btn-primary"
-                                style="background-color: #6f42c1; border-color: #6f42c1;" id="btnUpdate">
-                                <i class="bi bi-save me-1"></i> Update Article
-                            </button>
-                        </div>
-                        <a href=""></a>
-                    </form>
-                </div>
+                    <hr>
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="all-articles.html" class="btn btn-outline-secondary px-4">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary px-4" id="btnUpdate"
+                            style="background-color:#6f42c1; border-color:#6f42c1;">
+                            <i class="bi bi-save me-1"></i> Update Article
+                        </button>
+                    </div>
+
+                </form>
             </div>
         </div>
+
     </div>
 
-    <!-- Link to js file -->
+    <!-- JS -->
     <script src="../assets/js/own/update-art.js"></script>
 </body>
 
