@@ -1,6 +1,7 @@
 const BASE_URL = "http://blogs.csm.linkpc.net/api/v1";
 let myToken = localStorage.getItem("token");
 let tbArticle_body = document.getElementById("tbArticle-body");
+const loading = document.getElementById("loadingOverlay");
 
 function fmDate(createDate){
     let fmCreateDate = new Date(createDate);
@@ -8,6 +9,7 @@ function fmDate(createDate){
 }
 
 function getAllArt() {
+  loading.style.display = "flex";
   fetch(`${BASE_URL}/articles/own`, {
     method: "GET",
     headers: {
@@ -17,11 +19,9 @@ function getAllArt() {
   })
     .then((res) => res.json())
     .then((data) => {
-      // console.log(data);
       let itemsArt = data.data.items;
-      console.log(itemsArt)
       itemsArt.forEach((element) => {
-        console.log(element.id)
+
         tbArticle_body.innerHTML += `
             <tr>
                 <td>
@@ -53,17 +53,14 @@ function getAllArt() {
             </tr>
         `;
       });
+      loading.style.display = "none";
     })
-    .catch((err) => {})
-    .finally(() => {
-      // loadingOverlay.style.display = "none";
-    });
 }
 getAllArt();
 
 function updateArt(idArt){
   localStorage.setItem('idArt', idArt);
-  location.href = 'update-art.html'
+  location.href = 'update-artHT.html'
 }
 
 // remove style from bntDelete cuz it's have error when we click btn close in modal 

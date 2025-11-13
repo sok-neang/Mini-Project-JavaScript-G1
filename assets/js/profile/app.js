@@ -1,25 +1,25 @@
-// -----> Profile Info in home page <-----
-let imgs = document.querySelectorAll('.profile');
-let adnim_name = document.querySelectorAll('.name');
-let anim_email = document.getElementById('email');
-let myToken = localStorage.getItem('token');
+// // -----> Profile Info in home page <-----
+// let imgs = document.querySelectorAll('.profile');
+// let adnim_name = document.querySelectorAll('.name');
+// let anim_email = document.getElementById('email');
+// let myToken = localStorage.getItem('token');
 
-fetch(`http://blogs.csm.linkpc.net/api/v1/auth/profile`, {
-    method: 'GET',
-    headers: {
-        'Authorization': `Bearer ${myToken}`
-    },
-})
-    .then(res => res.json())
-    .then(data => {
-        imgs.forEach(e =>{
-            e.src = `${data.data.avatar}`;
-        })
-        adnim_name.forEach(e =>{
-            e.innerHTML = `${data.data.firstName}  ${data.data.lastName}`;
-        })
-        anim_email.innerHTML = `${data.data.email}`;
-        document.getElementById('firstName').value = data.data.firstName;
-        document.getElementById('lastName').value = data.data.lastName;
-    })
+// fetch(`http://blogs.csm.linkpc.net/api/v1/auth/profile`, {
+//     method: 'GET',
+//     headers: {
+//         'Authorization': `Bearer ${myToken}`
+//     },
+// })
+//     .then(res => res.json())
+//     .then(data => {
+//         imgs.forEach(e =>{
+//             e.src = `${data.data.avatar}`;
+//         })
+//         adnim_name.forEach(e =>{
+//             e.innerHTML = `${data.data.firstName}  ${data.data.lastName}`;
+//         })
+//         anim_email.innerHTML = `${data.data.email}`;
+//         document.getElementById('firstName').value = data.data.firstName;
+//         document.getElementById('lastName').value = data.data.lastName;
+//     })
 

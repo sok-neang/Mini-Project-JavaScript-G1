@@ -14,7 +14,7 @@ function showToast(title, message, type = 'success') {
                 <span class="toast-title">${title}</span>
                 <span class="toast-time">just now</span>
             </div>
-            <div class="toast-message">${message}</div>
+            <div class="toast-message"></div>
         </div>
         <button class="toast-close" onclick="this.parentElement.remove()">×</button>
     `;

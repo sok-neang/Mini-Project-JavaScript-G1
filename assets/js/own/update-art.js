@@ -8,15 +8,16 @@ let articleCategory = document.getElementById("articleCategory");
 let checkGateg = document.getElementById("checkGateg");
 let imgArtShow = document.getElementById("imgArt");
 let inImgArt = document.getElementById("articleImage");
+const loading = document.getElementById("loadingOverlay");
 
 function getImage() {
-  console.log(idArt);
   let file = inImgArt.files[0];
   if (file) {
     imgArtShow.src = URL.createObjectURL(file);
 
     let formData = new FormData();
     formData.append("thumbnail", file);
+    loading.style.display = "flex";
     fetch(`${BASE_URL}/articles/${idArt}/thumbnail`, {
       method: "POST",
       headers: {
@@ -26,12 +27,14 @@ function getImage() {
     })
       .then((res) => res.json())
       .then((data) => {
-        alert("succes update");
-      });
+        showToast("Uploaded image Success!");
+        loading.style.display = "none";
+      })
   }
 }
 
 function getArt() {
+  loading.style.display = "flex";
   fetch(`${BASE_URL}/articles/${idArt}`, {
     method: "GET",
     headers: {
@@ -74,19 +77,18 @@ function getArt() {
             });
           }
         });
-
+      loading.style.display = "none";
       articleTitle.value = artID.data.title;
       articleContent.value = artID.data.content;
       imgArtShow.src = artID.data.thumbnail;
     });
 }
 getArt();
-function getAllCateg() {}
-getAllCateg();
 
+// -----> update Article <-----
 function updateArt(event) {
   event.preventDefault();
-  console.log(Number(articleCategory.value));
+  loading.style.display = "flex";
   let datas = {
     title: articleTitle.value,
     content: articleContent.value,
@@ -102,6 +104,8 @@ function updateArt(event) {
   })
     .then((res) => res.json())
     .then((data) => {
-      console.log(data);
+      showToast(data.message);
+      loading.style.display = "none";
+      getArt();
     });
 }

@@ -71,7 +71,7 @@
                     <!-- Buttons -->
                     <div class="d-flex justify-content-end gap-2">
                         <a href="all-articles.html" class="btn btn-outline-secondary px-4">
-                            Cancel
+                            Back
                         </a>
                         <button type="submit" class="btn btn-primary px-4" id="btnUpdate"
                             style="background-color:#6f42c1; border-color:#6f42c1;">
@@ -82,11 +82,24 @@
                 </form>
             </div>
         </div>
-
     </div>
+
+    <!-------------- Loading Action------------- -->
+    <section>
+        <div id="loadingOverlay">
+            <div class="cube-loader">
+                <div class="cube"></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </section>
 
     <!-- JS -->
     <script src="../assets/js/own/update-art.js"></script>
+    <script src="../assets/vendor/toast.js"></script>
 </body>
 
 </html>
