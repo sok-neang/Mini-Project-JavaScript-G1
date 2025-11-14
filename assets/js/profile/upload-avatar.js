@@ -1,4 +1,3 @@
-
 if (localStorage.getItem('token')) {
     getProfile();
 } else {

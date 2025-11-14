@@ -1,5 +1,3 @@
-const BASE_URL = "http://blogs.csm.linkpc.net/api/v1";
-let myToken = localStorage.getItem("token");
 let tbArticle_body = document.getElementById("tbArticle-body");
 const loading = document.getElementById("loadingOverlay");
 

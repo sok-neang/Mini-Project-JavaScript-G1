@@ -1,6 +1,4 @@
-const BASE_URL = "http://blogs.csm.linkpc.net/api/v1";
 let idArt = localStorage.getItem("idArt");
-let myToken = localStorage.getItem("token");
 
 let articleTitle = document.getElementById("articleTitle");
 let articleContent = document.getElementById("articleContent");

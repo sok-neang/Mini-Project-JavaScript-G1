@@ -5,7 +5,7 @@ document.querySelector('.logout').addEventListener('click', function(event) {
     logoutModal.show();
 });
 
-document.getElementById('confirmLogoutBtn').addEventListener('click', function() {
+document.getElementById('confirmLogoutBtn').onclick = () => {
     const logoutModal = bootstrap.Modal.getInstance(document.getElementById('logoutModal'));
     logoutModal.hide();
 
@@ -25,4 +25,4 @@ document.getElementById('confirmLogoutBtn').addEventListener('click', function()
         console.error("Logout error:", err);
         alert("Failed to log out!");
     });
-});
+}

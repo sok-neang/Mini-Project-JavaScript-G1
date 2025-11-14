@@ -1,7 +1,5 @@
 let id_creator = sessionStorage.getItem('articleID');
 let show = document.getElementById('creator-articles');
-const BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
-const myToken = localStorage.getItem('token');
 
 function get_creator() {
     fetch(`${BASE_URL}/articles/by/${id_creator}?_page=1&_per_page=10&sortBy=createdAt&sortDir=asc`, {

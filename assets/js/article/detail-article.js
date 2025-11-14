@@ -1,5 +1,4 @@
 let id = sessionStorage.getItem("articleID");
-const BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
 let all_articles = document.getElementById('all-article');
 
 function article_Detail(){
@@ -11,6 +10,7 @@ function article_Detail(){
     })
     .then(res => res.json())
     .then(data => {
+        console.log(data);
         const article = data.data;
         all_articles.innerHTML = `
             <div class="col-12">
@@ -22,7 +22,7 @@ function article_Detail(){
                         
                         <div class="d-flex align-items-center justify-content-between text-muted small">
                             <div class="d-flex align-items-center gap-3">
-                                <img onclick="creator_ID(${article.id})" src="${article.creator.avatar}" class="rounded-circle" alt="Author Avatar" width="40" height="40">
+                                <img onclick="creator_ID(${article.creator.id})" src="${article.creator.avatar}" class="rounded-circle" alt="Author Avatar" width="40" height="40">
                                 <span class="fw-semibold text-primary">${article.creator.firstName} ${article.creator.lastName}</span>
                             </div>
                             <span>
@@ -37,7 +37,7 @@ function article_Detail(){
 
                     <div class="mt-4 pt-3 border-top">
                         <span class="badge bg-primary-subtle text-primary-emphasis rounded-pill p-2">
-                            Category: ${article.category}
+                            Category: ${article.category.name}
                         </span>
                     </div>
                 </div>

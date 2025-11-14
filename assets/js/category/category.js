@@ -1,4 +1,3 @@
-let base_url = "http://blogs.csm.linkpc.net/api/v1";
 let categoryName = document.getElementById("categoryName");
 let editCategoryName = document.getElementById("editCategoryName");
 let category_tableBody = document.getElementById("categoryTableBody");
@@ -8,14 +7,11 @@ let createCategoryForm = document.getElementById("createCategoryForm");
 let cancelCategoryBtn = document.getElementById("cancelCategoryBtn");
 const loading = document.getElementById("loadingOverlay");
 
-// ----->  Add New Category <-----
-let token = localStorage.getItem("token");
-
 // ----->  get all categories <-----
 function getAllCategory() {
   loading.style.display = "flex";
   fetch(
-    base_url + "/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC"
+    BASE_URL + "/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC"
   )
     .then((res) => res.json())
     .then((data) => {
@@ -47,11 +43,11 @@ getAllCategory();
 
 // ----->
 saveCategoryBtn.addEventListener("click", function () {
-  fetch(base_url + "/categories", {
+  fetch(BASE_URL + "/categories", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${myToken}`,
     },
     body: JSON.stringify({
       name: categoryName.value,
@@ -81,7 +77,7 @@ let category_id;
 let newCategory;
 function editCategory(id) {
   loading.style.display = "flex";
-  fetch(base_url + `/categories/${id}`)
+  fetch(BASE_URL + `/categories/${id}`)
     .then((res) => res.json())
     .then((data) => {
       let name = data.data.name;
@@ -98,11 +94,11 @@ document
   .getElementById("updateCategoryBtn")
   .addEventListener("click", function () {
     loading.style.display = "flex";
-    fetch(base_url + `/categories/${category_id}`, {
+    fetch(BASE_URL + `/categories/${category_id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
+        Authorization: `Bearer ${myToken}`,
       },
       body: JSON.stringify({
         name: editCategoryName.value,
@@ -124,10 +120,10 @@ function deleteCategory(id) {
   document
     .getElementById("deleteCategoryBtn")
     .addEventListener("click", function () {
-      fetch(base_url + `/categories/${id}`, {
+      fetch(BASE_URL + `/categories/${id}`, {
         method: "DELETE",
         headers: {
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${myToken}`,
         },
       })
         .then((res) => res.json())

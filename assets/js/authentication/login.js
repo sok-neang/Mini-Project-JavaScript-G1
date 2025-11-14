@@ -15,9 +15,9 @@ function Login_Form(event) {
   const show_time = document.getElementById("show_time");
 
   // clear previous
-  if (v_email) v_email.innerText = "";
-  if (v_pass) v_pass.innerText = "";
-  if (toastBody) toastBody.innerText = "";
+  v_email.innerText = "";
+  v_pass.innerText = "";
+ toastBody.innerText = "";
 
   const emailVal = (emailInput() || {}).value ? emailInput().value.trim() : "";
   const passVal = (passwordInput() || {}).value || "";

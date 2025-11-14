@@ -1,7 +1,3 @@
-const API_BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
-const TOKEN = localStorage.getItem('token') || '';
-console.log(TOKEN);
-
 // Show notification message
 function showToast(title, message, type = 'success') {
     let container = document.querySelector('.custom-toast-container');
@@ -35,10 +31,10 @@ function showToast(title, message, type = 'success') {
 function getAllCateg() {
     const select = document.getElementById('articleCategory');
     if (!select) return;
-    fetch(`${API_BASE_URL}/categories`, {
+    fetch(`${BASE_URL}/categories`, {
         headers: {
             'Accept': 'application/json',
-            'Authorization': 'Bearer ' + TOKEN,
+            'Authorization': 'Bearer ' + myToken,
             'Content-Type': 'application/json'
         }
     })
@@ -107,10 +103,10 @@ window.onload = function () {
                 return;
             }
 
-            fetch(`${API_BASE_URL}/articles`, {
+            fetch(`${BASE_URL}/articles`, {
                 method: 'POST',
                 headers: {
-                    'Authorization': "Bearer " + TOKEN,
+                    'Authorization': "Bearer " + myToken,
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
@@ -121,9 +117,9 @@ window.onload = function () {
                     var articleId = created.id;
                     var formData = new FormData();
                     formData.append('thumbnail', image);
-                    return fetch(API_BASE_URL + '/articles/' + articleId + '/thumbnail', {
+                    return fetch(BASE_URL + '/articles/' + articleId + '/thumbnail', {
                         method: 'POST',
-                        headers: { 'Authorization': 'Bearer ' + TOKEN },
+                        headers: { 'Authorization': 'Bearer ' + myToken },
                         body: formData
                     });
                 })
@@ -147,6 +143,6 @@ window.onload = function () {
         };
     }
 
-    // 4) Load categories
+    // Load categories
     getAllCateg();
 };
