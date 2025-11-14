@@ -17,9 +17,8 @@ function getAll_Article(){
 .then(data => {
     data.data.items.forEach(element => {
         let date = element.createdAt.toString();
-        console.log(date);
-
-        all_articles.innerHTML += `
+        if(element.category.name != null){
+            all_articles.innerHTML += `
                     <div class="col-md-4">
                         <div class="article-card card" onclick="viewDetail(${element.id})">
                             <img src="${element.thumbnail}" class="card-img-top" alt="..." height="220px">
@@ -35,8 +34,8 @@ function getAll_Article(){
                         </div>
                     </div>
                 `
+        }
     });
-
 })
 }
 getAll_Article()

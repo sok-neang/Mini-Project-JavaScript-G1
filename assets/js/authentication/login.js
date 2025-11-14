@@ -14,6 +14,9 @@ function Login_Form(event) {
     const toastIcon = document.querySelector('.toast-icon');
     const show_time = document.getElementById('show_time');
 
+    
+    console.log(v_email.innerHTML= 'test') 
+
     // clear previous
     if (v_email) v_email.innerText = '';
     if (v_pass) v_pass.innerText = '';
