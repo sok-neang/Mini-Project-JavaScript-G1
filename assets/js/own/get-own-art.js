@@ -5,7 +5,7 @@ const loading = document.getElementById("loadingOverlay");
 
 function fmDate(createDate){
     let fmCreateDate = new Date(createDate);
-   return fmCreateDate.toDateString();
+    return fmCreateDate.toDateString();
 }
 
 function getAllArt() {
