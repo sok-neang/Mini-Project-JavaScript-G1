@@ -8,7 +8,7 @@ let createCategoryForm = document.getElementById('createCategoryForm');
 let cancelCategoryBtn = document.getElementById('cancelCategoryBtn');
 
 // ----->  get all categories <-----
-function getAllCategory(){
+function getAllCategory() {
     fetch(base_url + '/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC')
         .then(res => res.json())
         .then(data => {
@@ -33,8 +33,8 @@ function getAllCategory(){
                     </div>
                 </td>
             </tr>`;
+            });
         });
-    });
 }
 getAllCategory();
 
@@ -43,10 +43,10 @@ let token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjUzMCwiaWF0IjoxNzYyNz
 saveCategoryBtn.addEventListener('click', function () {
     fetch(base_url + '/categories',
         {
-            method : "POST",
+            method: "POST",
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization' : `Bearer ${token}`,
+                'Authorization': `Bearer ${token}`,
             },
             body: JSON.stringify({
                 name: categoryName.value
@@ -62,11 +62,11 @@ saveCategoryBtn.addEventListener('click', function () {
             else {
                 categoryName.value = '';
                 ShowError.innerHTML = '';
-                showToast("Category",data['message']);
+                showToast("Category", data['message']);
             }
             getAllCategory();
         });
-    });
+});
 cancelCategoryBtn.addEventListener('click', function () {
     ShowError.innerHTML = ' ';
     categoryName.value = '';
@@ -97,9 +97,9 @@ document.getElementById('updateCategoryBtn').addEventListener('click', function 
                 'Authorization': `Bearer ${token}`,
             },
             body: JSON.stringify(
-                 {
-                    name : editCategoryName.value
-                 }
+                {
+                    name: editCategoryName.value
+                }
             ),
         })
         .then(res => res.json())
@@ -168,4 +168,15 @@ function createToastContainer() {
     container.className = 'custom-toast-container';
     document.body.appendChild(container);
     return container;
+
+
+}
+// Sidebar Dropdown Toggle
+const myArticlesDropdown = document.getElementById('myArticlesDropdown');
+if (myArticlesDropdown) {
+    myArticlesDropdown.addEventListener('click', function (e) {
+        e.preventDefault();
+        const parentLi = this.closest('.menu-item-dropdown');
+        parentLi.classList.toggle('open');
+    });
 }
