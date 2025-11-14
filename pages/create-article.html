@@ -171,14 +171,17 @@
                                         </div>
                                     </div>
                                     <div class="card-body p-4">
-                                        <form class="create-article-form">
+                                        <form class="create-article-form needs-validation" novalidate>
                                             <!-- Title -->
                                             <div class="mb-4">
-                                                <label for="articleTitle" class="form-label fw-semibold">
+                                                <label for="articleTitle" class="form-label fw-semibold" id="articleTittle">
                                                     Title <span class="text-danger">*</span>
                                                 </label>
                                                 <input type="text" class="form-control form-control-custom"
                                                     id="articleTitle" placeholder="Title of the article" required>
+                                                <div class="invalid-feedback">
+                                                    Please provide a title for the article.
+                                                </div>
                                             </div>
 
                                             <!-- Category -->
@@ -189,6 +192,9 @@
                                                     name="category" required>
                                                     <option disabled selected value="">Select a Category</option>
                                                 </select>
+                                                <div class="invalid-feedback">
+                                                    Please select a category for the article.
+                                                </div>
                                             </div>
 
                                             <!-- Thumbnail -->
@@ -204,6 +210,9 @@
                                                             id="previewImage">
                                                     </div>
                                                 </div>
+                                                <div class="invalid-feedback">
+                                                    Please upload a thumbnail image for the article.
+                                                </div>
                                             </div>
 
                                             <!-- Content -->
@@ -214,6 +223,10 @@
                                                 <textarea class="form-control form-control-custom" id="articleContent"
                                                     rows="8" placeholder="Write your article content here..."
                                                     required></textarea>
+                                                <div class="invalid-feedback" id="articleContentFeedback">
+                                                    Please provide content for the article.
+                                                </div>
+                                                </div>
                                             </div>
 
                                             <!-- Action Buttons -->
@@ -221,7 +234,7 @@
                                                 <a href="all-articles.html" class="btn btn-outline-secondary flex-fill">
                                                     <i class="bi bi-arrow-left me-2"></i>Back to Articles
                                                 </a>
-                                                <button type="submit" class="btn btn-primary-custom flex-fill">
+                                                <button type="submit" class="btn btn-primary-custom flex-fill" id="publish" onclick="publishArticle()">
                                                     <i class="bi bi-send me-2"></i>Publish Now
                                                 </button>
                                             </div>

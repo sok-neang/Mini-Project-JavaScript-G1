@@ -874,6 +874,13 @@ img{
   padding-bottom: 2rem;
 }
 
+.content-wrapper .profile {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border: 2px solid #f0f0f0;
+}
+
 .layout-page .navbar .dropdown>a,
 .layout-page .navbar .dark-light-btn a,
 .layout-page .navbar .search-bar {

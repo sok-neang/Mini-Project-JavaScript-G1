@@ -2,6 +2,40 @@ const API_BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
 const TOKEN = localStorage.getItem('token') || '';
 console.log(TOKEN);
 
+// Bootstrap form validation
+(function () {
+  'use strict'
+
+  var forms = document.querySelectorAll('.needs-validation')
+  const content = document.getElementById('articleContent');
+  const contentFeedback = document.getElementById('articleContentFeedback');
+
+    if (content && contentFeedback) {
+        content.addEventListener('input', function () {
+            if (content.value.trim().length < 10) {
+                content.setCustomValidity('Invalid');
+                contentFeedback.textContent = 'Content must be at least 10 characters long.';
+            } else {
+                content.setCustomValidity('');
+                contentFeedback.textContent = '';
+            }
+        });
+    }
+
+  Array.prototype.slice.call(forms)
+    .forEach(function (form) {
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+
+        form.classList.add('was-validated')
+      }, false)
+    })
+})()
+
+
 // Show notification message
 function showToast(title, message, type = 'success') {
     let container = document.querySelector('.custom-toast-container');
