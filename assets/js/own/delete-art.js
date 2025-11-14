@@ -1,2 +1,17 @@
-const BASE_URL = "http://blogs.csm.linkpc.net/api/v1";
-let myToken = localStorage.getItem("token");
+function getArtId(id) {
+    let deleteArtModal = document.getElementById('deleteArtModal');
+  console.log(id);
+  document.getElementById("btnDeleteArt").onclick = () => {
+    fetch(`${BASE_URL}/articles/${id}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${myToken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        console.log(data);
+        getAllArt();
+      });
+  };
+}

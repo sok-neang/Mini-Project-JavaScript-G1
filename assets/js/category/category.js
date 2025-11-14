@@ -43,23 +43,29 @@ document.addEventListener('DOMContentLoaded', function () {
                         <button class="btn btn-sm btn-outline-danger delete-category-btn" title="Delete">
 =======
 let base_url = "http://blogs.csm.linkpc.net/api/v1";
-let categoryName = document.getElementById('categoryName');
-let editCategoryName = document.getElementById('editCategoryName');
-let category_tableBody = document.getElementById('categoryTableBody');
-let saveCategoryBtn = document.getElementById('saveCategoryBtn');
-let ShowError = document.getElementById('ShowError');
-let createCategoryForm = document.getElementById('createCategoryForm');
-let cancelCategoryBtn = document.getElementById('cancelCategoryBtn');
+let categoryName = document.getElementById("categoryName");
+let editCategoryName = document.getElementById("editCategoryName");
+let category_tableBody = document.getElementById("categoryTableBody");
+let saveCategoryBtn = document.getElementById("saveCategoryBtn");
+let ShowError = document.getElementById("ShowError");
+let createCategoryForm = document.getElementById("createCategoryForm");
+let cancelCategoryBtn = document.getElementById("cancelCategoryBtn");
+const loading = document.getElementById("loadingOverlay");
+
+// ----->  Add New Category <-----
+let token = localStorage.getItem("token");
 
 // ----->  get all categories <-----
-function getAllCategory(){
-    fetch(base_url + '/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC')
-        .then(res => res.json())
-        .then(data => {
-            let category = data.data.items;
-            category.forEach((el) => {
-                category_tableBody.innerHTML +=
-                    `<tr data-category="${el.name}">
+function getAllCategory() {
+  loading.style.display = "flex";
+  fetch(
+    base_url + "/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC"
+  )
+    .then((res) => res.json())
+    .then((data) => {
+      let category = data.data.items;
+      category.forEach((el) => {
+        category_tableBody.innerHTML += `<tr data-category="${el.name}">
                 <td class="fw-medium">${el.name}</td>
                 <td>
                     <div class="action-buttons">
@@ -69,7 +75,7 @@ function getAllCategory(){
                             <i class="bi bi-pencil"></i>
                         </button>
                         <button
-                            data-bs-target="#deleteCategoryModal" data-bs-toggle="modal"
+                            data-bs-toggle="modal" data-bs-target="#deleteCategoryModal"
                             class="btn btn-sm btn-outline-danger delete-category-btn"
                             title="Delete" onclick="deleteCategory(${el.id})">
 >>>>>>> origin/main
@@ -213,101 +219,110 @@ function getAllCategory(){
 // Toast notification function
 =======
             </tr>`;
-        });
+      });
+      loading.style.display = "none";
     });
 }
 getAllCategory();
 
-// ----->  Add New Category <-----
-let token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjUzMCwiaWF0IjoxNzYyNzU1MDMxLCJleHAiOjE3NjMzNTk4MzF9.hi12Mr5B74egklyE3gU0sBaadsJM8p9hRFx7naQ5DoQ';
-saveCategoryBtn.addEventListener('click', function () {
-    fetch(base_url + '/categories',
-        {
-            method : "POST",
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization' : `Bearer ${token}`,
-            },
-            body: JSON.stringify({
-                name: categoryName.value
-            })
-        })
-        .then(res => res.json())
-        .then(data => {
-            console.log('data ', data['message']);
-            if (data['result'] === false) {
-                console.log(data['result']);
-                ShowError.innerHTML = `<span style="color: red ;">${data['message']}</span>`;
-            }
-            else {
-                categoryName.value = '';
-                ShowError.innerHTML = '';
-                showToast("Category",data['message']);
-            }
-            getAllCategory();
-        });
+// ----->
+saveCategoryBtn.addEventListener("click", function () {
+  fetch(base_url + "/categories", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      name: categoryName.value,
+    }),
+  })
+    .then((res) => res.json())
+    .then((data) => {
+      console.log("data ", data["message"]);
+      if (data["result"] === false) {
+        console.log(data["result"]);
+        ShowError.innerHTML = `<span style="color: red ;">${data["message"]}</span>`;
+      } else {
+        categoryName.value = "";
+        ShowError.innerHTML = "";
+        showToast("Category", data["message"]);
+      }
+      getAllCategory();
     });
-cancelCategoryBtn.addEventListener('click', function () {
-    ShowError.innerHTML = ' ';
-    categoryName.value = '';
+});
+cancelCategoryBtn.addEventListener("click", function () {
+  ShowError.innerHTML = " ";
+  categoryName.value = "";
 });
 
 // ----->  Update Category <-----
 let category_id;
 let newCategory;
 function editCategory(id) {
-    fetch(base_url + `/categories/${id}`)
-        .then(res => res.json())
-        .then(data => {
-            console.log(id);
-            console.log(data)
-            let name = data.data.name;
-            console.log(name);
-            editCategoryName.value = `${name}`;
-            category_id = id;
-        });
+  loading.style.display = "flex";
+  fetch(base_url + `/categories/${id}`)
+    .then((res) => res.json())
+    .then((data) => {
+      let name = data.data.name;
+      editCategoryName.value = `${name}`;
+      category_id = id;
+    });
+    loading.style.display = "none";
+  // remove style from bntDelete cuz it's have error when we click btn close in modal
+  document.getElementById("btnClose").onclick = () => {
+    document.getElementById("editCategoryModal").removeAttribute("style");
+  };
 }
-document.getElementById('updateCategoryBtn').addEventListener('click', function () {
-    console.log(category_id);
-    fetch(base_url + `/categories/${category_id}`,
-        {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json",
-                'Authorization': `Bearer ${token}`,
-            },
-            body: JSON.stringify(
-                 {
-                    name : editCategoryName.value
-                 }
-            ),
-        })
-        .then(res => res.json())
-        .then(data => {
-            getAllCategory();
-            document.getElementById('editCategoryModal').classList.add('d-none');
-            document.getElementById('editCategoryModal').classList.remove('show');
-        });
-});
-
+document
+  .getElementById("updateCategoryBtn")
+  .addEventListener("click", function () {
+    loading.style.display = "flex";
+    fetch(base_url + `/categories/${category_id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        name: editCategoryName.value,
+      }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        document.getElementById("editCategoryModal").classList.add("d-none");
+        document.getElementById("editCategoryModal").classList.remove("show");
+        getAllCategory();
+      });
+      loading.style.display = "none";
+  });
 
 // -----> Delete Category <-----
+// let myModal = new bootstrap.Modal(document.getElementById('deleteCategoryModal'));
 function deleteCategory(id) {
-    document.getElementById('deleteCategoryBtn').addEventListener('click', function () {
-        fetch(base_url + `/categories/${id}`,
-            {
-                method: 'DELETE',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                }
-            }
-        )
-            .then(res => res.json())
-            .then(data => {
-                showToast("Category", data.message);
-            });
+  // myModal.show();
+  document
+    .getElementById("deleteCategoryBtn")
+    .addEventListener("click", function () {
+      fetch(base_url + `/categories/${id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          showToast("Category", data.message);
+          getAllCategory();
+        });
     });
+
+  // remove style from bntDelete cuz it's have error when we click btn close in modal
+  document.getElementById("btnClose").onclick = () => {
+    document.getElementById("deleteCategoryModal").removeAttribute("style");
+  };
 }
+<<<<<<< HEAD
 
 
 // -----> Toast notification function <-----
@@ -360,4 +375,6 @@ function createToastContainer() {
 }
 =======
 }
+>>>>>>> origin/main
+=======
 >>>>>>> origin/main
