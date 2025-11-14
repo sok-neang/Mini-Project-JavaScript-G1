@@ -1,8 +1,6 @@
 //---------- Form Update Profile-------
-
 function EditProfile(event) {
     event.preventDefault();
-
     let firstName = document.getElementById('firstName').value;
     let lastName = document.getElementById('lastName').value;
     let email = document.getElementById('email').value;

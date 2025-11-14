@@ -1,56 +1,53 @@
-const BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
+const BASE_URL = "http://blogs.csm.linkpc.net/api/v1";
 
 function Login_Form(event) {
-    event.preventDefault();
+  event.preventDefault();
 
-    const emailInput = () => document.getElementById('loginEmail');
-    const passwordInput = () => document.getElementById('loginPassword');
+  const emailInput = () => document.getElementById("loginEmail");
+  const passwordInput = () => document.getElementById("loginPassword");
 
-    const loading = document.getElementById('loadingOverlay');
-    const v_email = document.getElementById('validate-loginEmail');
-    const v_pass = document.getElementById('validate-loginPassword');
-    const toastEl = document.getElementById('liveToast');
-    const toastBody = document.getElementById('toastBody');
-    const toastIcon = document.querySelector('.toast-icon');
-    const show_time = document.getElementById('show_time');
+  const loading = document.getElementById("loadingOverlay");
+  const v_email = document.getElementById("validate-loginEmail");
+  const v_pass = document.getElementById("validate-loginPassword");
+  const toastEl = document.getElementById("liveToast");
+  const toastBody = document.getElementById("toastBody");
+  const toastIcon = document.querySelector(".toast-icon");
+  const show_time = document.getElementById("show_time");
 
-    
-    console.log(v_email.innerHTML= 'test') 
+  // clear previous
+  if (v_email) v_email.innerText = "";
+  if (v_pass) v_pass.innerText = "";
+  if (toastBody) toastBody.innerText = "";
 
-    // clear previous
-    if (v_email) v_email.innerText = '';
-    if (v_pass) v_pass.innerText = '';
-    if (toastBody) toastBody.innerText = '';
+  const emailVal = (emailInput() || {}).value ? emailInput().value.trim() : "";
+  const passVal = (passwordInput() || {}).value || "";
+  const emailPattern = /^[\w-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-    const emailVal = (emailInput() || {}).value ? emailInput().value.trim() : '';
-    const passVal = (passwordInput() || {}).value || '';
-    const emailPattern = /^[\w-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  let hasError = false;
+  if (!emailVal) {
+    if (v_email) v_email.innerText = "Email is required.";
+    hasError = true;
+  } else if (!emailPattern.test(emailVal)) {
+    if (v_email) v_email.innerText = "Invalid email format.";
+    hasError = true;
+  }
 
-    let hasError = false;
-    if (!emailVal) {
-        if (v_email) v_email.innerText = 'Email is required.';
-        hasError = true;
-    } else if (!emailPattern.test(emailVal)) {
-        if (v_email) v_email.innerText = 'Invalid email format.';
-        hasError = true;
-    }
+  if (!passVal) {
+    if (v_pass) v_pass.innerText = "Password is required.";
+    hasError = true;
+  }
 
-    if (!passVal) {
-        if (v_pass) v_pass.innerText = 'Password is required.';
-        hasError = true;
-    }
+  if (hasError) return;
 
-    if (hasError) return;
+  if (loading) loading.style.display = "flex";
 
-    if (loading) loading.style.display = 'flex';
+  const now = new Date();
+  const time = now.getSeconds();
 
-    const now = new Date();
-    const time = now.getSeconds();
-
-    const data = { 
-        email: emailVal, 
-        password: passVal 
-    };
+  const data = {
+    email: emailVal,
+    password: passVal,
+  };
 
   fetch(`${BASE_URL}/auth/login`, {
     method: "POST",
