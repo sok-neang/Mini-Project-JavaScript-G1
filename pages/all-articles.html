@@ -14,10 +14,10 @@
 </head>
 
 <body>
-    <main>
+    <main style="animation: pageLoad 0.6s ease-out;">
         <div class="container-fluid container-layout p-0">
             <div class="row g-0">
-                <div class="col-3">
+                <div class="col-12 col-md-4 col-lg-3">
                     <div class="bg-aside">
                         <!-- Menu -->
                         <aside id="layout-menu" class="layout-menu p-4">
@@ -71,18 +71,18 @@
                         </aside>
                     </div>
                 </div>
-                <div class="col-9">
+                <div class="col-12 col-md-8 col-lg-9">
                     <!-- Layout container -->
                     <div class="layout-page mx-4 mt-2">
                         <!-- Navbar -->
                         <nav class="navbar rounded-2 d-flex align-items-center">
-                            <div class="row g-0 d-flex align-items-center">
-                                <div class="col-7">
+                            <div class="row g-0 d-flex align-items-center w-100">
+                                <div class="col-12 col-lg-7 mb-2 mb-lg-0">
                                     <div>
                                         <h3 class="m-0">All Articles</h3>
                                     </div>
                                 </div>
-                                <div class="col-5">
+                                <div class="col-12 col-lg-5">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <div class="search-bar">
                                             <i class="bi bi-search ps-2"></i>
@@ -161,25 +161,31 @@
                             <!-- Content -->
                             <div id="mainContent">
                                 <!-- All Articles Content -->
-                                <div class="card shadow-sm border-0">
-                                    <div class="card-header bg-white border-bottom py-3">
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div>
-                                                <h4 class="mb-1">My Articles</h4>
-                                                <p class="text-muted small mb-0">Create and manage your articles</p>
+                                <div class="card shadow-sm border-0" style="animation: fadeInUp 0.5s ease-out;">
+                                    <div class="card-header bg-gradient border-0 py-4">
+                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                                            <div class="d-flex align-items-center gap-3">
+                                                <div class="icon-wrapper">
+                                                    <i class="bi bi-collection fs-3 text-white"></i>
+                                                </div>
+                                                <div>
+                                                    <h4 class="mb-1 text-white fw-bold">My Articles</h4>
+                                                    <p class="text-white-50 small mb-0">Create and manage your articles
+                                                    </p>
+                                                </div>
                                             </div>
-                                            <a href="create-article.html" class="btn btn-primary-custom">
+                                            <a href="create-article.html" class="btn btn-light">
                                                 <i class="bi bi-plus-circle me-2"></i>Create Article
                                             </a>
                                         </div>
                                     </div>
-                                    <div class="card-body">
+                                    <div class="card-body p-4 p-lg-5">
                                         <!-- Search Bar -->
-                                        <div class="mb-3">
+                                        <div class="mb-4">
                                             <div class="search-box">
                                                 <i class="bi bi-search"></i>
-                                                <input type="search" class="form-control"
-                                                    placeholder="Search article...">
+                                                <input type="search" class="form-control form-control-modern"
+                                                    placeholder="Search articles...">
                                             </div>
                                         </div>
 
