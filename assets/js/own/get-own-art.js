@@ -1,13 +1,15 @@
 const BASE_URL = "http://blogs.csm.linkpc.net/api/v1";
 let myToken = localStorage.getItem("token");
 let tbArticle_body = document.getElementById("tbArticle-body");
+const loading = document.getElementById("loadingOverlay");
 
 function fmDate(createDate){
     let fmCreateDate = new Date(createDate);
-   return fmCreateDate.toDateString();
+    return fmCreateDate.toDateString();
 }
 
 function getAllArt() {
+  loading.style.display = "flex";
   fetch(`${BASE_URL}/articles/own`, {
     method: "GET",
     headers: {
@@ -17,11 +19,9 @@ function getAllArt() {
   })
     .then((res) => res.json())
     .then((data) => {
-      console.log(data);
       let itemsArt = data.data.items;
-      console.log(itemsArt);
       itemsArt.forEach((element) => {
-        console.log(element.thumbnail);
+
         tbArticle_body.innerHTML += `
             <tr>
                 <td>
@@ -33,7 +33,7 @@ function getAllArt() {
                 <td class="fw-medium">${element.title}</td>
                 <td><span class="badge bg-primary-custom">${
                   element.category == null
-                    ? element.category
+                    ? ""
                     : element.category.name
                 }</span></td>
                 <td class="text-muted small">${fmDate(element.createdAt)}</td>
@@ -44,7 +44,8 @@ function getAllArt() {
                             <i class="bi bi-pencil"></i>
                         </button>
                         <button class="btn btn-sm btn-outline-danger"
-                            title="Delete">
+                            title="Delete" data-bs-toggle="modal" data-bs-target="#deleteArtModal"
+                             onclick="getArtId(${element.id})">
                             <i class="bi bi-trash"></i>
                         </button>
                     </div>
@@ -52,15 +53,17 @@ function getAllArt() {
             </tr>
         `;
       });
+      loading.style.display = "none";
     })
-    .catch((err) => {})
-    .finally(() => {
-      // loadingOverlay.style.display = "none";
-    });
 }
 getAllArt();
 
 function updateArt(idArt){
   localStorage.setItem('idArt', idArt);
-  location.href = 'update-art.html'
+  location.href = 'update-artHT.html'
+}
+
+// remove style from bntDelete cuz it's have error when we click btn close in modal 
+document.getElementById('btnClose').onclick = () => {
+  document.getElementById('deleteArtModal').removeAttribute('style');
 }
