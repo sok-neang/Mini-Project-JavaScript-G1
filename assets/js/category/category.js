@@ -1,14 +1,17 @@
 let base_url = "http://blogs.csm.linkpc.net/api/v1";
-let categoryName = document.getElementById('categoryName');
-let editCategoryName = document.getElementById('editCategoryName');
-let category_tableBody = document.getElementById('categoryTableBody');
-let saveCategoryBtn = document.getElementById('saveCategoryBtn');
-let ShowError = document.getElementById('ShowError');
-let createCategoryForm = document.getElementById('createCategoryForm');
-let cancelCategoryBtn = document.getElementById('cancelCategoryBtn');
+let categoryName = document.getElementById("categoryName");
+let editCategoryName = document.getElementById("editCategoryName");
+let category_tableBody = document.getElementById("categoryTableBody");
+let saveCategoryBtn = document.getElementById("saveCategoryBtn");
+let ShowError = document.getElementById("ShowError");
+let createCategoryForm = document.getElementById("createCategoryForm");
+let cancelCategoryBtn = document.getElementById("cancelCategoryBtn");
+const loading = document.getElementById("loadingOverlay");
+
+// ----->  Add New Category <-----
 
 // ----->  get all categories <-----
-function getAllCategory() {
+function getAllCategory(){
     fetch(base_url + '/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC')
         .then(res => res.json())
         .then(data => {
@@ -25,7 +28,7 @@ function getAllCategory() {
                             <i class="bi bi-pencil"></i>
                         </button>
                         <button
-                            data-bs-target="#deleteCategoryModal" data-bs-toggle="modal"
+                            data-bs-toggle="modal" data-bs-target="#deleteCategoryModal"
                             class="btn btn-sm btn-outline-danger delete-category-btn"
                             title="Delete" onclick="deleteCategory(${el.id})">
                             <i class="bi bi-trash"></i>
@@ -33,8 +36,8 @@ function getAllCategory() {
                     </div>
                 </td>
             </tr>`;
-            });
         });
+    });
 }
 getAllCategory();
 
@@ -43,10 +46,10 @@ let token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjUzMCwiaWF0IjoxNzYyNz
 saveCategoryBtn.addEventListener('click', function () {
     fetch(base_url + '/categories',
         {
-            method: "POST",
+            method : "POST",
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`,
+                'Authorization' : `Bearer ${token}`,
             },
             body: JSON.stringify({
                 name: categoryName.value
@@ -62,11 +65,11 @@ saveCategoryBtn.addEventListener('click', function () {
             else {
                 categoryName.value = '';
                 ShowError.innerHTML = '';
-                showToast("Category", data['message']);
+                showToast("Category",data['message']);
             }
             getAllCategory();
         });
-});
+    });
 cancelCategoryBtn.addEventListener('click', function () {
     ShowError.innerHTML = ' ';
     categoryName.value = '';
@@ -76,16 +79,19 @@ cancelCategoryBtn.addEventListener('click', function () {
 let category_id;
 let newCategory;
 function editCategory(id) {
-    fetch(base_url + `/categories/${id}`)
-        .then(res => res.json())
-        .then(data => {
-            console.log(id);
-            console.log(data)
-            let name = data.data.name;
-            console.log(name);
-            editCategoryName.value = `${name}`;
-            category_id = id;
-        });
+  loading.style.display = "flex";
+  fetch(base_url + `/categories/${id}`)
+    .then((res) => res.json())
+    .then((data) => {
+      let name = data.data.name;
+      editCategoryName.value = `${name}`;
+      category_id = id;
+    });
+    loading.style.display = "none";
+  // remove style from bntDelete cuz it's have error when we click btn close in modal
+  document.getElementById("btnClose").onclick = () => {
+    document.getElementById("editCategoryModal").removeAttribute("style");
+  };
 }
 document.getElementById('updateCategoryBtn').addEventListener('click', function () {
     console.log(category_id);
@@ -97,9 +103,9 @@ document.getElementById('updateCategoryBtn').addEventListener('click', function 
                 'Authorization': `Bearer ${token}`,
             },
             body: JSON.stringify(
-                {
-                    name: editCategoryName.value
-                }
+                 {
+                    name : editCategoryName.value
+                 }
             ),
         })
         .then(res => res.json())
@@ -110,22 +116,24 @@ document.getElementById('updateCategoryBtn').addEventListener('click', function 
         });
 });
 
-
 // -----> Delete Category <-----
+// let myModal = new bootstrap.Modal(document.getElementById('deleteCategoryModal'));
 function deleteCategory(id) {
-    document.getElementById('deleteCategoryBtn').addEventListener('click', function () {
-        fetch(base_url + `/categories/${id}`,
-            {
-                method: 'DELETE',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                }
-            }
-        )
-            .then(res => res.json())
-            .then(data => {
-                showToast("Category", data.message);
-            });
+  // myModal.show();
+  document
+    .getElementById("deleteCategoryBtn")
+    .addEventListener("click", function () {
+      fetch(base_url + `/categories/${id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          showToast("Category", data.message);
+          getAllCategory();
+        });
     });
 }
 
@@ -168,15 +176,4 @@ function createToastContainer() {
     container.className = 'custom-toast-container';
     document.body.appendChild(container);
     return container;
-
-
-}
-// Sidebar Dropdown Toggle
-const myArticlesDropdown = document.getElementById('myArticlesDropdown');
-if (myArticlesDropdown) {
-    myArticlesDropdown.addEventListener('click', function (e) {
-        e.preventDefault();
-        const parentLi = this.closest('.menu-item-dropdown');
-        parentLi.classList.toggle('open');
-    });
 }
