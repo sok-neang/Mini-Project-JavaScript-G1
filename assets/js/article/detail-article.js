@@ -30,14 +30,12 @@ function article_Detail(){
                             </span>
                         </div>
                     </div>
-
                     <div class="article-content fs-5 text-break">
                         <p>${article.content}</p> 
                     </div>
-
                     <div class="mt-4 pt-3 border-top">
                         <span class="badge bg-primary-subtle text-primary-emphasis rounded-pill p-2">
-                            Category: ${article.category.name}
+                            Category: ${article.category == null? article.category: article.category.name}
                         </span>
                     </div>
                 </div>
@@ -57,6 +55,6 @@ function article_Detail(){
 article_Detail();
 
 function creator_ID(id) {
-    sessionStorage.setItem("articleID", id);
+    sessionStorage.setItem("creatorID", id);
     location.href = "creator.html";
 }

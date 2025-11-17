@@ -1,12 +1,19 @@
-document.querySelector('.logout').addEventListener('click', function(event) {
+const logoutModal = new bootstrap.Modal(document.getElementById('logoutModal'));
+
+function logout(event){
     event.preventDefault();
-
-    const logoutModal = new bootstrap.Modal(document.getElementById('logoutModal'));
     logoutModal.show();
-});
+}
 
-document.getElementById('confirmLogoutBtn').onclick = () => {
-    const logoutModal = bootstrap.Modal.getInstance(document.getElementById('logoutModal'));
+function cancel(event){
+    event.preventDefault();
+    document.activeElement.blur();
+    logoutModal.hide();
+}
+
+function confirm_logout(event){
+    event.preventDefault();
+    document.activeElement.blur();
     logoutModal.hide();
 
     fetch("http://blogs.csm.linkpc.net/api/v1/auth/logout", {

@@ -1,49 +1,57 @@
-const BASE_URL = "http://blogs.csm.linkpc.net/api/v1";
 
 function Login_Form(event) {
   event.preventDefault();
-
-  const emailInput = () => document.getElementById("loginEmail");
-  const passwordInput = () => document.getElementById("loginPassword");
-
+  //take value from input
+  const email = document.getElementById("loginEmail");
+  const password = document.getElementById("loginPassword");
+  //loading
   const loading = document.getElementById("loadingOverlay");
+  //element show required
   const v_email = document.getElementById("validate-loginEmail");
   const v_pass = document.getElementById("validate-loginPassword");
+  //toast
   const toastEl = document.getElementById("liveToast");
   const toastBody = document.getElementById("toastBody");
   const toastIcon = document.querySelector(".toast-icon");
   const show_time = document.getElementById("show_time");
-
-  // clear previous
-  v_email.innerText = "";
-  v_pass.innerText = "";
- toastBody.innerText = "";
-
-  const emailVal = (emailInput() || {}).value ? emailInput().value.trim() : "";
-  const passVal = (passwordInput() || {}).value || "";
+  //show time to fetch in toast
+  const now = new Date();
+  const time = now.getSeconds();
+  //make sure value correct from user input
+  const emailVal = email.value ? email.value.trim() : "";
+  const passVal = password.value || "";
+  //pattern validation
   const emailPattern = /^[\w-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  const passPattern =  /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+=<>?{}[\]~]).+$/;
 
-  let hasError = false;
+  let isError = false;
+
   if (!emailVal) {
-    if (v_email) v_email.innerText = "Email is required.";
-    hasError = true;
-  } else if (!emailPattern.test(emailVal)) {
-    if (v_email) v_email.innerText = "Invalid email format.";
-    hasError = true;
+    v_email.innerText = "Email is required.";
+    isError = true;
+  } 
+  else if (!emailPattern.test(emailVal)) {
+    v_email.innerText = "Invalid email format.";
+    isError = true;
   }
 
   if (!passVal) {
-    if (v_pass) v_pass.innerText = "Password is required.";
-    hasError = true;
+    v_pass.innerText = "Password is required.";
+    isError = true;
   }
+  else if (!passPattern.test(passVal)) {
+    v_pass.innerText = "Invalid password format.";
+    isError = true;
+  }
+//if input incorrect, it will return to back
+  if (isError){
+    toastEl.classList.remove('show');
+    toastEl.classList.add('hide');
+    return;
+  } 
+  loading.style.display = "flex";
 
-  if (hasError) return;
-
-  if (loading) loading.style.display = "flex";
-
-  const now = new Date();
-  const time = now.getSeconds();
-
+//data fomart send to API
   const data = {
     email: emailVal,
     password: passVal,
@@ -58,9 +66,7 @@ function Login_Form(event) {
   })
   .then(res => res.json())
   .then(data => {
-          
           show_time.innerHTML = time + " sec";
-
           if(data.result){
               localStorage.setItem('token',data.data.token);
               toastIcon.style.backgroundColor = '#28a745';
@@ -71,18 +77,9 @@ function Login_Form(event) {
           else {
               toastIcon.style.backgroundColor = '#dc3545';
               toastBody.innerHTML = data.message;
+              if (toastEl) new bootstrap.Toast(toastEl).show();
           }
           document.getElementById("loginForm").reset();
   })
-  .catch(err =>{
-      toastBody.innerHTML = err.message;
-      if (toastIcon) {
-          toastIcon.style.backgroundColor = '#dc3545';
-      }
-      if (toastEl) new bootstrap.Toast(toastEl).show();
-      document.getElementById("loginForm").reset();
-  })
-  .finally(() =>{
-      loadingOverlay.style.display = "none";
-  })
+  loadingOverlay.style.display = "none";
 }

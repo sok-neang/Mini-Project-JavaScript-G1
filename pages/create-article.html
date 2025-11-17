@@ -10,11 +10,13 @@
     <link rel="stylesheet" href="../assets/css/bootstrap.css">
     <!-- ---------- css style---------- -->
     <link rel="stylesheet" href="../assets/css/style.css">
+    <!-- Quill Editor CSS -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
     <title>Create Article - Blog</title>
 </head>
 
 <body>
-    <main>
+    <main style="animation: pageLoad 0.6s ease-out;">
         <div class="container-fluid container-layout p-0">
             <div class="row g-0">
                 <div class="col-12 col-md-4 col-lg-3">
@@ -145,7 +147,7 @@
                                                 </li>
 
                                                 <li>
-                                                    <a class="dropdown-item logout d-flex align-items-center gap-3 py-2 text-danger"
+                                                    <a onclick="logout(event)" class="dropdown-item logout d-flex align-items-center gap-3 py-2 text-danger"
                                                         href="#">
                                                         <i class="bi bi-box-arrow-right fs-5"></i>
                                                         Log Out
@@ -164,68 +166,113 @@
                             <!-- Content -->
                             <div id="mainContent">
                                 <!-- Create Article Content -->
-                                <div class="card shadow-sm border-0">
-                                    <div class="card-header bg-white border-bottom py-3">
-                                        <div>
-                                            <h4 class="mb-1">Create Article</h4>
-                                            <p class="text-muted small mb-0">Compose a new article and publish it to
-                                                your
-                                                platform.</p>
+                                <div class="card shadow-sm border-0" style="animation: fadeInUp 0.5s ease-out;">
+                                    <div class="card-header bg-gradient border-0 py-4">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="icon-wrapper">
+                                                <i class="bi bi-pencil-square fs-3 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="mb-1 text-white fw-bold">Create New Article</h4>
+                                                <p class="text-white-50 small mb-0">Share your thoughts and ideas with
+                                                    the world</p>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="card-body p-4">
+                                    <div class="card-body p-4 p-lg-5">
                                         <form class="create-article-form">
                                             <!-- Title -->
-                                            <div class="mb-4">
-                                                <label for="articleTitle" class="form-label fw-semibold">
-                                                    Title <span class="text-danger">*</span>
+                                            <div class="mb-4 form-group-modern">
+                                                <label for="articleTitle"
+                                                    class="form-label fw-semibold d-flex align-items-center gap-2">
+                                                    <i class="bi bi-type text-primary"></i>
+                                                    Article Title <span class="text-danger">*</span>
                                                 </label>
-                                                <input type="text" class="form-control form-control-custom"
-                                                    id="articleTitle" placeholder="Title of the article" required>
+                                                <input type="text" class="form-control form-control-modern"
+                                                    id="articleTitle"
+                                                    placeholder="Enter an engaging title for your article" required>
+                                                <small class="form-text text-muted mt-1">Choose a clear and compelling
+                                                    title</small>
                                             </div>
 
                                             <!-- Category -->
-                                            <div class="mb-4">
-                                                <label for="articleCategory" class="form-label fw-semibold">Category
-                                                    <span class="text-danger">*</span></label>
-                                                <select class="form-select form-control-custom" id="articleCategory"
+                                            <div class="mb-4 form-group-modern">
+                                                <label for="articleCategory"
+                                                    class="form-label fw-semibold d-flex align-items-center gap-2">
+                                                    <i class="bi bi-folder text-primary"></i>
+                                                    Category <span class="text-danger">*</span>
+                                                </label>
+                                                <select class="form-select form-control-modern" id="articleCategory"
                                                     name="category" required>
-                                                    <option disabled selected value="">Select a Category</option>
+                                                    <option disabled selected value="">Choose a category</option>
                                                 </select>
+                                                <small class="form-text text-muted mt-1">Select the most relevant
+                                                    category</small>
                                             </div>
 
                                             <!-- Thumbnail -->
-                                            <div class="mb-4">
-                                                <label for="articleThumbnail" class="form-label fw-semibold">
+                                            <div class="mb-4 form-group-modern">
+                                                <label for="articleThumbnail"
+                                                    class="form-label fw-semibold d-flex align-items-center gap-2">
+                                                    <i class="bi bi-image text-primary"></i>
                                                     Thumbnail <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="thumbnail-upload">
-                                                    <input type="file" class="form-control form-control-custom"
-                                                        id="articleThumbnail" accept="image/*" required>
-                                                    <div class="thumbnail-preview mt-2" id="thumbnailPreview">
-                                                        <img src="" alt="Preview" class="img-fluid rounded d-none"
-                                                            id="previewImage">
+                                                    <div class="file-upload-wrapper">
+                                                        <input type="file" class="form-control form-control-modern"
+                                                            id="articleThumbnail" accept="image/*" required>
+                                                        <div class="file-upload-hint">
+                                                            <i class="bi bi-cloud-upload fs-4 text-primary"></i>
+                                                            <p class="mb-0 mt-2"><strong>Click to upload</strong> or
+                                                                drag and drop</p>
+                                                            <small class="text-muted">PNG, JPG or WEBP (max.
+                                                                5MB)</small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="thumbnail-preview-container mt-3 d-none"
+                                                        id="thumbnailPreviewContainer">
+                                                        <div class="thumbnail-preview-wrapper">
+                                                            <img src="" alt="Preview" class="thumbnail-image"
+                                                                id="previewImage">
+                                                            <div class="thumbnail-overlay">
+                                                                <button type="button" class="btn-remove-image"
+                                                                    id="removeImageBtn">
+                                                                    <i class="bi bi-trash3"></i>
+                                                                </button>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
 
                                             <!-- Content -->
-                                            <div class="mb-4">
-                                                <label for="articleContent" class="form-label fw-semibold">
-                                                    Content <span class="text-danger">*</span>
+                                            <div class="mb-4 form-group-modern">
+                                                <label for="articleContent"
+                                                    class="form-label fw-semibold d-flex align-items-center gap-2">
+                                                    <i class="bi bi-textarea-t text-primary"></i>
+                                                    Article Content <span class="text-danger">*</span>
                                                 </label>
-                                                <textarea class="form-control form-control-custom" id="articleContent"
-                                                    rows="8" placeholder="Write your article content here..."
+                                                <small class="form-text text-muted mb-2 d-block">Write your article
+                                                    using the rich text editor below</small>
+                                                <div id="editor-container" class="editor-modern"
+                                                    style="height: 350px; background-color: white;"></div>
+                                                <textarea class="form-control form-control-modern d-none"
+                                                    id="articleContent" rows="3"
+                                                    placeholder="Write your article content here..."
                                                     required></textarea>
                                             </div>
 
                                             <!-- Action Buttons -->
-                                            <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
-                                                <a href="all-articles.html" class="btn btn-outline-secondary flex-fill">
-                                                    <i class="bi bi-arrow-left me-2"></i>Back to Articles
-                                                </a>
-                                                <button type="submit" class="btn btn-primary-custom flex-fill">
-                                                    <i class="bi bi-send me-2"></i>Publish Now
+                                            <div class="d-flex flex-column flex-sm-row gap-3 mt-5 pt-4 border-top"
+                                                style="border-color: rgba(123, 87, 224, 0.15) !important;">
+                                                <button type="button" onclick="window.location.href='all-articles.html'"
+                                                    class="btn btn-cancel-modern flex-fill">
+                                                    <i class="bi bi-x-circle me-2"></i>
+                                                    <span>Discard</span>
+                                                </button>
+                                                <button type="submit" class="btn btn-publish-modern flex-fill">
+                                                    <i class="bi bi-rocket-takeoff-fill me-2"></i>
+                                                    <span>Publish Now</span>
                                                 </button>
                                             </div>
                                         </form>
@@ -269,9 +316,64 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/profile/get-profile.js"></script>
+    <!-- Quill Editor JS -->
+     <script src="../assets/vendor/global-define.js"></script>
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script src="../assets/js/authentication/register.js"></script>
+    <script src="../assets/js/authentication/login.js"></script>
     <script src="../assets/js/article/articles.js"></script>
-    <script src="../assets/js/authentication/logout.js"></script>
+
+    <script>
+        // Image upload preview and removal functionality
+        const thumbnailInput = document.getElementById('articleThumbnail');
+        const fileUploadWrapper = document.querySelector('.file-upload-wrapper');
+        const previewContainer = document.getElementById('thumbnailPreviewContainer');
+        const previewImage = document.getElementById('previewImage');
+        const removeImageBtn = document.getElementById('removeImageBtn');
+
+        // Handle image selection
+        thumbnailInput.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+
+            if (file) {
+                // Validate file type
+                if (!file.type.startsWith('image/')) {
+                    alert('Please select a valid image file');
+                    return;
+                }
+
+                // Validate file size (5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size must be less than 5MB');
+                    return;
+                }
+
+                // Create preview
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    previewImage.src = event.target.result;
+
+                    // Hide upload area and show preview
+                    fileUploadWrapper.style.display = 'none';
+                    previewContainer.classList.remove('d-none');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Handle image removal
+        removeImageBtn.addEventListener('click', function () {
+            // Clear the file input
+            thumbnailInput.value = '';
+
+            // Clear preview image
+            previewImage.src = '';
+
+            // Show upload area and hide preview
+            fileUploadWrapper.style.display = 'block';
+            previewContainer.classList.add('d-none');
+        });
+    </script>
 </body>
 
 </html>

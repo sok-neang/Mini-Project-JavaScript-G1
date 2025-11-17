@@ -24,14 +24,14 @@ function showToast(title, message, type = 'success') {
 
     container.appendChild(toast);
     setTimeout(() => toast.classList.add('show'), 10);
-    setTimeout(() => toast.remove(), 5000);
+    setTimeout(() => toast.remove(), 2000);
 }
 
 // Fetch categories (Promise style)
 function getAllCateg() {
     const select = document.getElementById('articleCategory');
     if (!select) return;
-    fetch(`${BASE_URL}/categories`, {
+    fetch(`${BASE_URL}/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC`, {
         headers: {
             'Accept': 'application/json',
             'Authorization': 'Bearer ' + myToken,
@@ -53,6 +53,36 @@ function getAllCateg() {
 
 // Wait for page to load
 window.onload = function () {
+    // Initialize Quill Editor if container exists
+    const editorContainer = document.getElementById('editor-container');
+    if (editorContainer) {
+        quill = new Quill('#editor-container', {
+            theme: 'snow',
+            modules: {
+                toolbar: [
+                    [{ 'font': [] }],
+                    [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    [{ 'color': [] }, { 'background': [] }],
+                    [{ 'script': 'sub' }, { 'script': 'super' }],
+                    ['blockquote', 'code-block'],
+                    [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+                    [{ 'indent': '-1' }, { 'indent': '+1' }],
+                    [{ 'align': [] }],
+                    ['link', 'image', 'video'],
+                    ['clean']
+                ]
+            },
+            placeholder: 'Write content here...'
+        });
+
+        // Sync Quill content to hidden textarea
+        quill.on('text-change', function () {
+            const content = quill.root.innerHTML;
+            document.getElementById('articleContent').value = content;
+        });
+    }
+
     // 1) Sidebar dropdown
     const dropdown = document.getElementById('myArticlesDropdown');
     if (dropdown) {
@@ -65,6 +95,9 @@ window.onload = function () {
     // 2) Image preview
     const imageInput = document.getElementById('articleThumbnail');
     const preview = document.getElementById('previewImage');
+    const previewContainer = document.getElementById('thumbnailPreviewContainer');
+    const removeBtn = document.getElementById('removeImageBtn');
+
     if (imageInput && preview) {
         imageInput.onchange = (e) => {
             const file = e.target.files[0];
@@ -72,9 +105,18 @@ window.onload = function () {
             const reader = new FileReader();
             reader.onload = (ev) => {
                 preview.src = ev.target.result;
-                preview.classList.remove('d-none');
+                if (previewContainer) previewContainer.classList.remove('d-none');
             };
             reader.readAsDataURL(file);
+        };
+    }
+
+    // Remove image button
+    if (removeBtn && imageInput && preview && previewContainer) {
+        removeBtn.onclick = function () {
+            preview.src = '';
+            previewContainer.classList.add('d-none');
+            imageInput.value = '';
         };
     }
 
@@ -86,7 +128,10 @@ window.onload = function () {
             let title = document.getElementById('articleTitle').value.trim();
             let categoryRaw = document.getElementById('articleCategory').value;
             let categoryId = categoryRaw ? Number(categoryRaw) : null;
-            let content = document.getElementById('articleContent').value.trim();
+
+            // Get content from Quill editor
+            let content = quill ? quill.root.innerHTML.trim() : document.getElementById('articleContent').value.trim();
+
             let image = document.getElementById('articleThumbnail').files[0];
 
             if (!title || !categoryId || !content || !image) {
@@ -98,7 +143,13 @@ window.onload = function () {
                 showToast('Error', 'Title must be at least 3 characters', 'error');
                 return;
             }
-            if (content.length < 10) {
+
+            // Check if content is empty (removing HTML tags)
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = content;
+            const textContent = tempDiv.textContent || tempDiv.innerText || '';
+
+            if (textContent.trim().length < 10) {
                 showToast('Error', 'Content must be at least 10 characters', 'error');
                 return;
             }
@@ -126,6 +177,7 @@ window.onload = function () {
                 .then(() => {
                     showToast('Success', 'Article published!', 'success');
                     form.reset();
+                    if (quill) quill.setContents([]);
                     if (preview) preview.classList.add('d-none');
                     setTimeout(() => { window.location.href = 'all-articles.html'; }, 1200);
                 })
