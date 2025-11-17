@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Updage Article</title>
+    <title>Update Article - Blog</title>
     <!-- ------- Bootstrap icon--------- -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <!-- --------- Bootstrap main-------- -->
@@ -14,11 +14,19 @@
 </head>
 
 <body>
-    <div class="formUpdateArt">
-        <div class="container p-4">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2>✏️ Update Article</h2>
-            </div>
+    <main style="animation: pageLoad 0.6s ease-out;">
+        <div class="container-fluid container-layout p-0">
+            <div class="row g-0">
+                <div class="col-12 col-md-4 col-lg-3">
+                    <div class="bg-aside">
+                        <!-- Menu -->
+                        <aside id="layout-menu" class="layout-menu p-4">
+                            <div class="nav-brand d-flex mb-3">
+                                <a href="home.html" class="d-flex align-items-center">
+                                    <img src="../assets/images/logo.png" width="50px" alt="">
+                                    <h3 class="ms-2 fw-semibold">Blog</h3>
+                                </a>
+                            </div>
 
             <div class="card shadow-sm">
                 <div class="card-body">
@@ -30,37 +38,214 @@
                                 required>
                             <div class="form-text">The main title of your article.</div>
                         </div>
+                        <aside>
+                            <ul>
+                                <!-- My Articles -->
+                                <li class="menu-item menu-item-dropdown open active">
+                                    <a href="#" class="menu-link" id="myArticlesDropdown">
+                                        <i class="bi bi-stickies pe-2"></i>
+                                        <div>My Articles</div>
+                                        <i class="bi bi-chevron-down ms-auto dropdown-arrow"></i>
+                                    </a>
+                                    <ul class="submenu">
+                                        <li>
+                                            <a href="all-articles.html" class="submenu-link">
+                                                <i class="bi bi-list-ul me-2"></i>
+                                                All Articles
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="create-article.html" class="submenu-link">
+                                                <i class="bi bi-plus-circle me-2"></i>
+                                                Create Article
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
 
-                        <div class="mb-3">
-                            <label for="articleCategory" class="form-label fw-bold">Category <span
-                                    class="text-danger">*</span></label>
-                            <select class="form-select" id="articleCategory" name="category" required>
-                                <option value="" disabled selected id="checkGateg"></option>
-                            </select>
-                        </div>
-                        <div class="mb-4">
-                            <label for="articleContent" class="form-label fw-bold">Content <span
-                                    class="text-danger">*</span></label>
-                            <textarea class="form-control" id="articleContent" name="content" required>
-                            </textarea>
-                        </div>
+                                <!-- Categories -->
+                                <li class="menu-item">
+                                    <a href="categoryHT.html" class="menu-link">
+                                        <i class="bi bi-x-diamond pe-2"></i>
+                                        <div>Category</div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </aside>
+                </form>
+                </div>
+                <div class="col-12 col-md-8 col-lg-9">
+                    <!-- Layout container -->
+                    <div class="layout-page mx-4 mt-2">
+                        <!-- Navbar -->
+                        <nav class="navbar rounded-2 d-flex align-items-center">
+                            <div class="row g-0 d-flex align-items-center w-100">
+                                <div class="col-12 col-lg-7 mb-2 mb-lg-0">
+                                    <div>
+                                        <h3 class="m-0">Update Article</h3>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-5">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                        <div class="search-bar">
+                                            <i class="bi bi-search ps-2"></i>
+                                            <input type="search" placeholder="Search here . . ."
+                                                class="border-0 bg-transparent py-1 px-2">
+                                        </div>
+                                        <div class="dark-light-btn">
+                                            <a href="" type="button" class="px-3">
+                                                <i class="bi bi-moon-stars fs-5"></i>
+                                            </a>
+                                        </div>
+                                        <div class="dropdown position-relative">
+                                            <a class="d-flex align-items-center gap-2 text-decoration-none user-profile"
+                                                href="#" data-bs-toggle="dropdown">
+                                                <img id="profile" class="rounded-circle profile" width="30" height="30">
+                                                <div class="d-flex flex-column lh-1">
+                                                    <span id="name" class=" name"></span>
+                                                </div>
+                                            </a>
 
-                        <hr>
+                                            <ul
+                                                class="dropdown-menu dropdown-menu-end user-menu shadow-sm border-0 p-3 mt-2">
+                                                <!-- Header -->
+                                                <li class="mb-2">
+                                                    <div class="d-flex align-items-center">
+                                                        <img class="rounded-circle profile me-3 border" width="40"
+                                                            height="40">
+                                                        <div>
+                                                            <h6 class=" mb-0 name"></h6>
+                                                            <small class="text-muted">Admin</small>
+                                                        </div>
+                                                    </div>
+                                                </li>
 
-                        <div class="d-flex justify-content-end">
-                            <a href="all-articles.html" class="btn btn-light me-2">Cancel</a>
-                            <button type="submit" class="btn btn-primary"
-                                style="background-color: #6f42c1; border-color: #6f42c1;" id="btnUpdate">
-                                <i class="bi bi-save me-1"></i> Update Article
-                            </button>
+                                                <li>
+                                                    <hr class="dropdown-divider">
+                                                </li>
+
+                                                <!-- Menu Items -->
+                                                <li>
+                                                    <a class="dropdown-item d-flex align-items-center gap-3 py-2"
+                                                        href="#">
+                                                        <i class="bi bi-person fs-5"></i>
+                                                        My Profile
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a class="dropdown-item d-flex align-items-center gap-3 py-2"
+                                                        href="#">
+                                                        <i class="bi bi-gear fs-5"></i>
+                                                        Settings
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <hr class="dropdown-divider">
+                                                </li>
+
+                                                <li>
+                                                    <a class="dropdown-item logout d-flex align-items-center gap-3 py-2 text-danger"
+                                                        href="#">
+                                                        <i class="bi bi-box-arrow-right fs-5"></i>
+                                                        Log Out
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+
+                        <!-- Content wrapper -->
+                        <div class="content-wrapper mt-3">
+                            <!-- Content -->
+                            <div id="mainContent">
+                                <!-- Update Article Content -->
+                                <div class="card shadow-sm border-0" style="animation: fadeInUp 0.5s ease-out;">
+                                    <div class="card-header bg-gradient border-0 py-4">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="icon-wrapper">
+                                                <i class="bi bi-pencil-square fs-3 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="mb-1 text-white fw-bold">Update Article</h4>
+                                                <p class="text-white-50 small mb-0">Edit and update your article content
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-body p-4 p-lg-5">
+                                        <form onsubmit="updateArt(event)">
+                                            <!-- Title -->
+                                            <div class="mb-4 form-group-modern">
+                                                <label for="articleTitle"
+                                                    class="form-label fw-semibold d-flex align-items-center gap-2">
+                                                    <i class="bi bi-type text-primary"></i>
+                                                    Article Title <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="text" class="form-control form-control-modern"
+                                                    id="articleTitle" name="title" required>
+                                                <small class="form-text text-muted mt-1">The main title of your
+                                                    article</small>
+                                            </div>
+
+                                            <!-- Category -->
+                                            <div class="mb-4 form-group-modern">
+                                                <label for="articleCategory"
+                                                    class="form-label fw-semibold d-flex align-items-center gap-2">
+                                                    <i class="bi bi-folder text-primary"></i>
+                                                    Category <span class="text-danger">*</span>
+                                                </label>
+                                                <select class="form-select form-control-modern" id="articleCategory"
+                                                    name="category" required>
+                                                    <option value="" disabled selected id="checkGateg"></option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Content -->
+                                            <div class="mb-4 form-group-modern">
+                                                <label for="articleContent"
+                                                    class="form-label fw-semibold d-flex align-items-center gap-2">
+                                                    <i class="bi bi-textarea-t text-primary"></i>
+                                                    Article Content <span class="text-danger">*</span>
+                                                </label>
+                                                <textarea class="form-control form-control-modern" id="articleContent"
+                                                    name="content" rows="8" required></textarea>
+                                            </div>
+
+                                            <!-- Action Buttons -->
+                                            <div class="d-flex flex-column flex-sm-row gap-3 mt-5 pt-4 border-top"
+                                                style="border-color: rgba(123, 87, 224, 0.15) !important;">
+                                                <a href="all-articles.html" class="btn btn-cancel-modern flex-fill">
+                                                    <i class="bi bi-x-circle me-2"></i>
+                                                    <span>Cancel</span>
+                                                </a>
+                                                <button type="submit" class="btn btn-publish-modern flex-fill"
+                                                    id="btnUpdate">
+                                                    <i class="bi bi-check-circle-fill me-2"></i>
+                                                    <span>Update Article</span>
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer -->
+                            <footer></footer>
+
+                            <div class="content-backdrop fade"></div>
                         </div>
-                        <a href=""></a>
-                    </form>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Link to js file -->
     <script src="../assets/js/own/update-art.js"></script>
 </body>

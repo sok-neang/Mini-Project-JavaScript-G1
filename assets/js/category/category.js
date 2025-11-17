@@ -142,3 +142,41 @@ function deleteCategory(id) {
     document.getElementById("deleteCategoryModal").removeAttribute("style");
   };
 }
+
+
+
+// Sidebar Dropdown Toggle
+const myArticlesDropdown = document.getElementById('myArticlesDropdown');
+if (myArticlesDropdown) {
+    myArticlesDropdown.addEventListener('click', function (e) {
+        e.preventDefault();
+        const parentLi = this.closest('.menu-item-dropdown');
+        parentLi.classList.toggle('open');
+    });
+}
+
+// Search functionality
+const categorySearch = document.getElementById('categorySearch');
+if (categorySearch) {
+    categorySearch.addEventListener('input', function (e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const tableRows = document.querySelectorAll('.category-table tbody tr');
+        let visibleCount = 0;
+
+        tableRows.forEach(row => {
+            const categoryName = row.querySelector('td:first-child').textContent.toLowerCase();
+
+            if (categoryName.includes(searchTerm)) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        // Update pagination with search results
+        updatePagination(visibleCount);
+    });
+}
+
+

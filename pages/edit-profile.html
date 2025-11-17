@@ -14,10 +14,10 @@
 </head>
 
 <body>
-    <main>
+    <main style="animation: pageLoad 0.6s ease-out;">
         <div class="container-fluid container-layout p-0">
             <div class="row g-0">
-                <div class="col-3">
+                <div class="col-12 col-md-4 col-lg-3">
                     <div class="bg-aside">
                         <!-- Menu -->
                         <aside id="layout-menu" class="layout-menu p-4">
@@ -72,18 +72,18 @@
                         </aside>
                     </div>
                 </div>
-                <div class="col-9">
+                <div class="col-12 col-md-8 col-lg-9">
                     <!-- Layout container -->
                     <div class="layout-page mx-4 mt-2">
                         <!-- Navbar -->
                         <nav class="navbar rounded-2 d-flex align-items-center">
-                            <div class="row g-0 d-flex align-items-center">
-                                <div class="col-7">
+                            <div class="row g-0 d-flex align-items-center w-100">
+                                <div class="col-12 col-lg-7 mb-2 mb-lg-0">
                                     <div>
-                                        <h3 class="m-0">Dashboard</h3>
+                                        <h3 class="m-0">Edit Profile</h3>
                                     </div>
                                 </div>
-                                <div class="col-5">
+                                <div class="col-12 col-lg-5">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <div class="search-bar">
                                             <i class="bi bi-search ps-2"></i>
@@ -145,7 +145,8 @@
                                                 </li>
 
                                                 <li>
-                                                    <a class="dropdown-item logout d-flex align-items-center gap-3 py-2 text-danger"
+                                                    <a onclick="logout(event)"
+                                                        class="dropdown-item logout d-flex align-items-center gap-3 py-2 text-danger"
                                                         href="#">
                                                         <i class="bi bi-box-arrow-right fs-5"></i>
                                                         Log Out
@@ -161,73 +162,86 @@
 
                         <!-- Content wrapper -->
                         <div class="content-wrapper mt-3">
-                            <div class="mb-4">
-                                <h3>Profile Detail</h3>
-                                <p>You have full control to manage your own account setting.</p>
-                            </div>
+                            <div class="card shadow-sm border-0" style="animation: fadeInUp 0.5s ease-out;">
+                                <div class="card-header bg-gradient border-0 py-4">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="icon-wrapper">
+                                            <i class="bi bi-person-circle fs-3 text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="mb-1 text-white fw-bold">Profile Settings</h4>
+                                            <p class="text-white-50 small mb-0">You have full control to manage your
+                                                account</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body p-4 p-lg-5">
 
-                            <div class="row d-flex align-items-center">
-                                <div class="col-7">
-                                    <div class="d-flex align-items-center">
-                                        <img class="profile rounded-circle d-block" src="" alt="" width="100"
-                                            height="100">
-                                        <div class="card d-flex justify-content-center ms-3">
-                                            <div class="position-relative">
-                                                <input type="file" id="avatar" accept="image/*" class="d-none"
-                                                    oninput="uploadAvatar()">
-                                                <label for="avatar" class="upload-icon">
-                                                    <small class="border-1 border p-2 rounded-3 fs-6">
-                                                        <i class="bi bi-arrow-repeat"></i>
-                                                        Change Avatar
-                                                    </small>
-                                                </label>
-                                            </div>
-                                            <p class="pt-5">Upload JPG, GIF or PNG image. 300 x 300 required.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-5">
-                                    <div class="d-flex justify-content-end">
-                                        <button class="btn btn-outline-danger" onclick="delete_avatar(event)">
-                                            <i class="bi bi-trash3"></i>
-                                            Delete
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <hr>
-                            </div>
-                            <form action="" onsubmit="EditProfile(event)">
-                                <div class="row">
-                                    <div class="col-12">
-                                        <div class="card">
-                                            <div class="mt-3">
-                                                <h5 class="fw-medium">Personal Details</h5>
-                                                <p>Edit your Dashboardrmation and address.</p>
-                                            </div>
-                                            <div class="row mt-4 g-4">
-                                                <div class="col-6">
-                                                    <input type="text" id="firstName" class="form-control py-3"
-                                                        placeholder="First name" aria-label="First name">
-                                                </div>
-                                                <div class="col-6">
-                                                    <input type="text" id="lastName" class="form-control py-3"
-                                                        placeholder="Last name" aria-label="Last name">
-                                                </div>
-                                                <div class="col-12">
-                                                    <input type="email" id="email" class="form-control py-3"
-                                                        placeholder="Email Address" aria-label="Email">
-                                                </div>
-                                                <div class="col-2">
-                                                    <button type="submit" class="btn btn-primary">Update
-                                                        Profile</button>
+                                    <div class="row d-flex align-items-center">
+                                        <div class="col-7">
+                                            <div class="d-flex align-items-center">
+                                                <img class="profile rounded-circle d-block" src="" alt="" width="100"
+                                                    height="100">
+                                                <div class="card d-flex justify-content-center ms-3">
+                                                    <div class="position-relative">
+                                                        <input type="file" id="avatar" accept="image/*" class="d-none"
+                                                            oninput="uploadAvatar()">
+                                                        <label for="avatar" class="upload-icon">
+                                                            <small class="border-1 border p-2 rounded-3 fs-6">
+                                                                <i class="bi bi-arrow-repeat"></i>
+                                                                Change Avatar
+                                                            </small>
+                                                        </label>
+                                                    </div>
+                                                    <p class="pt-5">Upload JPG, GIF or PNG image. 300 x 300 required.
+                                                    </p>
                                                 </div>
                                             </div>
                                         </div>
+                                        <div class="col-5">
+                                            <div class="d-flex justify-content-end">
+                                                <button class="btn btn-outline-danger" onclick="delete_avatar(event)">
+                                                    <i class="bi bi-trash3"></i>
+                                                    Delete
+                                                </button>
+                                            </div>
+                                        </div>
                                     </div>
+                                    <div>
+                                        <hr>
+                                    </div>
+                                    <form action="" onsubmit="EditProfile(event)">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="card">
+                                                    <div class="mt-3">
+                                                        <h5 class="fw-medium">Personal Details</h5>
+                                                        <p>Edit your Dashboardrmation and address.</p>
+                                                    </div>
+                                                    <div class="row mt-4 g-4">
+                                                        <div class="col-6">
+                                                            <input type="text" id="firstName" class="form-control py-3"
+                                                                placeholder="First name" aria-label="First name">
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <input type="text" id="lastName" class="form-control py-3"
+                                                                placeholder="Last name" aria-label="Last name">
+                                                        </div>
+                                                        <div class="col-12">
+                                                            <input type="email" id="email" class="form-control py-3"
+                                                                placeholder="Email Address" aria-label="Email">
+                                                        </div>
+                                                        <div class="col-2">
+                                                            <button type="submit" class="btn btn-primary">Update
+                                                                Profile</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
                                 </div>
-                            </form>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -246,14 +260,17 @@
                                 aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-                            <p class="mb-0">Are you sure you want to log out? You will need to log in again to access
-                                your
+                            <p class="mb-0">Are you sure you want to log out? You will need to log
+                                in
+                                again to access your
                                 account.</p>
                         </div>
                         <div class="modal-footer border-0">
-                            <button type="button" class="btn btn-primary-custom p-2 px-3"
+                            <button onclick="cancel(event)" type="button" class="btn btn-primary-custom p-2 px-3"
                                 data-bs-dismiss="modal">Cancel</button>
-                            <button type="button" class="btn btn-danger" id="confirmLogoutBtn">Log Out</button>
+                            <button onclick="confirm_logout(event)" type="button" class="btn btn-danger"
+                                id="confirmLogoutBtn">Log
+                                Out</button>
                         </div>
                     </div>
                 </div>
