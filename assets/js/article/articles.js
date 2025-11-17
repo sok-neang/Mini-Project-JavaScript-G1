@@ -1,3 +1,4 @@
+const loading = document.getElementById("loadingOverlay");
 // Show notification message
 function showToast(title, message, type = 'success') {
     let container = document.querySelector('.custom-toast-container');
@@ -122,6 +123,7 @@ window.onload = function () {
 
     // 3) Create article (Publish Now)
     let form = document.querySelector('.create-article-form');
+    console.log(form)
     if (form) {
         form.onsubmit = function (e) {
             e.preventDefault();
@@ -153,7 +155,7 @@ window.onload = function () {
                 showToast('Error', 'Content must be at least 10 characters', 'error');
                 return;
             }
-
+            loading.style.display = "none";
             fetch(`${BASE_URL}/articles`, {
                 method: 'POST',
                 headers: {
@@ -179,7 +181,8 @@ window.onload = function () {
                     form.reset();
                     if (quill) quill.setContents([]);
                     if (preview) preview.classList.add('d-none');
-                    setTimeout(() => { window.location.href = 'all-articles.html'; }, 1200);
+                    loading.style.display = "none";
+                    setTimeout(() => { window.location.href = 'all-articles.html'; }, 500);
                 })
                 .catch(err => {
                     let msg = 'Failed to publish article';

@@ -19,7 +19,6 @@ function getAllArt() {
     .then((data) => {
       let itemsArt = data.data.items;
       itemsArt.forEach((element) => {
-
         tbArticle_body.innerHTML += `
             <tr>
                 <td>
@@ -58,7 +57,7 @@ getAllArt();
 
 function updateArt(idArt){
   localStorage.setItem('idArt', idArt);
-  location.href = 'update-artHT.html'
+  location.href = 'update-artHT.html';
 }
 
 // remove style from bntDelete cuz it's have error when we click btn close in modal 

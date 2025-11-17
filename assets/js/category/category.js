@@ -15,6 +15,7 @@ function getAllCategory() {
   )
     .then((res) => res.json())
     .then((data) => {
+      loading.style.display = "none";
       let category = data.data.items;
       category.forEach((el) => {
         category_tableBody.innerHTML += `<tr data-category="${el.name}">
@@ -36,7 +37,6 @@ function getAllCategory() {
                 </td>
             </tr>`;
       });
-      loading.style.display = "none";
     });
 }
 getAllCategory();
@@ -55,7 +55,8 @@ saveCategoryBtn.addEventListener("click", function () {
   })
     .then((res) => res.json())
     .then((data) => {
-      console.log("data ", data["message"]);
+      console.log(data)
+      console.log("data ", data["result"]);
       if (data["result"] === false) {
         console.log(data["result"]);
         ShowError.innerHTML = `<span style="color: red ;">${data["message"]}</span>`;
@@ -85,10 +86,6 @@ function editCategory(id) {
       category_id = id;
     });
     loading.style.display = "none";
-  // remove style from bntDelete cuz it's have error when we click btn close in modal
-  document.getElementById("btnClose").onclick = () => {
-    document.getElementById("editCategoryModal").removeAttribute("style");
-  };
 }
 document
   .getElementById("updateCategoryBtn")
@@ -132,11 +129,6 @@ function deleteCategory(id) {
           getAllCategory();
         });
     });
-
-  // remove style from bntDelete cuz it's have error when we click btn close in modal
-  document.getElementById("btnClose").onclick = () => {
-    document.getElementById("deleteCategoryModal").removeAttribute("style");
-  };
 }
 
 

@@ -42,7 +42,7 @@ function getArt() {
   })
     .then((res) => res.json())
     .then((artID) => {
-      fetch(`${BASE_URL}/categories`, {
+      fetch(`${BASE_URL}/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -104,6 +104,6 @@ function updateArt(event) {
     .then((data) => {
       showToast(data.message);
       loading.style.display = "none";
-      getArt();
+      getAllArt();
     });
 }
