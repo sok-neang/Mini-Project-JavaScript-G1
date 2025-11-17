@@ -67,6 +67,7 @@ function Login_Form(event) {
   .then(res => res.json())
   .then(data => {
           show_time.innerHTML = time + " sec";
+          loading.style.display = "none";
           if(data.result){
               localStorage.setItem('token',data.data.token);
               toastIcon.style.backgroundColor = '#28a745';
@@ -81,5 +82,5 @@ function Login_Form(event) {
           }
           document.getElementById("loginForm").reset();
   })
-  loadingOverlay.style.display = "none";
+  
 }
