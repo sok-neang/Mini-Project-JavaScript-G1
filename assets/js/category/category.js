@@ -67,8 +67,8 @@ saveCategoryBtn.addEventListener("click", function () {
         categoryName.value = "";
         ShowError.innerHTML = "";
         showToast("Category", data["message"]);
+        getAllCategory();
       }
-      getAllCategory();
     });
 });
 cancelCategoryBtn.addEventListener("click", function () {
@@ -173,9 +173,6 @@ if (categorySearch) {
                 row.style.display = 'none';
             }
         });
-
-        // Update pagination with search results
-        updatePagination(visibleCount);
     });
 }
 

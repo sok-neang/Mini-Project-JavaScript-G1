@@ -18,7 +18,7 @@ function getAll_Article(){
         data.data.items.forEach(element => {
             element.createdAt.toString();
                 all_articles.innerHTML += `
-                        <div class="col-md-4">
+                        <div class="col-md-4 article-box">
                             <div class="article-card card" onclick="viewDetail(${element.id})">
                                 <img src="${element.thumbnail}" class="card-img-top" alt="..." height="220px">
                                 <h5 class="mt-1 mb-2">${element.title}</h5>
@@ -43,4 +43,29 @@ function viewDetail(id) {
     sessionStorage.setItem("articleID", id);
     console.log(id);
     location.href = "detail-article.html";
+}
+
+
+
+
+const articleSearch = document.getElementById('articleSearch');
+
+if (articleSearch) {
+    articleSearch.addEventListener('input', function (e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const cards = document.querySelectorAll('.article-box');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const title = card.querySelector('h5').textContent.toLowerCase();
+            const content = card.querySelector('p').textContent.toLowerCase();
+
+            if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                card.style.display = '';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
 }
