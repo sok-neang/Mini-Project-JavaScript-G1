@@ -7,7 +7,7 @@ function fmDate(createDate){
 }
 
 function getAll_Article(){
-    fetch(`${BASE_URL}/articles?search=&_page=1&_per_page=9`, {
+    fetch(`${BASE_URL}/articles`, {
         method: 'GET',
         headers: {
             'Authorization': `Bearer ${myToken}`
