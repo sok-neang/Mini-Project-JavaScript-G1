@@ -75,33 +75,26 @@
                     <!-- Layout container -->
                     <div class="layout-page mx-4 mt-2">
                         <!-- Navbar -->
-                        <div class="layout-page mt-2">
-                        <!-- Navbar -->
                         <nav class="navbar rounded-2 d-flex align-items-center">
                             <div class="d-flex justify-content-between align-items-center w-100 flex-wrap gap-3">
                                 <div>
-                                    <h3 class="m-0">Article</h3>
+                                    <h3 class="m-0 h-gradient">All My Article</h3>
                                 </div>
-                                <div class="col-12 col-lg-5">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <div class="search-bar" style="visibility: hidden;">
-                                            <i class="bi bi-search ps-2"></i>
-                                            <input type="search" placeholder="Search here . . ."
-                                                class="border-0 bg-transparent py-1 px-2">
-                                        </div>
-                                        <div class="dark-light-btn">
-                                            <a href="" type="button" class="px-3">
-                                                <i class="bi bi-moon-stars fs-5"></i>
-                                            </a>
-                                        </div>
-                                        <div class="dropdown position-relative">
-                                            <a class="d-flex align-items-center gap-2 text-decoration-none user-profile"
-                                                href="#" data-bs-toggle="dropdown">
-                                                <img id="profile" class="rounded-circle profile" width="30" height="30">
-                                                <div class="d-flex flex-column lh-1">
-                                                    <span id="name" class=" name"></span>
-                                                </div>
-                                            </a>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="dark-light-btn">
+                                        <button id="modeBtn" class="theme-btn">
+                                            <i class="bi bi-moon-stars-fill"></i> Dark Mode
+                                        </button>
+                                    </div>
+                                    <div class="dropdown position-relative">
+                                        <a class="d-flex align-items-center gap-2 text-decoration-none user-profile"
+                                            href="#" data-bs-toggle="dropdown">
+                                            <img id="profile" class="rounded-circle profile"
+                                                style="width: 40px; height: 40px;">
+                                            <div class="d-flex flex-column lh-1">
+                                                <span id="name" class=" name"></span>
+                                            </div>
+                                        </a>
 
                                         <ul
                                             class="dropdown-menu dropdown-menu-end user-menu shadow-sm border-0 p-3 mt-2">
@@ -138,24 +131,23 @@
                                                 </a>
                                             </li>
 
-                                                <li>
-                                                    <hr class="dropdown-divider">
-                                                </li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
 
-                                                <li>
-                                                    <a onclick="logout(event)" class="dropdown-item logout d-flex align-items-center gap-3 py-2 text-danger"
-                                                        href="#">
-                                                        <i class="bi bi-box-arrow-right fs-5"></i>
-                                                        Log Out
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </div>
+                                            <li>
+                                                <a onclick="logout(event)"
+                                                    class="dropdown-item logout d-flex align-items-center gap-3 py-2 text-danger"
+                                                    href="#">
+                                                    <i class="bi bi-box-arrow-right fs-5"></i>
+                                                    Log Out
+                                                </a>
+                                            </li>
+                                        </ul>
                                     </div>
                                 </div>
+                            </div>
                         </nav>
-                    </div>
-
                         <!-- Content wrapper -->
                         <div class="content-wrapper mt-3 scrollable-content">
                             <!-- Content -->

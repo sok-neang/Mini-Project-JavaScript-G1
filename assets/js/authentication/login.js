@@ -1,4 +1,4 @@
-
+const BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
 function Login_Form(event) {
   event.preventDefault();
   //take value from input
