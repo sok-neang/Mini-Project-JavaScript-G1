@@ -64,3 +64,23 @@ function updateArt(idArt){
 document.getElementById('btnClose').onclick = () => {
   document.getElementById('deleteArtModal').removeAttribute('style');
 }
+
+// Search functionality by title
+const articleSearchByOwn = document.getElementById('articleSearchByOwn');
+if (articleSearchByOwn) {
+  articleSearchByOwn.addEventListener('input', (function (e) {
+    const searchTerm = e.target.value.trim().toLowerCase();
+    const tableRows = document.querySelectorAll('.articles-table tbody tr');
+    let visibleCount = 0;
+    tableRows.forEach(row => {
+        const categoryName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+
+        if (categoryName.includes(searchTerm)) {
+            row.style.display = '';
+            visibleCount++;
+        } else {
+            row.style.display = 'none';
+        }
+    });
+  }));
+}

@@ -6,7 +6,7 @@ function fmDate(createDate){
 }
 
 function getAll_Article(){
-    fetch(`${BASE_URL}/articles?search=&_page=1&_per_page=10&sortBy=content&sortDir=asc`, {
+    fetch(`${BASE_URL}/articles`, {
         method: 'GET',
         headers: {
             'Authorization': `Bearer ${myToken}`
@@ -48,4 +48,29 @@ function viewDetail(id) {
     sessionStorage.setItem("articleID", id);
     console.log(id);
     location.href = "detail-article.html";
+}
+
+
+
+
+const articleSearch = document.getElementById('articleSearch');
+
+if (articleSearch) {
+    articleSearch.addEventListener('input', function (e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const cards = document.querySelectorAll('.article-box');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const title = card.querySelector('h5').textContent.toLowerCase();
+            const content = card.querySelector('p').textContent.toLowerCase();
+
+            if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                card.style.display = '';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
 }
