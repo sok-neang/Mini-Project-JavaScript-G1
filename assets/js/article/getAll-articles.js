@@ -19,18 +19,24 @@ function getAll_Article(){
             element.createdAt.toString();
                 all_articles.innerHTML += `
                         <div class="col-md-4">
-                            <div class="article-card card" onclick="viewDetail(${element.id})">
-                                <img src="${element.thumbnail}" class="card-img-top" alt="..." height="220px">
-                                <h5 class="mt-1 mb-2">${element.title}</h5>
-                                <p class="mb-2">${element.content}</p>
-                                <div class="author-info mb-2">
-                                    <div class="author-circle">
-                                        <img src="${element.creator.avatar}" class="rounded-circle" alt="" width="30px">
-                                    </div>
-                                    <p>${element.creator.firstName} ${element.creator.lastName}</p>
+                            <article class="cool-article-card" onclick="viewDetail(${element.id})">
+                                <div class="card-media" style="height: 250px; overflow: hidden;">
+                                    <img src="${element.thumbnail}" alt="Sample thumbnail">
+                                    <span class="category-pill"> ${element.category == null? element.category: element.category.name}</span>
                                 </div>
-                                <small>${fmDate(element.createdAt)}</small>
-                            </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">${element.title}</h5>
+                                    <p class="card-excerpt line-1 py-2">${element.content}</p>
+                                    <div class="d-flex justify-content-between align-items-center mt-2">
+                                        <div class="cool-author">
+                                            <img src="${element.creator.avatar}" alt="Author" class="author-avatar">
+                                            <div class="small"><strong>${element.creator.firstName} ${element.creator.lastName}</strong>
+                                            <br>${fmDate(element.createdAt)}</div>
+                                        </div>
+                                        <a href="detail-article.html" class="btn btn-sm btn-primary-custom">Read</a>
+                                    </div>
+                                </div>
+                            </article>
                         </div>
                     `
             
