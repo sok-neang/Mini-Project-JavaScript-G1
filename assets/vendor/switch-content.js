@@ -1,5 +1,4 @@
 // Article Management JavaScript
-
 document.addEventListener('DOMContentLoaded', function () {
     // Sidebar Dropdown Toggle
     const myArticlesDropdown = document.getElementById('myArticlesDropdown');

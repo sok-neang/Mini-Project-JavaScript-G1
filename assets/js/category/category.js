@@ -1,4 +1,3 @@
-let base_url = "http://blogs.csm.linkpc.net/api/v1";
 let categoryName = document.getElementById("categoryName");
 let editCategoryName = document.getElementById("editCategoryName");
 let category_tableBody = document.getElementById("categoryTableBody");
@@ -8,17 +7,15 @@ let createCategoryForm = document.getElementById("createCategoryForm");
 let cancelCategoryBtn = document.getElementById("cancelCategoryBtn");
 const loading = document.getElementById("loadingOverlay");
 
-// ----->  Add New Category <-----
-let token = localStorage.getItem("token");
-
 // ----->  get all categories <-----
 function getAllCategory() {
   loading.style.display = "flex";
   fetch(
-    base_url + "/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC"
+    BASE_URL + "/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC"
   )
     .then((res) => res.json())
     .then((data) => {
+      loading.style.display = "none";
       let category = data.data.items;
       category.forEach((el) => {
         category_tableBody.innerHTML += `<tr data-category="${el.name}">
@@ -40,18 +37,17 @@ function getAllCategory() {
                 </td>
             </tr>`;
       });
-      loading.style.display = "none";
     });
 }
 getAllCategory();
 
 // ----->
 saveCategoryBtn.addEventListener("click", function () {
-  fetch(base_url + "/categories", {
+  fetch(BASE_URL + "/categories", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${myToken}`,
     },
     body: JSON.stringify({
       name: categoryName.value,
@@ -59,7 +55,8 @@ saveCategoryBtn.addEventListener("click", function () {
   })
     .then((res) => res.json())
     .then((data) => {
-      console.log("data ", data["message"]);
+      console.log(data)
+      console.log("data ", data["result"]);
       if (data["result"] === false) {
         console.log(data["result"]);
         ShowError.innerHTML = `<span style="color: red ;">${data["message"]}</span>`;
@@ -67,8 +64,8 @@ saveCategoryBtn.addEventListener("click", function () {
         categoryName.value = "";
         ShowError.innerHTML = "";
         showToast("Category", data["message"]);
+        getAllCategory();
       }
-      getAllCategory();
     });
 });
 cancelCategoryBtn.addEventListener("click", function () {
@@ -81,7 +78,7 @@ let category_id;
 let newCategory;
 function editCategory(id) {
   loading.style.display = "flex";
-  fetch(base_url + `/categories/${id}`)
+  fetch(BASE_URL + `/categories/${id}`)
     .then((res) => res.json())
     .then((data) => {
       let name = data.data.name;
@@ -89,20 +86,16 @@ function editCategory(id) {
       category_id = id;
     });
     loading.style.display = "none";
-  // remove style from bntDelete cuz it's have error when we click btn close in modal
-  document.getElementById("btnClose").onclick = () => {
-    document.getElementById("editCategoryModal").removeAttribute("style");
-  };
 }
 document
   .getElementById("updateCategoryBtn")
   .addEventListener("click", function () {
     loading.style.display = "flex";
-    fetch(base_url + `/categories/${category_id}`, {
+    fetch(BASE_URL + `/categories/${category_id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
+        Authorization: `Bearer ${myToken}`,
       },
       body: JSON.stringify({
         name: editCategoryName.value,
@@ -124,10 +117,10 @@ function deleteCategory(id) {
   document
     .getElementById("deleteCategoryBtn")
     .addEventListener("click", function () {
-      fetch(base_url + `/categories/${id}`, {
+      fetch(BASE_URL + `/categories/${id}`, {
         method: "DELETE",
         headers: {
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${myToken}`,
         },
       })
         .then((res) => res.json())
@@ -136,11 +129,6 @@ function deleteCategory(id) {
           getAllCategory();
         });
     });
-
-  // remove style from bntDelete cuz it's have error when we click btn close in modal
-  document.getElementById("btnClose").onclick = () => {
-    document.getElementById("deleteCategoryModal").removeAttribute("style");
-  };
 }
 
 
@@ -173,9 +161,6 @@ if (categorySearch) {
                 row.style.display = 'none';
             }
         });
-
-        // Update pagination with search results
-        updatePagination(visibleCount);
     });
 }
 

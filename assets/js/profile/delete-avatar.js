@@ -1,8 +1,6 @@
 
 function delete_avatar(event) {
     event.preventDefault();
-
-    const myToken = localStorage.getItem('token');
     if (!myToken) {
         alert('No authentication token found. Please log in.');
         return;

@@ -1,10 +1,4 @@
-const API_BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
-const TOKEN = localStorage.getItem('token') || '';
-console.log(TOKEN);
-
-// Initialize Quill Editor
-let quill;
-
+const loading = document.getElementById("loadingOverlay");
 // Show notification message
 function showToast(title, message, type = 'success') {
     let container = document.querySelector('.custom-toast-container');
@@ -38,10 +32,10 @@ function showToast(title, message, type = 'success') {
 function getAllCateg() {
     const select = document.getElementById('articleCategory');
     if (!select) return;
-    fetch(`${API_BASE_URL}/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC`, {
+    fetch(`${BASE_URL}/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC`, {
         headers: {
             'Accept': 'application/json',
-            'Authorization': 'Bearer ' + TOKEN,
+            'Authorization': 'Bearer ' + myToken,
             'Content-Type': 'application/json'
         }
     })
@@ -129,6 +123,7 @@ window.onload = function () {
 
     // 3) Create article (Publish Now)
     let form = document.querySelector('.create-article-form');
+    console.log(form)
     if (form) {
         form.onsubmit = function (e) {
             e.preventDefault();
@@ -160,11 +155,11 @@ window.onload = function () {
                 showToast('Error', 'Content must be at least 10 characters', 'error');
                 return;
             }
-
-            fetch(`${API_BASE_URL}/articles`, {
+            loading.style.display = "none";
+            fetch(`${BASE_URL}/articles`, {
                 method: 'POST',
                 headers: {
-                    'Authorization': "Bearer " + TOKEN,
+                    'Authorization': "Bearer " + myToken,
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
@@ -175,9 +170,9 @@ window.onload = function () {
                     var articleId = created.id;
                     var formData = new FormData();
                     formData.append('thumbnail', image);
-                    return fetch(API_BASE_URL + '/articles/' + articleId + '/thumbnail', {
+                    return fetch(BASE_URL + '/articles/' + articleId + '/thumbnail', {
                         method: 'POST',
-                        headers: { 'Authorization': 'Bearer ' + TOKEN },
+                        headers: { 'Authorization': 'Bearer ' + myToken },
                         body: formData
                     });
                 })
@@ -186,7 +181,8 @@ window.onload = function () {
                     form.reset();
                     if (quill) quill.setContents([]);
                     if (preview) preview.classList.add('d-none');
-                    setTimeout(() => { window.location.href = 'all-articles.html'; }, 1200);
+                    loading.style.display = "none";
+                    setTimeout(() => { window.location.href = 'all-articles.html'; }, 500);
                 })
                 .catch(err => {
                     let msg = 'Failed to publish article';
@@ -202,6 +198,6 @@ window.onload = function () {
         };
     }
 
-    // 4) Load categories
+    // Load categories
     getAllCateg();
 };

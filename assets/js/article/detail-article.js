@@ -1,5 +1,4 @@
 let id = sessionStorage.getItem("articleID");
-const BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
 let all_articles = document.getElementById('all-article');
 
 function article_Detail(){
@@ -11,6 +10,7 @@ function article_Detail(){
     })
     .then(res => res.json())
     .then(data => {
+        console.log(data);
         const article = data.data;
         all_articles.innerHTML = `
             <div class="col-12">
