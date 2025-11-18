@@ -45,7 +45,7 @@ function getAllCateg() {
             items.forEach(item => {
                 const opt = document.createElement('option');
                 opt.value = item.id;
-                opt.textContent = item.name;
+                opt.innerHTML = item.name;
                 select.appendChild(opt);
             });
         })

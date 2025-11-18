@@ -154,16 +154,14 @@ a {
 }
 
 .card {
-  background-color: var(--bg-card);
+  background-color: var(--glass-bg);
   border: 1px solid var(--border);
   border-radius: var(--card-radius);
-  box-shadow: var(--shadow-soft);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 30px 55px rgba(123, 87, 224, 0.16);
 }
 
 .card-header,
@@ -1204,8 +1202,7 @@ img {
 .scrollable-content {
   overflow-y: auto;
   overflow-x: hidden;
-  max-height: calc(100vh - 150px);
-  padding-right: 10px;
+  max-height: calc(100vh - 250px);
 }
 
 #all-article{
@@ -1251,7 +1248,7 @@ img {
 .layout-page .navbar h3 {
   font-size: 1.75rem;
   font-weight: 600;
-  background: linear-gradient(135deg, var(--primary-purple), #75b4e8);
+  background: var(--primary-purple);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1312,7 +1309,7 @@ img {
   transition: all 0.3s ease;
 }
 .layout-page .navbar .search-bar:focus-within {
-  background: #fff;
+  background: transparent;
   border-color: var(--primary-purple);
   box-shadow: 0 0 0 3px rgba(123, 87, 224, 0.1);
   transform: translateY(-1px);
@@ -1669,7 +1666,6 @@ img {
   height: 100%;
   object-fit: cover;
 }
-
 /* Badge Custom */
 .badge.bg-primary-custom {
   background-color: var(--primary-purple) !important;
