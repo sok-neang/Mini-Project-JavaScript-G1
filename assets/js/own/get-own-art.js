@@ -1,5 +1,3 @@
-const BASE_URL = "http://blogs.csm.linkpc.net/api/v1";
-let myToken = localStorage.getItem("token");
 let tbArticle_body = document.getElementById("tbArticle-body");
 const loading = document.getElementById("loadingOverlay");
 
@@ -21,7 +19,6 @@ function getAllArt() {
     .then((data) => {
       let itemsArt = data.data.items;
       itemsArt.forEach((element) => {
-
         tbArticle_body.innerHTML += `
             <tr>
                 <td>
@@ -60,10 +57,30 @@ getAllArt();
 
 function updateArt(idArt){
   localStorage.setItem('idArt', idArt);
-  location.href = 'update-artHT.html'
+  location.href = 'update-artHT.html';
 }
 
 // remove style from bntDelete cuz it's have error when we click btn close in modal 
 document.getElementById('btnClose').onclick = () => {
   document.getElementById('deleteArtModal').removeAttribute('style');
+}
+
+// Search functionality by title
+const articleSearchByOwn = document.getElementById('articleSearchByOwn');
+if (articleSearchByOwn) {
+  articleSearchByOwn.addEventListener('input', (function (e) {
+    const searchTerm = e.target.value.trim().toLowerCase();
+    const tableRows = document.querySelectorAll('.articles-table tbody tr');
+    let visibleCount = 0;
+    tableRows.forEach(row => {
+        const categoryName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+
+        if (categoryName.includes(searchTerm)) {
+            row.style.display = '';
+            visibleCount++;
+        } else {
+            row.style.display = 'none';
+        }
+    });
+  }));
 }

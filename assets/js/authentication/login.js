@@ -1,5 +1,4 @@
-const BASE_URL = "http://blogs.csm.linkpc.net/api/v1";
-
+const BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
 function Login_Form(event) {
   event.preventDefault();
   //take value from input
@@ -68,6 +67,7 @@ function Login_Form(event) {
   .then(res => res.json())
   .then(data => {
           show_time.innerHTML = time + " sec";
+          loading.style.display = "none";
           if(data.result){
               localStorage.setItem('token',data.data.token);
               toastIcon.style.backgroundColor = '#28a745';
@@ -82,5 +82,5 @@ function Login_Form(event) {
           }
           document.getElementById("loginForm").reset();
   })
-  loadingOverlay.style.display = "none";
+  
 }

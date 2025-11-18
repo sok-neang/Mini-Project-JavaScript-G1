@@ -1,4 +1,3 @@
-const BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
 let all_articles = document.getElementById('all-article');
 
 function fmDate(createDate){
@@ -7,7 +6,7 @@ function fmDate(createDate){
 }
 
 function getAll_Article(){
-    fetch(`${BASE_URL}/articles?search=&_page=1&_per_page=9`, {
+    fetch(`${BASE_URL}/articles`, {
         method: 'GET',
         headers: {
             'Authorization': `Bearer ${myToken}`
@@ -19,18 +18,24 @@ function getAll_Article(){
             element.createdAt.toString();
                 all_articles.innerHTML += `
                         <div class="col-md-4">
-                            <div class="article-card card" onclick="viewDetail(${element.id})">
-                                <img src="${element.thumbnail}" class="card-img-top" alt="..." height="220px">
-                                <h5 class="mt-1 mb-2">${element.title}</h5>
-                                <p class="mb-2">${element.content}</p>
-                                <div class="author-info mb-2">
-                                    <div class="author-circle">
-                                        <img src="${element.creator.avatar}" class="rounded-circle" alt="" width="30px">
-                                    </div>
-                                    <p>${element.creator.firstName} ${element.creator.lastName}</p>
+                            <article class="cool-article-card" onclick="viewDetail(${element.id})">
+                                <div class="card-media" style="height: 250px; overflow: hidden;">
+                                    <img src="${element.thumbnail}" alt="Sample thumbnail">
+                                    <span class="category-pill"> ${element.category == null? element.category: element.category.name}</span>
                                 </div>
-                                <small>${fmDate(element.createdAt)}</small>
-                            </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">${element.title}</h5>
+                                    <p class="card-excerpt line-1 py-2">${element.content}</p>
+                                    <div class="d-flex justify-content-between align-items-center mt-2">
+                                        <div class="cool-author">
+                                            <img src="${element.creator.avatar}" alt="Author" class="author-avatar">
+                                            <div class="small"><strong>${element.creator.firstName} ${element.creator.lastName}</strong>
+                                            <br>${fmDate(element.createdAt)}</div>
+                                        </div>
+                                        <a href="detail-article.html" class="btn btn-sm btn-primary-custom">Read</a>
+                                    </div>
+                                </div>
+                            </article>
                         </div>
                     `
             
@@ -43,4 +48,29 @@ function viewDetail(id) {
     sessionStorage.setItem("articleID", id);
     console.log(id);
     location.href = "detail-article.html";
+}
+
+
+
+
+const articleSearch = document.getElementById('articleSearch');
+
+if (articleSearch) {
+    articleSearch.addEventListener('input', function (e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const cards = document.querySelectorAll('.article-box');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const title = card.querySelector('h5').textContent.toLowerCase();
+            const content = card.querySelector('p').textContent.toLowerCase();
+
+            if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                card.style.display = '';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
 }

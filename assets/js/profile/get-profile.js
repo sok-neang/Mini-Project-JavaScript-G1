@@ -1,8 +1,12 @@
+// -----> this declare are used all file link with get-profile
+const myToken = localStorage.getItem('token');
+const BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
+
 // -----> Profile Info in home page <-----
 let imgs = document.querySelectorAll('.profile');
 let adnim_name = document.querySelectorAll('.name');
 let anim_email = document.getElementById('email');
-let myToken = localStorage.getItem('token');
+
 
 function getProfile(){
         fetch(`http://blogs.csm.linkpc.net/api/v1/auth/profile`, {
@@ -25,6 +29,7 @@ function getProfile(){
     document.getElementById('email').value = data.data.email;
 
 })
+console.log(Location)   
 }
 
 getProfile();
