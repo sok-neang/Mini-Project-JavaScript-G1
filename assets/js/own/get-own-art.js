@@ -8,7 +8,7 @@ function fmDate(createDate){
 
 function getAllArt() {
   loading.style.display = "flex";
-  fetch(`${BASE_URL}/articles/own`, {
+  fetch(`${BASE_URL}/articles/own?search=&_page=1&_per_page=10&sortBy=createdAt&sortDir=asc`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -74,7 +74,6 @@ if (articleSearchByOwn) {
     let visibleCount = 0;
     tableRows.forEach(row => {
         const categoryName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
-
         if (categoryName.includes(searchTerm)) {
             row.style.display = '';
             visibleCount++;

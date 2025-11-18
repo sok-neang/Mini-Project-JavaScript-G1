@@ -46,19 +46,16 @@ getAll_Article()
 
 function viewDetail(id) {
     sessionStorage.setItem("articleID", id);
-    console.log(id);
     location.href = "detail-article.html";
 }
-
-
-
-
+    
 const articleSearch = document.getElementById('articleSearch');
 
 if (articleSearch) {
     articleSearch.addEventListener('input', function (e) {
         const searchTerm = e.target.value.toLowerCase();
-        const cards = document.querySelectorAll('.article-box');
+        const cards = document.querySelectorAll('.col-md-4');
+        console.log(cards);
         let visibleCount = 0;
 
         cards.forEach(card => {
