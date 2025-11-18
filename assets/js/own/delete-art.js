@@ -9,7 +9,7 @@ function getArtId(id) {
     })
       .then((res) => res.json())
       .then((data) => {
-        // getAllArt();
+        getAllArt();
         console.log(data);
       });
   };

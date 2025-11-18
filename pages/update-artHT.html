@@ -6,85 +6,108 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update Article</title>
 
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-    <!-- Bootstrap Core -->
     <link rel="stylesheet" href="../assets/css/bootstrap.css">
 
-    <!-- Custom CSS -->
     <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        /* Custom styling for centering and max-width */
+        .content-update {
+            max-width: 1000px;
+            /* Adjust as needed */
+            margin: auto;
+        }
+    </style>
 </head>
 
-<body class="bg-light">
+<body>
 
-    <div class="content-update py-5 m-auto">
-
-        <!-- Page Title -->
+    <div class="content-update py-5 px-3 m-auto">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="fw-bold">
                 <i class="bi bi-pencil-square text-primary"></i> Update Article
             </h2>
         </div>
 
-        <!-- Card -->
-        <div class="card-img d-flex">
-                <!-- Image Upload -->
-                    <div class="mb-4">
-                        <label class="form-label fw-semibold">Image <span class="text-danger">*</span></label>
-                        <input type="file" class="form-control form-control-lg" id="articleImage" onchange="getImage()" required>
+        <div class="row g-4">
 
-                        <!-- Preview -->
-                        <div class="mt-3 d-flex justify-content-start">
-                            <div class="border rounded-3 shadow-sm overflow-hidden" style="width:150px; height:150px;">
-                                <img id="imgArt" src="" class="img-fluid w-100 h-100 object-fit-cover" alt="">
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-3 h-100">
+                    <div class="card-body p-4 text-center">
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Image <span class="text-danger">*</span></label>
+
+                            <input type="file" class="form-control form-control-lg d-none" id="articleImage"
+                                onchange="getImage()" required>
+
+                            <div class="mt-3" onclick="triggerFileInput()" style="cursor: pointer;">
+
+                                <div class="mx-auto mb-3 border rounded-3 shadow-sm overflow-hidden position-relative"
+                                    style="width:200px; height:200px;">
+                                    <img id="imgArt" src="https://via.placeholder.com/200?text=Click+to+Upload"
+                                        class="img-fluid w-100 h-100 object-fit-cover" alt="Article Image Preview">
+
+                                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+                                        style="background: rgba(0, 0, 0, 0.2); opacity: 0; transition: opacity 0.2s;">
+                                        <i class="bi bi-camera text-white h3"></i>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-upload me-1"></i> Change Image
+                                </button>
                             </div>
+
                         </div>
                     </div>
+                </div>
             </div>
-        <div class="card border-0 shadow-sm rounded-4 p-3">
-            <div class="card-body p-4">
-                <form onsubmit="updateArt(event)">
 
-                    <!-- Title -->
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control form-control-lg" id="articleTitle" required>
-                        <small class="text-muted">Main title of your article.</small>
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 p-3">
+                    <div class="card-body p-4">
+                        <form onsubmit="updateArt(event)">
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" id="articleTitle" required>
+                                <small class="text-muted">Main title of your article.</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Category <span
+                                        class="text-danger">*</span></label>
+                                <select class="form-select form-select-lg" id="articleCategory" required>
+                                    <option value="" disabled selected id="checkGateg">Select a category...</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Content <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="articleContent" rows="6" required></textarea>
+                            </div>
+
+                            <hr>
+                            <div class="d-flex justify-content-end gap-2">
+                                <a href="all-articles.html" class="btn btn-outline-secondary px-4">
+                                    Back
+                                </a>
+                                <button type="submit" class="btn btn-primary px-4" id="btnUpdate"
+                                    style="background-color:#6f42c1; border-color:#6f42c1;">
+                                    <i class="bi bi-save me-1"></i> Update Article
+                                </button>
+                            </div>
+
+                        </form>
                     </div>
-
-                    <!-- Category -->
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
-                        <select class="form-select form-select-lg" id="articleCategory" required>
-                            <option value="" disabled selected id="checkGateg">Select a category...</option>
-                        </select>
-                    </div>
-
-                    <!-- Content -->
-                    <div class="mb-4">
-                        <label class="form-label fw-semibold">Content <span class="text-danger">*</span></label>
-                        <textarea class="form-control" id="articleContent" rows="6" required></textarea>
-                    </div>
-
-                    <hr>
-                    <!-- Buttons -->
-                    <div class="d-flex justify-content-end gap-2">
-                        <a href="all-articles.html" class="btn btn-outline-secondary px-4">
-                            Back
-                        </a>
-                        <button type="submit" class="btn btn-primary px-4" id="btnUpdate"
-                            style="background-color:#6f42c1; border-color:#6f42c1;">
-                            <i class="bi bi-save me-1"></i> Update Article
-                        </button>
-                    </div>
-
-                </form>
+                </div>
             </div>
+
         </div>
     </div>
 
-    <!-------------- Loading Action------------- -->
     <section>
         <div id="loadingOverlay">
             <div class="cube-loader">
@@ -96,11 +119,9 @@
             </div>
         </div>
     </section>
-
-    <!-- JS -->
-    <script src="../assets/vendor/global-define.js"></script>
     <script src="../assets/js/own/update-art.js"></script>
     <script src="../assets/vendor/toast.js"></script>
+    <script src="../assets/vendor/dark-mode.js"></script>
 </body>
 
 </html>
