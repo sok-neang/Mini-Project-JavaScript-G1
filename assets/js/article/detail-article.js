@@ -1,3 +1,4 @@
+// Note BASE_URL and token declar in getProfileMini so don't declar this
 let id = sessionStorage.getItem("articleID");
 let all_articles = document.getElementById('all-article');
 
@@ -10,7 +11,6 @@ function article_Detail(){
     })
     .then(res => res.json())
     .then(data => {
-        console.log(data);
         const article = data.data;
         all_articles.innerHTML = `
             <div class="col-12">

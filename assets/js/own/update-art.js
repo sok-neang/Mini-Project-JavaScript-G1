@@ -1,5 +1,6 @@
 let idArt = localStorage.getItem("idArt");
-
+const BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
+let myToken = localStorage.getItem('token')
 let articleTitle = document.getElementById("articleTitle");
 let articleContent = document.getElementById("articleContent");
 let articleCategory = document.getElementById("articleCategory");
@@ -106,4 +107,8 @@ function updateArt(event) {
       loading.style.display = "none";
       getAllArt();
     });
+}
+
+function triggerFileInput() {
+  document.getElementById("articleImage").click();
 }
