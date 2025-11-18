@@ -104,6 +104,13 @@ function updateArt(event) {
     .then((data) => {
       showToast(data.message);
       loading.style.display = "none";
-      getAllArt();
+      setTimeout(() => {
+        window.location.href = 'all-articles.html';
+      }, 1000);
+    })
+    .catch((err) => {
+      loading.style.display = "none";
+      showToast("Failed to update article");
+      console.error(err);
     });
 }

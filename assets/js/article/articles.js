@@ -136,8 +136,8 @@ window.onload = function () {
 
             let image = document.getElementById('articleThumbnail').files[0];
 
-            if (!title || !categoryId || !content || !image) {
-                showToast('Error', 'Please fill all fields', 'error');
+            if (!title || !categoryId || !content) {
+                showToast('Error', 'Please fill required fields (Title, Category, Content)', 'error');
                 return;
             }
 
@@ -155,7 +155,7 @@ window.onload = function () {
                 showToast('Error', 'Content must be at least 10 characters', 'error');
                 return;
             }
-            loading.style.display = "none";
+            loading.style.display = "flex";
             fetch(`${BASE_URL}/articles`, {
                 method: 'POST',
                 headers: {
@@ -167,24 +167,34 @@ window.onload = function () {
             })
                 .then((res) => res.json())
                 .then(function (created) {
-                    var articleId = created.id;
-                    var formData = new FormData();
-                    formData.append('thumbnail', image);
-                    return fetch(BASE_URL + '/articles/' + articleId + '/thumbnail', {
-                        method: 'POST',
-                        headers: { 'Authorization': 'Bearer ' + myToken },
-                        body: formData
-                    });
+                    var articleId = created.data.id;
+
+                    // If image is uploaded, send it; otherwise skip
+                    if (image) {
+                        var formData = new FormData();
+                        formData.append('thumbnail', image);
+                        return fetch(BASE_URL + '/articles/' + articleId + '/thumbnail', {
+                            method: 'POST',
+                            headers: { 'Authorization': 'Bearer ' + myToken },
+                            body: formData
+                        }).then(res => res.json());
+                    } else {
+                        // No image uploaded, return success
+                        return Promise.resolve({ success: true });
+                    }
                 })
-                .then(() => {
+                .then((thumbnailResponse) => {
+                    loading.style.display = "none";
                     showToast('Success', 'Article published!', 'success');
                     form.reset();
                     if (quill) quill.setContents([]);
-                    if (preview) preview.classList.add('d-none');
-                    loading.style.display = "none";
-                    setTimeout(() => { window.location.href = 'all-articles.html'; }, 500);
+                    if (previewContainer) previewContainer.classList.add('d-none');
+
+                    setTimeout(() => { window.location.href = 'all-articles.html'; }, 1000);
+
                 })
                 .catch(err => {
+                    loading.style.display = "none";
                     let msg = 'Failed to publish article';
                     if (err) {
                         if (typeof err === 'string') msg = err;

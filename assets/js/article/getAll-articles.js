@@ -1,27 +1,28 @@
 let all_articles = document.getElementById('all-article');
 
-function fmDate(createDate){
+function fmDate(createDate) {
     let fmCreateDate = new Date(createDate);
     return fmCreateDate.toDateString();
 }
 
-function getAll_Article(){
+function getAll_Article() {
     fetch(`${BASE_URL}/articles`, {
         method: 'GET',
         headers: {
             'Authorization': `Bearer ${myToken}`
         },
     })
-    .then(res => res.json())
-    .then(data => {
-        data.data.items.forEach(element => {
-            element.createdAt.toString();
+        .then(res => res.json())
+        .then(data => {
+            data.data.items.forEach(element => {
+                element.createdAt.toString();
+                const thumbnailSrc = element.thumbnail || 'https://via.placeholder.com/400x250/7B57E0/ffffff?text=No+Image';
                 all_articles.innerHTML += `
                         <div class="col-md-4">
                             <article class="cool-article-card" onclick="viewDetail(${element.id})">
                                 <div class="card-media" style="height: 250px; overflow: hidden;">
-                                    <img src="${element.thumbnail}" alt="Sample thumbnail">
-                                    <span class="category-pill"> ${element.category == null? element.category: element.category.name}</span>
+                                    <img src="${thumbnailSrc}" alt="Article thumbnail">
+                                    <span class="category-pill"> ${element.category == null ? element.category : element.category.name}</span>
                                 </div>
                                 <div class="card-body">
                                     <h5 class="card-title">${element.title}</h5>
@@ -38,9 +39,9 @@ function getAll_Article(){
                             </article>
                         </div>
                     `
-            
-        });
-    })
+
+            });
+        })
 }
 getAll_Article()
 
