@@ -14,7 +14,7 @@
 </head>
 
 <body>
-    <main style="animation: pageLoad 0.6s ease-out;">
+    <main>
         <div class="container-fluid container-layout p-0">
             <div class="row m-0">
                 <!-- side bar left -->
@@ -129,7 +129,6 @@
                                                     My Profile
                                                 </a>
                                             </li>
-
                                             <li>
                                                 <a class="dropdown-item d-flex align-items-center gap-3 py-2" href="#">
                                                     <i class="bi bi-gear fs-5"></i>
@@ -155,20 +154,36 @@
                             </div>
                         </nav>
 
-                        <!-- Content wrapper -->
-                        <div class="scrollable-content mt-4">
-                            <div class="d-flex justify-content-between align-items-center mb-4">
-                                <div class="">
-                                    <h3 class="mb-2 text-primary">All Articales</h3>
-                                    <p class="mb-0">Brow all published articales</p>
+                    <!-- Content wrapper -->
+                    <div class="content-wrapper pt-3">
+                        <!-- Content -->
+                        <div id="mainContent">
+                            <!-- All Articles Content -->
+                            <div class="card h-100 shadow-sm border-0" style="animation: fadeInUp 0.5s ease-out;">
+                                <div class="card-header bg-gradient border-0 py-4 rounded-3">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="icon-wrapper">
+                                                <i class="bi bi-collection fs-3 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="mb-1 text-white fw-bold">My Articles</h4>
+                                                <p class="text-white-50 small mb-0">Create and manage your articles
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <a href="create-article.html" class="btn btn-primary-custom">
+                                            <i class="bi bi-plus-circle me-2"></i>Create Article
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="scrollable-content p-4 me-2">
+                                    <div class="row g-4" id="all-article">
+
+                                    </div>
                                 </div>
                             </div>
-
-                            <div class="row g-4" id="all-article">
-
-                            </div>
                         </div>
-
                     </div>
 
                     <!------- Logout Confirmation Modal ---------->
@@ -235,7 +250,6 @@
     <script src="../assets/vendor/switch-content.js"></script>
     <script src="../assets/js/article/getAll-articles.js"></script>
     <script src="../assets/vendor/dark-mode.js"></script>
-    <!-- <script src="../assets/js/category/category.js"></script> -->
 </body>
 
 </html>
