@@ -1024,13 +1024,13 @@ img {
   padding-bottom: 2rem;
 }
 
-<<<<<<< HEAD
 .content-wrapper .profile {
   width: 150px;
   height: 150px;
   object-fit: cover;
   border: 2px solid #f0f0f0;
-=======
+}
+
 .layout-page .navbar {
   background: var(--glass-bg);
   border-radius: 20px;
@@ -1052,7 +1052,6 @@ img {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
->>>>>>> 131b3e803676d73b6bc0f70747245a6cb9b2a47e
 }
 
 .layout-page .navbar .dropdown>a,
@@ -2502,4 +2501,15 @@ img {
   to {
     transform: translateX(0);
   }
+}
+
+@media (max-width: 768px) {
+  .offcanvas-backdrop {
+    display: none;
+  }
+  .col-md-8 {
+    margin-left: auto;
+    width: 100%;
+  }
+  
 }
