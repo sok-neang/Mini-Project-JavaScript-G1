@@ -1,5 +1,6 @@
 let idArt = localStorage.getItem("idArt");
-
+const BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
+let myToken = localStorage.getItem('token')
 let articleTitle = document.getElementById("articleTitle");
 let articleContent = document.getElementById("articleContent");
 let articleCategory = document.getElementById("articleCategory");
@@ -104,6 +105,17 @@ function updateArt(event) {
     .then((data) => {
       showToast(data.message);
       loading.style.display = "none";
-      getAllArt();
+      setTimeout(() => {
+        window.location.href = 'all-articles.html';
+      }, 1000);
+    })
+    .catch((err) => {
+      loading.style.display = "none";
+      showToast("Failed to update article");
+      console.error(err);
     });
+}
+
+function triggerFileInput() {
+  document.getElementById("articleImage").click();
 }
