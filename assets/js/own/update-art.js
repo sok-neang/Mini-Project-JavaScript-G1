@@ -1,13 +1,16 @@
-let idArt = localStorage.getItem("idArt");
-const BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
-let myToken = localStorage.getItem('token')
+const BASE_URL = "http://blogs.csm.linkpc.net/api/v1";
+let myToken = localStorage.getItem("token");
+const loading = document.getElementById("loadingOverlay");
+
 let articleTitle = document.getElementById("articleTitle");
 let articleContent = document.getElementById("articleContent");
 let articleCategory = document.getElementById("articleCategory");
 let checkGateg = document.getElementById("checkGateg");
 let imgArtShow = document.getElementById("imgArt");
 let inImgArt = document.getElementById("articleImage");
-const loading = document.getElementById("loadingOverlay");
+let alertInput = document.getElementById("alertInput");
+
+let idArt = localStorage.getItem("idArt");
 
 function getImage() {
   let file = inImgArt.files[0];
@@ -28,7 +31,7 @@ function getImage() {
       .then((data) => {
         showToast("Uploaded image Success!");
         loading.style.display = "none";
-      })
+      });
   }
 }
 
@@ -43,13 +46,16 @@ function getArt() {
   })
     .then((res) => res.json())
     .then((artID) => {
-      fetch(`${BASE_URL}/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${myToken}`,
-        },
-      })
+      fetch(
+        `${BASE_URL}/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${myToken}`,
+          },
+        }
+      )
         .then((res) => res.json())
         .then((dataCateg) => {
           // -----> store to short syntax
@@ -87,6 +93,11 @@ getArt();
 // -----> update Article <-----
 function updateArt(event) {
   event.preventDefault();
+  if(articleTitle.value == ''){
+    // alert();
+    alertInput.innerText = 'Please input Title';
+    return;
+  }
   loading.style.display = "flex";
   let datas = {
     title: articleTitle.value,
@@ -103,11 +114,18 @@ function updateArt(event) {
   })
     .then((res) => res.json())
     .then((data) => {
-      showToast(data.message);
+      if (data.result) {
+        showToast(data.message);
+        console.log(data);
+      }
+      else{
+        showToast(data.message);
+      }
       loading.style.display = "none";
-      setTimeout(() => {
-        window.location.href = 'all-articles.html';
-      }, 1000);
+
+      // setTimeout(() => {
+      //   window.location.href = "all-articles.html";
+      // }, 1000);
     })
     .catch((err) => {
       loading.style.display = "none";
@@ -119,3 +137,104 @@ function updateArt(event) {
 function triggerFileInput() {
   document.getElementById("articleImage").click();
 }
+
+// -----> quill block <-----
+let quill;
+window.addEventListener("DOMContentLoaded", function () {
+  quill = new Quill("#editor-container", {
+    theme: "snow",
+    modules: {
+      toolbar: [
+        [{ header: [1, 2, 3, 4, 5, 6, false] }],
+        ["bold", "italic", "underline", "strike"],
+        ["blockquote", "code-block"],
+        [{ list: "ordered" }, { list: "bullet" }],
+        [{ script: "sub" }, { script: "super" }],
+        [{ indent: "-1" }, { indent: "+1" }],
+        [{ color: [] }, { background: [] }],
+        [{ align: [] }],
+        ["link", "image"],
+        ["clean"],
+      ],
+    },
+    placeholder: "Write your article content here...",
+  });
+
+  // Load existing content into Quill when available
+  const checkForContent = setInterval(function () {
+    const textareaContent = document.getElementById("articleContent").value;
+    if (textareaContent && textareaContent.trim() !== "") {
+      quill.root.innerHTML = textareaContent;
+      clearInterval(checkForContent);
+    }
+  }, 100);
+
+  // Stop checking after 5 seconds
+  setTimeout(function () {
+    clearInterval(checkForContent);
+  }, 5000);
+});
+
+// Trigger file input when clicking on image or button
+function triggerFileInput() {
+  document.getElementById("articleImage").click();
+}
+
+// Enhanced getImage function with preview
+const originalGetImage = window.getImage;
+
+window.getImage = function () {
+  const file = document.getElementById("articleImage").files[0];
+  const imgElement = document.getElementById("imgArt");
+
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      imgElement.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+
+    // Call original function if it exists
+    if (originalGetImage && typeof originalGetImage === "function") {
+      originalGetImage();
+    }
+  }
+};
+
+// Sync Quill content with hidden textarea
+window.syncQuillContent = function () {
+  if (quill) {
+    const content = quill.root.innerHTML;
+    document.getElementById("articleContent").value = content;
+  }
+};
+
+// Override form submit to sync Quill content
+const originalUpdateArt = window.updateArt;
+window.updateArt = function (event) {
+  event.preventDefault();
+  syncQuillContent();
+  if (originalUpdateArt) {
+    originalUpdateArt(event);
+  }
+};
+
+// Ensure loading overlay is hidden if there's an error
+window.addEventListener("DOMContentLoaded", function () {
+  // Set a timeout to hide loading if it takes too long
+  setTimeout(function () {
+    const loading = document.getElementById("loadingOverlay");
+    if (loading && loading.style.display !== "none") {
+      console.warn("Loading took too long, hiding overlay");
+      loading.style.display = "none";
+    }
+  }, 5000); // Hide after 5 seconds max
+});
+
+// Catch any script errors and hide loading
+window.addEventListener("error", function (e) {
+  const loading = document.getElementById("loadingOverlay");
+  if (loading) {
+    loading.style.display = "none";
+  }
+});

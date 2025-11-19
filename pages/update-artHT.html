@@ -94,9 +94,8 @@
                                     Title <span class="text-danger">*</span>
                                 </label>
                                 <input type="text" class="form-control form-control-lg bg-transparent" id="articleTitle"
-                                    placeholder="Enter article title" required>
-                                <small class="text-muted">Main title of your article (keep it concise and
-                                    descriptive)</small>
+                                    placeholder="Enter article title">
+                                <small class="text-muted mssTitle" id="alertInput"></small>
                             </div>
 
                             <!-- Category -->
@@ -106,9 +105,9 @@
                                     Category <span class="text-danger">*</span>
                                 </label>
                                 <select class="form-select form-select-lg" id="articleCategory" required>
-                                    <option value="" disabled selected id="checkGateg">Select a category...</option>
+                                    <option value="" disabled selected id="checkGateg"></option>
                                 </select>
-                                <small class="text-muted">Choose the most relevant category for your article</small>
+                                <small class="text-muted"></small>
                             </div>
 
                             <!-- Content -->
@@ -118,8 +117,7 @@
                                     <i class="bi bi-textarea-t text-primary"></i>
                                     Article Content <span class="text-danger">*</span>
                                 </label>
-                                <small class="form-text text-muted mb-2 d-block">Write your article using the rich text
-                                    editor below</small>
+                                <small class="form-text text-muted mb-2 d-block"></small>
                                 <div id="editor-container" class="editor-modern flex-grow-1"
                                     style="min-height: 350px;"></div>
                                 <textarea class="form-control form-control-modern d-none" id="articleContent" rows="3"
@@ -166,110 +164,6 @@
     <script src="../assets/js/own/update-art.js"></script>
     <script src="../assets/vendor/toast.js"></script>
     <script src="../assets/vendor/dark-mode.js"></script>
-
-    <script>
-        // Initialize Quill Editor
-        let quill;
-        window.addEventListener('DOMContentLoaded', function () {
-            quill = new Quill('#editor-container', {
-                theme: 'snow',
-                modules: {
-                    toolbar: [
-                        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
-                        ['bold', 'italic', 'underline', 'strike'],
-                        ['blockquote', 'code-block'],
-                        [{ 'list': 'ordered' }, { 'list': 'bullet' }],
-                        [{ 'script': 'sub' }, { 'script': 'super' }],
-                        [{ 'indent': '-1' }, { 'indent': '+1' }],
-                        [{ 'color': [] }, { 'background': [] }],
-                        [{ 'align': [] }],
-                        ['link', 'image'],
-                        ['clean']
-                    ]
-                },
-                placeholder: 'Write your article content here...'
-            });
-
-            // Load existing content into Quill when available
-            const checkForContent = setInterval(function () {
-                const textareaContent = document.getElementById('articleContent').value;
-                if (textareaContent && textareaContent.trim() !== '') {
-                    quill.root.innerHTML = textareaContent;
-                    clearInterval(checkForContent);
-                }
-            }, 100);
-
-            // Stop checking after 5 seconds
-            setTimeout(function () {
-                clearInterval(checkForContent);
-            }, 5000);
-        });
-
-        // Trigger file input when clicking on image or button
-        function triggerFileInput() {
-            document.getElementById('articleImage').click();
-        }
-
-        // Enhanced getImage function with preview
-        const originalGetImage = window.getImage;
-
-        window.getImage = function () {
-            const file = document.getElementById('articleImage').files[0];
-            const imgElement = document.getElementById('imgArt');
-
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    imgElement.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
-
-                // Call original function if it exists
-                if (originalGetImage && typeof originalGetImage === 'function') {
-                    originalGetImage();
-                }
-            }
-        };
-
-        // Sync Quill content with hidden textarea
-        window.syncQuillContent = function () {
-            if (quill) {
-                const content = quill.root.innerHTML;
-                document.getElementById('articleContent').value = content;
-            }
-        };
-
-        // Override form submit to sync Quill content
-        const originalUpdateArt = window.updateArt;
-        window.updateArt = function (event) {
-            event.preventDefault();
-            syncQuillContent();
-            if (originalUpdateArt) {
-                originalUpdateArt(event);
-            }
-        };
-
-        // Ensure loading overlay is hidden if there's an error
-        window.addEventListener('DOMContentLoaded', function () {
-            // Set a timeout to hide loading if it takes too long
-            setTimeout(function () {
-                const loading = document.getElementById('loadingOverlay');
-                if (loading && loading.style.display !== 'none') {
-                    console.warn('Loading took too long, hiding overlay');
-                    loading.style.display = 'none';
-                }
-            }, 5000); // Hide after 5 seconds max
-        });
-
-        // Catch any script errors and hide loading
-        window.addEventListener('error', function (e) {
-            console.error('Script error:', e);
-            const loading = document.getElementById('loadingOverlay');
-            if (loading) {
-                loading.style.display = 'none';
-            }
-        });
-    </script>
 </body>
 
 </html>

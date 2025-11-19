@@ -184,6 +184,10 @@ a {
   color: var(--text-color);
 }
 
+.text-muted {
+  color: red !important;
+}
+
 #particles-js {
   height: 100vh;
   display: flex;
