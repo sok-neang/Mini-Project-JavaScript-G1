@@ -9,8 +9,8 @@ function getArtId(id) {
     })
       .then((res) => res.json())
       .then((data) => {
+        document.getElementById(`row-${id}`).remove();
         getAllArt();
-        console.log(data);
       });
   };
 }

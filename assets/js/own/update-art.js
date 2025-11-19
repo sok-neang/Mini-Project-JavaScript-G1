@@ -12,6 +12,11 @@ let alertInput = document.getElementById("alertInput");
 
 let idArt = localStorage.getItem("idArt");
 
+// -----> get for validat input
+let titleError = document.getElementById("titleError");
+let categError = document.getElementById("categError");
+let contentError = document.getElementById("contentError");
+
 function getImage() {
   let file = inImgArt.files[0];
   if (file) {
@@ -29,7 +34,11 @@ function getImage() {
     })
       .then((res) => res.json())
       .then((data) => {
-        showToast("Uploaded image Success!");
+        if(data.result){
+          showToast("Uploaded image Success!");
+        }else{
+          showToast("Uploaded image faile!");
+        }
         loading.style.display = "none";
       });
   }
@@ -62,6 +71,7 @@ function getArt() {
           let itemsCateg = dataCateg.data.items;
           if (artID.data.category == null) {
             articleCategory.options[0].text = "Please select category";
+            articleCategory.options[0].value = "";
             itemsCateg.forEach((element) => {
               articleCategory.innerHTML += `
             <option value="${element.id}">${element.name}</option>
@@ -88,17 +98,45 @@ function getArt() {
       imgArtShow.src = artID.data.thumbnail;
     });
 }
-getArt();
 
 // -----> update Article <-----
 function updateArt(event) {
   event.preventDefault();
-  if(articleTitle.value == ''){
-    // alert();
-    alertInput.innerText = 'Please input Title';
-    return;
+
+  // -----> start check validation input <-----
+  let valid = true;
+  // Clear errors
+  titleError.innerText = "";
+  categError.innerText = "";
+  contentError.innerText = "";
+
+  // Validate Title
+  if (articleTitle.value.trim() === "") {
+    titleError.innerText = "Please Input Title.";
+    valid = false;
   }
+
+  // Validate Category
+  if (articleCategory.value === "") {
+    categError.innerText = "Please Select Category.";
+    valid = false;
+  }
+
+  // Validate Quill Content
+  if (quill.getText().trim().length <= 1) {
+    contentError.innerText = "Please Input Content.";
+    valid = false;
+  } else {
+    if (quill.getText().trim().length <= 11) {
+      contentError.innerText = "Content Must be Greater than 10 letters.";
+      valid = false;
+    }
+  }
+  if (!valid) return;
+  // -----> end check validation input <-----
+
   loading.style.display = "flex";
+
   let datas = {
     title: articleTitle.value,
     content: articleContent.value,
@@ -116,21 +154,15 @@ function updateArt(event) {
     .then((data) => {
       if (data.result) {
         showToast(data.message);
-        console.log(data);
-      }
-      else{
+        loading.style.display = "none";
+        window.location.href = "all-articles.html";
+      } else {
         showToast(data.message);
       }
-      loading.style.display = "none";
-
-      // setTimeout(() => {
-      //   window.location.href = "all-articles.html";
-      // }, 1000);
     })
     .catch((err) => {
       loading.style.display = "none";
       showToast("Failed to update article");
-      console.error(err);
     });
 }
 
@@ -138,7 +170,7 @@ function triggerFileInput() {
   document.getElementById("articleImage").click();
 }
 
-// -----> quill block <-----
+// -----> start quill block <-----
 let quill;
 window.addEventListener("DOMContentLoaded", function () {
   quill = new Quill("#editor-container", {
@@ -228,7 +260,7 @@ window.addEventListener("DOMContentLoaded", function () {
       console.warn("Loading took too long, hiding overlay");
       loading.style.display = "none";
     }
-  }, 5000); // Hide after 5 seconds max
+  }, 5000);
 });
 
 // Catch any script errors and hide loading
@@ -238,3 +270,7 @@ window.addEventListener("error", function (e) {
     loading.style.display = "none";
   }
 });
+
+// -----> end quill block <-----
+// -----> start call all function <-----
+getArt();
