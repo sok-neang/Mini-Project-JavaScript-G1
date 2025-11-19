@@ -1236,7 +1236,7 @@ img {
 .scrollable-content {
   overflow-y: auto;
   overflow-x: hidden;
-  max-height: calc(100vh - 250px);
+  max-height: calc(100vh - 400px);
 }
 
 #all-article {
