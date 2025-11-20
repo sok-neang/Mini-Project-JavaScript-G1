@@ -1,4 +1,5 @@
 let all_articles = document.getElementById("all-article");
+let num_Articles = 6;
 function fmDate(createDate) {
   let fmCreateDate = new Date(createDate);
   return fmCreateDate.toDateString();
@@ -6,7 +7,7 @@ function fmDate(createDate) {
 
 function getAll_Article() {
   fetch(
-    `${BASE_URL}/articles?search=&_page=1&_per_page=9&sortBy=content&sortDir=asc`,
+    `${BASE_URL}/articles?search=&_page=1&_per_page=${num_Articles}&sortBy=content&sortDir=asc`,
     {
       method: "GET",
       headers: {
@@ -24,33 +25,32 @@ function getAll_Article() {
 
         // shorten to 100 characters
         const shortText = shortenText(plainText, 40);
-
-    all_articles.innerHTML += `
-<div class="col-md-4 article-box">
-    <article class="cool-article-card" onclick="viewDetail(${element.id})">
-        <div class="card-media" style="height: 250px; overflow: hidden;">
-            <img src="${element.thumbnail}" alt="Sample thumbnail">
-            <span class="category-pill">${element.category == null ? element.category : element.category.name}</span>
-        </div>
-        <div class="card-body">
-            <h5 class="card-title">${element.title}</h5>
-
-            <!-- fixed preview -->
-            <p class="card-excerpt line-1 py-2">${shortText}</p>
-
-            <div class="d-flex justify-content-between align-items-center mt-2">
-                <div class="cool-author">
-                    <img src="${element.creator.avatar}" alt="Author" class="author-avatar">
-                    <div class="small">
-                        <strong>${element.creator.firstName} ${element.creator.lastName}</strong><br>
-                        ${fmDate(element.createdAt)}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </article>
-</div>
-    `;
+        all_articles.innerHTML += `
+          <div class="col-md-4 article-box">
+              <article class="cool-article-card" onclick="viewDetail(${element.id})">
+                  <div class="card-media" style="height: 250px; overflow: hidden;">
+                      <img src="${element.thumbnail}" alt="Sample thumbnail">
+                      <span class="category-pill">${
+                        element.category == null? element.category: element.category.name}</span>
+                  </div>
+                  <div class="card-body">
+                      <h5 class="card-title">${element.title}</h5>
+                      <p class="card-excerpt line-1 py-2">${shortText}</p>
+                      <div class="d-flex justify-content-between align-items-center mt-2">
+                          <div class="cool-author">
+                              <img src="${
+                                element.creator.avatar
+                              }" alt="Author" class="author-avatar">
+                              <div class="small">
+                                  <strong>${element.creator.firstName} ${element.creator.lastName}</strong><br>
+                                  ${fmDate(element.createdAt)}
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </article>
+          </div>
+        `;
       });
     });
 }
@@ -95,3 +95,11 @@ if (articleSearch) {
     });
   });
 }
+//See More Button , show only 6 articles at first
+function seeMoreBtn() {
+  num_Articles += 6;
+  getAll_Article();
+}
+
+
+

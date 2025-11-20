@@ -1145,7 +1145,7 @@ img {
   left: 14px;
   top: 14px;
   background: linear-gradient(90deg, rgba(123, 87, 224, 0.12), rgba(183, 152, 255, 0.18));
-  color: var(--active-purple);
+  color: var(--primary-purple);
   padding: 6px 12px;
   border-radius: 999px;
   font-weight: 700;
@@ -1170,7 +1170,7 @@ img {
 
 .cool-article-card .card-excerpt {
   font-size: 0.95rem;
-  color: var(--text-medium);
+  color: var(--text-color);
 }
 
 .cool-article-card .author-avatar {
@@ -1240,7 +1240,7 @@ img {
 .scrollable-content {
   overflow-y: auto;
   overflow-x: hidden;
-  max-height: calc(100vh - 200px);
+  height: calc(100vh - 220px) ;
 }
 
 #all-article {
@@ -1831,6 +1831,10 @@ img {
   user-select: none;
   position: relative;
   z-index: 1;
+}
+
+select >option:hover {
+  background-color: var(--bg-item-hover);
 }
 
 .custom-select .selected-text {
