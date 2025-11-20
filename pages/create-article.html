@@ -180,9 +180,8 @@
                                                 </label>
                                                 <input type="text" class="form-control form-control-modern"
                                                     id="articleTitle"
-                                                    placeholder="Enter an engaging title for your article" required>
-                                                <small class="form-text text-muted mt-1">Choose a clear and compelling
-                                                    title</small>
+                                                    placeholder="Enter an engaging title for your article">
+                                                <small class="form-text text-muted mt-1" id="errorTitle"></small>
                                             </div>
 
                                             <!-- Category -->
@@ -193,19 +192,17 @@
                                                     Category <span class="text-danger">*</span>
                                                 </label>
                                                 <select class="form-select form-control-modern form-select-sm" id="articleCategory"
-                                                    name="category" required>
+                                                    name="category">
                                                     <option disabled selected value="">Choose a category</option>
                                                 </select>
-                                                <small class="form-text text-muted mt-1">Select the most relevant
-                                                    category</small>
+                                                <small class="form-text text-muted mt-1" id="errorCatagory"></small>
                                             </div>
 
                                             <!-- Thumbnail -->
                                             <div class="mb-4 form-group-modern">
                                                 <label for="articleThumbnail"
                                                     class="form-label fw-semibold d-flex align-items-center gap-2">
-                                                    <i class="bi bi-image text-primary"></i>
-                                                    Thumbnail <span class="text-muted">(Optional)</span>
+                                                    <i class="bi bi-image text-primary"></i><span class="text-muted"></span>
                                                 </label>
                                                 <div class="thumbnail-upload">
                                                     <div class="file-upload-wrapper">
@@ -215,8 +212,7 @@
                                                             <i class="bi bi-cloud-upload fs-4 text-primary"></i>
                                                             <p class="mb-0 mt-2"><strong>Click to upload</strong> or
                                                                 drag and drop</p>
-                                                            <small class="text-muted">PNG, JPG or WEBP (max.
-                                                                5MB)</small>
+                                                            <small class="text-muted" id="errorImage"></small>
                                                         </div>
                                                     </div>
                                                     <div class="thumbnail-preview-container mt-3 d-none"
@@ -242,14 +238,12 @@
                                                     <i class="bi bi-textarea-t text-primary"></i>
                                                     Article Content <span class="text-danger">*</span>
                                                 </label>
-                                                <small class="form-text text-muted mb-2 d-block">Write your article
-                                                    using the rich text editor below</small>
+                                                <small class="form-text text-muted mb-2 d-block" id="errorContent"></small>
                                                 <div id="editor-container" class="editor-modern"
                                                     style="height: 350px;"></div>
                                                 <textarea class="form-control form-control-modern text-light d-none"
                                                     id="articleContent" rows="3"
-                                                    placeholder="Write your article content here..."
-                                                    required>
+                                                    placeholder="Write your article content here...">
                                                 </textarea>
                                             </div>
 
@@ -321,58 +315,7 @@
     <script src="../assets/vendor/dark-mode.js"></script>
     <script src="../assets/js/article/articles.js"></script>
     <script src="../assets/vendor/dark-mode.js"></script>
-
-    <script>
-        // Image upload preview and removal functionality
-        const thumbnailInput = document.getElementById('articleThumbnail');
-        const fileUploadWrapper = document.querySelector('.file-upload-wrapper');
-        const previewContainer = document.getElementById('thumbnailPreviewContainer');
-        const previewImage = document.getElementById('previewImage');
-        const removeImageBtn = document.getElementById('removeImageBtn');
-
-        // Handle image selection
-        thumbnailInput.addEventListener('change', function (e) {
-            const file = e.target.files[0];
-
-            if (file) {
-                // Validate file type
-                if (!file.type.startsWith('image/')) {
-                    alert('Please select a valid image file');
-                    return;
-                }
-
-                // Validate file size (5MB)
-                if (file.size > 5 * 1024 * 1024) {
-                    alert('File size must be less than 5MB');
-                    return;
-                }
-
-                // Create preview
-                const reader = new FileReader();
-                reader.onload = function (event) {
-                    previewImage.src = event.target.result;
-
-                    // Hide upload area and show preview
-                    fileUploadWrapper.style.display = 'none';
-                    previewContainer.classList.remove('d-none');
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-
-        // Handle image removal
-        removeImageBtn.addEventListener('click', function () {
-            // Clear the file input
-            thumbnailInput.value = '';
-
-            // Clear preview image
-            previewImage.src = '';
-
-            // Show upload area and hide preview
-            fileUploadWrapper.style.display = 'block';
-            previewContainer.classList.add('d-none');
-        });
-    </script>
+    <script src="../assets/vendor/toast.js"></script>
 </body>
 
 </html>

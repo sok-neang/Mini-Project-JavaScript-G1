@@ -17,10 +17,20 @@ let titleError = document.getElementById("titleError");
 let categError = document.getElementById("categError");
 let contentError = document.getElementById("contentError");
 
+// -----> get image to show and post image to api
 function getImage() {
   let file = inImgArt.files[0];
   if (file) {
     imgArtShow.src = URL.createObjectURL(file);
+
+    // -----> Validate Image Size 
+    let maxFile = 1.9*1024*1024;
+    document.getElementById('errorImage').innerText = '';
+    if(file.size > maxFile){
+      document.getElementById('errorImage').innerText = 'PNG, JPG or WEBP (max. 2MB)';
+      showToast("Upload Image Faile!!");
+      return;
+    }
 
     let formData = new FormData();
     formData.append("thumbnail", file);
@@ -43,6 +53,32 @@ function getImage() {
       });
   }
 }
+
+// Trigger file input when clicking on image or button
+function triggerFileInput() {
+  document.getElementById("articleImage").click();
+}
+
+// Enhanced getImage function with preview
+const originalGetImage = window.getImage;
+
+window.getImage = function () {
+  const file = document.getElementById("articleImage").files[0];
+  const imgElement = document.getElementById("imgArt");
+
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      imgElement.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+
+    // Call original function if it exists
+    if (originalGetImage && typeof originalGetImage === "function") {
+      originalGetImage();
+    }
+  }
+};
 
 function getArt() {
   loading.style.display = "flex";
@@ -206,32 +242,6 @@ window.addEventListener("DOMContentLoaded", function () {
     clearInterval(checkForContent);
   }, 5000);
 });
-
-// Trigger file input when clicking on image or button
-function triggerFileInput() {
-  document.getElementById("articleImage").click();
-}
-
-// Enhanced getImage function with preview
-const originalGetImage = window.getImage;
-
-window.getImage = function () {
-  const file = document.getElementById("articleImage").files[0];
-  const imgElement = document.getElementById("imgArt");
-
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = function (e) {
-      imgElement.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-
-    // Call original function if it exists
-    if (originalGetImage && typeof originalGetImage === "function") {
-      originalGetImage();
-    }
-  }
-};
 
 // Sync Quill content with hidden textarea
 window.syncQuillContent = function () {
