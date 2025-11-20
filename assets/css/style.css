@@ -184,6 +184,10 @@ a {
   color: var(--text-color);
 }
 
+.text-muted {
+  color: red !important;
+}
+
 #particles-js {
   height: 100vh;
   display: flex;
@@ -1236,7 +1240,7 @@ img {
 .scrollable-content {
   overflow-y: auto;
   overflow-x: hidden;
-  max-height: calc(100vh - 400px);
+  max-height: calc(100vh - 200px);
 }
 
 #all-article {

@@ -8,7 +8,7 @@ function fmDate(createDate){
 
 function getAllArt() {
   loading.style.display = "flex";
-  fetch(`${BASE_URL}/articles/own?search=&_page=1&_per_page=10&sortBy=createdAt&sortDir=asc`, {
+  fetch(`${BASE_URL}/articles/own?_page=1&_per_page=10`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -18,9 +18,10 @@ function getAllArt() {
     .then((res) => res.json())
     .then((data) => {
       let itemsArt = data.data.items;
+      tbArticle_body.innerHTML = ""; // clear row
       itemsArt.forEach((element) => {
         tbArticle_body.innerHTML += `
-            <tr>
+            <tr id="row-${element.id}">
                 <td>
                     <div class="article-thumbnail">
                         <img src="${element.thumbnail}" alt="Thumbnail"
@@ -55,11 +56,6 @@ function getAllArt() {
 }
 getAllArt();
 
-function updateArt(idArt){
-  localStorage.setItem('idArt', idArt);
-  location.href = 'update-artHT.html';
-}
-
 // remove style from bntDelete cuz it's have error when we click btn close in modal 
 document.getElementById('btnClose').onclick = () => {
   document.getElementById('deleteArtModal').removeAttribute('style');
@@ -82,4 +78,10 @@ if (articleSearchByOwn) {
         }
     });
   }));
+}
+
+// -----> to update article page <-----
+function updateArt(idArt){
+  localStorage.setItem('idArt', idArt);
+  location.href = 'update-artHT.html';
 }
