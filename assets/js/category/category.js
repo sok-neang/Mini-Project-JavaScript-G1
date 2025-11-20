@@ -7,17 +7,19 @@ let createCategoryForm = document.getElementById("createCategoryForm");
 let cancelCategoryBtn = document.getElementById("cancelCategoryBtn");
 const loading = document.getElementById("loadingOverlay");
 
+let pageCateg = 1;
+
 // ----->  get all categories <-----
 function getAllCategory() {
   loading.style.display = "flex";
   fetch(
-    BASE_URL + "/categories?_page=1&_per_page=100&sortBy=createdAt&sortDir=DESC"
+     `${BASE_URL}/categories?_page=${pageCateg}&_per_page=10&sortBy=createdAt&sortDir=DESC`
   )
     .then((res) => res.json())
     .then((data) => {
       loading.style.display = "none";
       let category = data.data.items;
-      category_tableBody.innerHTML = "";
+      
       category.forEach((el) => {
         category_tableBody.innerHTML += `<tr data-category="${el.name}" id="row-${el.id}">
                 <td class="fw-medium">${el.name}</td>
@@ -39,6 +41,13 @@ function getAllCategory() {
             </tr>`;
       });
     });
+}
+// -----> see more category <-----
+function moreCateg(){
+  // alert()
+  pageCateg += 1;
+  console.log(pageCateg)
+  getAllCategory();
 }
 getAllCategory();
 
@@ -109,6 +118,7 @@ document
     })
       .then((res) => res.json())
       .then((data) => {
+        category_tableBody.innerHTML = "";
         getAllCategory();
       });
     loading.style.display = "none";
@@ -130,6 +140,7 @@ function deleteCategory(id) {
         .then((data) => {
           showToast(data.message);
           document.getElementById(`row-${id}`).remove;
+          category_tableBody.innerHTML = "";
           getAllCategory();
         });
     });

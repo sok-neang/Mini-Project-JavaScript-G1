@@ -51,7 +51,7 @@ function getAllArt() {
             </tr>
         `;
       });
-      loading.style.display = "none";
+      loading.style.display = "none"; 
     })
 }
 getAllArt();
