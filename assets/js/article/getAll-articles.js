@@ -75,33 +75,67 @@ function shortenText(text, maxLength = 100) {
   return text;
 }
 
-const articleSearch = document.getElementById("articleSearch");
-
-if (articleSearch) {
-  articleSearch.addEventListener("input", function (e) {
-    const searchTerm = e.target.value.toLowerCase();
-    const cards = document.querySelectorAll(".col-md-4");
-    console.log(cards);
-    let visibleCount = 0;
-
-    cards.forEach((card) => {
-      const title = card.querySelector("h5").textContent.toLowerCase();
-      const content = card.querySelector("p").textContent.toLowerCase();
-
-      if (title.includes(searchTerm) || content.includes(searchTerm)) {
-        card.style.display = "";
-        visibleCount++;
-      } else {
-        card.style.display = "none";
-      }
-    });
-  });
-}
-
+// Function to convert HTML to plain text
 function htmlToText(html) {
   const temp = document.createElement("div");
   temp.innerHTML = html;
   return temp.textContent || temp.innerText || "";
+}
+
+// Search Functionality from all articles in API
+function searchArticles() {
+  const searchInput = document.getElementById("search-input").value;
+  all_articles.innerHTML = "";
+  page = 1;
+  fetch(`${BASE_URL}/articles?search=${encodeURIComponent(searchInput)}&_page=${page}&_per_page=9&sortBy=content&sortDir=asc`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${myToken}`,
+      },
+    }
+  )
+    .then((res) => res.json())
+    .then((data) => {
+      data.data.items.forEach((element) => {
+        element.createdAt.toString();
+        const plainText = htmlToText(element.content);
+        const shortText = shortenText(plainText, 20);
+
+        all_articles.innerHTML += `
+          <div class="col-md-4 article-box">
+              <article class="cool-article-card" onclick="viewDetail(${
+                element.id
+              })">
+                  <div class="card-media" style="height: 250px; overflow: hidden;">
+                      <img src="${element.thumbnail}" alt="Sample thumbnail">
+                      <span class="category-pill">${
+                        element.category == null
+                          ? element.category
+                          : element.category.name
+                      }</span>
+                  </div>
+                  <div class="card-body">
+                      <h5 class="card-title">${element.title}</h5>
+                      <p class="card-excerpt line-1 py-2">${shortText}</p>
+                      <div class="d-flex justify-content-between align-items-center mt-2">
+                          <div class="cool-author">
+                              <img src="${
+                                element.creator.avatar
+                              }" alt="Author" class="author-avatar">
+                              <div class="small">
+                                  <strong>${element.creator.firstName} ${
+                                    element.creator.lastName}</strong><br>
+                                  ${fmDate(element.createdAt)}
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </article>
+          </div>
+        `;
+      });
+    });
 }
 
 //See More Button , show only 6 articles at first
