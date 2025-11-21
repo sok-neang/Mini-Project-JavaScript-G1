@@ -28,28 +28,24 @@ function getAll_Article() {
         const shortText = shortenText(plainText, 40);
         all_articles.innerHTML += `
           <div class="col-md-4 article-box">
-              <article class="cool-article-card" onclick="viewDetail(${
-                element.id
-              })">
+              <article class="cool-article-card" onclick="viewDetail(${element.id
+          })">
                   <div class="card-media" style="height: 250px; overflow: hidden;">
                       <img src="${element.thumbnail}" alt="Sample thumbnail">
-                      <span class="category-pill">${
-                        element.category == null
-                          ? element.category
-                          : element.category.name
-                      }</span>
+                      <span class="category-pill">${element.category == null
+            ? element.category
+            : element.category.name
+          }</span>
                   </div>
                   <div class="card-body">
                       <h5 class="card-title">${element.title}</h5>
                       <p class="card-excerpt line-1 py-2">${shortText}</p>
                       <div class="d-flex justify-content-between align-items-center mt-2">
                           <div class="cool-author">
-                              <img src="${
-                                element.creator.avatar
-                              }" alt="Author" class="author-avatar">
+                              <img src="${element.creator.avatar
+          }" alt="Author" class="author-avatar">
                               <div class="small">
-                                  <strong>${element.creator.firstName} ${
-                                    element.creator.lastName}</strong><br>
+                                  <strong>${element.creator.firstName} ${element.creator.lastName}</strong><br>
                                   ${fmDate(element.createdAt)}
                               </div>
                           </div>
@@ -105,28 +101,24 @@ function searchArticles() {
 
         all_articles.innerHTML += `
           <div class="col-md-4 article-box">
-              <article class="cool-article-card" onclick="viewDetail(${
-                element.id
-              })">
+              <article class="cool-article-card" onclick="viewDetail(${element.id
+          })">
                   <div class="card-media" style="height: 250px; overflow: hidden;">
                       <img src="${element.thumbnail}" alt="Sample thumbnail">
-                      <span class="category-pill">${
-                        element.category == null
-                          ? element.category
-                          : element.category.name
-                      }</span>
+                      <span class="category-pill">${element.category == null
+            ? element.category
+            : element.category.name
+          }</span>
                   </div>
                   <div class="card-body">
                       <h5 class="card-title">${element.title}</h5>
                       <p class="card-excerpt line-1 py-2">${shortText}</p>
                       <div class="d-flex justify-content-between align-items-center mt-2">
                           <div class="cool-author">
-                              <img src="${
-                                element.creator.avatar
-                              }" alt="Author" class="author-avatar">
+                              <img src="${element.creator.avatar
+          }" alt="Author" class="author-avatar">
                               <div class="small">
-                                  <strong>${element.creator.firstName} ${
-                                    element.creator.lastName}</strong><br>
+                                  <strong>${element.creator.firstName} ${element.creator.lastName}</strong><br>
                                   ${fmDate(element.createdAt)}
                               </div>
                           </div>
