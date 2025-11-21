@@ -15,20 +15,12 @@ function delete_avatar(event) {
             'Authorization': `Bearer ${myToken}`
         }
     })
-        .then(res => res.json())
-        .then(data => {
-            if (data && (data.result === true || data.status === 'success' || data.message)) {
-                if (headerAvatar) headerAvatar.src = data.avatar;
-                if (pageAvatar) pageAvatar.src = data.avatar;
-                getProfile();
-                alert('Avatar deleted successfully');
-            } else {
-                console.error('Delete failed', data);
-                alert('Failed to delete avatar');
-            }
-        })
-        .catch(err => {
-            console.error('Delete error:', err);
-            alert('Error deleting avatar: ' + err.message);
-        });
-    }
+    .then(res => res.json())
+    .then(data => {
+        if (data.result === true) {
+            showToast("Avatar deleted successfully", "success");
+        } else {
+            showToast(data.message || 'Failed to delete avatar', "error");
+        }
+    });
+}

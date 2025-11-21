@@ -111,7 +111,6 @@ particlesJS("particles-js", {
 
     "retina_detect": true
 });
-
 var count_particles, stats, update;
 
 let stats = new Stats();
