@@ -116,6 +116,7 @@ document
     })
       .then((res) => res.json())
       .then((data) => {
+        showToast(data.message);
         category_tableBody.innerHTML = "";
         getAllCategory();
       });
@@ -137,8 +138,6 @@ function deleteCategory(id) {
         .then((res) => res.json())
         .then((data) => {
           showToast(data.message);
-          document.getElementById(`row-${id}`).remove;
-          category_tableBody.innerHTML = "";
           getAllCategory();
         });
       loading.style.display = "none";
