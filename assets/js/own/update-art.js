@@ -29,7 +29,7 @@ function getImage() {
     if (file.size > maxFile) {
       document.getElementById("errorImage").innerText =
         "PNG, JPG or WEBP (max. 2MB)";
-      showToast("Upload Image Faile!!");
+      showToast('Error', 'Upload Image Failed!', 'error');
       return;
     }
 
@@ -46,9 +46,9 @@ function getImage() {
       .then((res) => res.json())
       .then((data) => {
         if (data.result) {
-          showToast("Uploaded image Success!");
+          showToast('Success', 'Uploaded image successfully!', 'success');
         } else {
-          showToast("Uploaded image faile!");
+          showToast('Error', 'Uploaded image failed!', 'error');
         }
         loading.style.display = "none";
       });
@@ -199,7 +199,7 @@ function updateArt(event) {
     })
     .catch((err) => {
       loading.style.display = "none";
-      showToast("Failed to update article");
+      showToast('Error', 'Failed to update article', 'error');
     });
 }
 
@@ -271,7 +271,7 @@ function deleteThumbnail() {
   ) {
     return;
   }
-  
+
   loading.style.display = "flex";
 
   fetch(`${BASE_URL}/articles/${idArt}/thumbnail`, {
@@ -283,7 +283,7 @@ function deleteThumbnail() {
     .then((res) => res.json())
     .then((data) => {
       loading.style.display = "none";
-      showToast("Thumbnail deleted successfully!");
+      showToast('Success', 'Thumbnail deleted successfully!', 'success');
       console.log(data);
       // // Set default placeholder image
       const imgElement = document.getElementById("imgArt");
@@ -291,7 +291,7 @@ function deleteThumbnail() {
     })
     .catch((err) => {
       loading.style.display = "none";
-      showToast("Failed to delete thumbnail");
+      showToast('Error', 'Failed to delete thumbnail', 'error');
       console.error("Delete error:", err);
     });
 }

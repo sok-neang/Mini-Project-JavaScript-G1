@@ -33,10 +33,6 @@ function EditProfile(event) {
     return;
   }
 
-  const toastEl = document.getElementById("liveToast");
-  const toastBody = document.getElementById("toastBody");
-  const toastIcon = document.querySelector(".toast-icon");
-
   let data = {
     firstName: firstName,
     lastName: lastName,
@@ -54,14 +50,10 @@ function EditProfile(event) {
     .then((res) => res.json())
     .then((data) => {
       if (data.result == true) {
-        toastIcon.style.backgroundColor = "#28a745";
-        toastBody.innerHTML = "Update profile successfully";
-        if (toastEl) new bootstrap.Toast(toastEl).show();
+        showToast('Success', 'Update profile successfully', 'success');
         getProfile();
       } else {
-        toastIcon.style.backgroundColor = "#dc3545";
-        toastBody.innerHTML = data.message;
-        if (toastEl) new bootstrap.Toast(toastEl).show();
+        showToast('Error', data.message, 'error');
         getProfile();
       }
     });

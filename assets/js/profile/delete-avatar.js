@@ -15,13 +15,13 @@ function delete_avatar(event) {
             'Authorization': `Bearer ${myToken}`
         }
     })
-    .then(res => res.json())
-    .then(data => {
-        if (data.result === true) {
-            showToast("Avatar deleted successfully", "success");
-            getProfile();
-        } else {
-            showToast(data.message || 'Failed to delete avatar', "error");
-        }
-    });
+        .then(res => res.json())
+        .then(data => {
+            if (data.result === true) {
+                showToast("Success", "Avatar deleted successfully", "success");
+                getProfile();
+            } else {
+                showToast("Error", data.message || 'Failed to delete avatar', "error");
+            }
+        });
 }

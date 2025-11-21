@@ -19,7 +19,7 @@ function uploadAvatar() {
     })
         .then(res => res.json())
         .then(data => {
-            showToast("Avatar uploaded successfully", "success");
+            showToast("Success", "Avatar uploaded successfully", "success");
             getProfile();
         })
 }
