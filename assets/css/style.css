@@ -617,7 +617,7 @@ img {
 }
 
 /* content layout*/
-.table > :not(caption) > * > * {
+.table> :not(caption)>*>* {
   color: var(--text-color) !important;
 }
 
@@ -1003,7 +1003,8 @@ img {
 }
 
 .submenu-link.active {
-  background-color: linear-gradient(120deg, rgba(107, 72, 205, 0.708), rgba(183, 152, 255, 0.2));;
+  background-color: linear-gradient(120deg, rgba(107, 72, 205, 0.708), rgba(183, 152, 255, 0.2));
+  ;
   color: var(--primary-purple) !important;
   font-weight: 600;
 }
@@ -1250,14 +1251,14 @@ img {
 .scrollable-content {
   overflow-y: auto;
   overflow-x: hidden;
-  height: calc(100vh - 220px) ;
+  height: calc(100vh - 220px);
 }
 
 .table-category.scrollable-content,
 .table-own-art.scrollable-content {
   overflow-y: auto;
   overflow-x: hidden;
-  height: calc(100vh - 400px) ;
+  height: calc(100vh - 400px);
 }
 
 #all-article {
@@ -1723,6 +1724,7 @@ img {
   height: 100%;
   object-fit: cover;
 }
+
 /* Badge Custom */
 .badge.bg-primary-custom {
   background-color: var(--primary-purple) !important;
@@ -1850,7 +1852,7 @@ img {
   z-index: 1;
 }
 
-select >option:hover {
+select>option:hover {
   background-color: var(--bg-item-hover);
 }
 
@@ -2354,6 +2356,7 @@ select >option:hover {
 .editor-modern {
   height: 150px !important;
 }
+
 .editor-modern .ql-toolbar.ql-snow {
   border: 2px solid rgba(123, 87, 224, 0.15);
   border-radius: 12px 12px 0 0;

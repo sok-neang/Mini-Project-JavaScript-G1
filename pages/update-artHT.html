@@ -58,8 +58,8 @@
 
                                 <div class="mx-auto mb-3 border-3 border border-primary rounded-3 shadow overflow-hidden position-relative"
                                     style="width:220px; height:220px;">
-                                    <img id="imgArt" src=""
-                                        class="img-fluid w-100 h-100 object-fit-cover" alt="Article Image Preview">
+                                    <img id="imgArt" src="" class="img-fluid w-100 h-100 object-fit-cover"
+                                        alt="Article Image Preview">
 
                                     <div class="image-hover-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center flex-column"
                                         style="background: rgba(111, 66, 193, 0.85); opacity: 0; transition: opacity 0.3s;">
@@ -73,6 +73,14 @@
                                 </button>
                             </div>
                             <small class="text-muted d-block mt-2" id="errorImage"></small>
+
+                            <!-- Delete Thumbnail Button -->
+                            <div class="mt-3">
+                                <button type="button" class="btn btn-outline-danger" id="deleteThumbnailBtn"
+                                    onclick="deleteThumbnail()">
+                                    <i class="bi bi-trash3 me-2"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -120,8 +128,8 @@
                                     Article Content <span class="text-danger">*</span>
                                 </label>
                                 <small class="form-text text-muted mb-2 d-block" id="contentError"></small>
-                                <div id="editor-container" class="editor-modern flex-grow-1"
-                                    style="min-height: 350px;"></div>
+                                <div id="editor-container" class="editor-modern flex-grow-1" style="min-height: 350px;">
+                                </div>
                                 <textarea class="form-control form-control-modern d-none" id="articleContent" rows="3"
                                     placeholder="Write your article content here..."></textarea>
                             </div>

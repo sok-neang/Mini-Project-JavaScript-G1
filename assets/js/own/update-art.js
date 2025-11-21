@@ -23,11 +23,12 @@ function getImage() {
   if (file) {
     imgArtShow.src = URL.createObjectURL(file);
 
-    // -----> Validate Image Size 
-    let maxFile = 1.9*1024*1024;
-    document.getElementById('errorImage').innerText = '';
-    if(file.size > maxFile){
-      document.getElementById('errorImage').innerText = 'PNG, JPG or WEBP (max. 2MB)';
+    // -----> Validate Image Size
+    let maxFile = 1.9 * 1024 * 1024;
+    document.getElementById("errorImage").innerText = "";
+    if (file.size > maxFile) {
+      document.getElementById("errorImage").innerText =
+        "PNG, JPG or WEBP (max. 2MB)";
       showToast("Upload Image Faile!!");
       return;
     }
@@ -44,9 +45,9 @@ function getImage() {
     })
       .then((res) => res.json())
       .then((data) => {
-        if(data.result){
+        if (data.result) {
           showToast("Uploaded image Success!");
-        }else{
+        } else {
           showToast("Uploaded image faile!");
         }
         loading.style.display = "none";
@@ -261,25 +262,44 @@ window.updateArt = function (event) {
   }
 };
 
-// // Ensure loading overlay is hidden if there's an error
-// window.addEventListener("DOMContentLoaded", function () {
-//   // Set a timeout to hide loading if it takes too long
-//   setTimeout(function () {
-//     const loading = document.getElementById("loadingOverlay");
-//     if (loading && loading.style.display !== "none") {
-//       console.warn("Loading took too long, hiding overlay");
-//       loading.style.display = "none";
-//     }
-//   }, 5000);
-// });
+// Delete Thumbnail Function
+function deleteThumbnail() {
+  if (
+    !confirm(
+      "Are you sure you want to delete the thumbnail? This action cannot be undone."
+    )
+  ) {
+    return;
+  }
+  
+  loading.style.display = "flex";
 
-// // Catch any script errors and hide loading
-// window.addEventListener("error", function (e) {
-//   const loading = document.getElementById("loadingOverlay");
-//   if (loading) {
-//     loading.style.display = "none";
-//   }
-// });
+  fetch(`${BASE_URL}/articles/${idArt}/thumbnail`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${myToken}`,
+    },
+  })
+    .then((res) => res.json())
+    .then((data) => {
+      loading.style.display = "none";
+      showToast("Thumbnail deleted successfully!");
+      console.log(data);
+      // // Set default placeholder image
+      const imgElement = document.getElementById("imgArt");
+      imgElement.src = data.data.thumbnail;
+    })
+    .catch((err) => {
+      loading.style.display = "none";
+      showToast("Failed to delete thumbnail");
+      console.error("Delete error:", err);
+    });
+}
+
+// Trigger file input when clicking on image or button
+function triggerFileInput() {
+  document.getElementById("articleImage").click();
+}
 
 // -----> end quill block <-----
 // -----> start call all function <-----
