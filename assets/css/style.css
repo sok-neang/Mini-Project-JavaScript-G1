@@ -1245,6 +1245,13 @@ img {
   height: calc(100vh - 220px) ;
 }
 
+.table-category.scrollable-content,
+.table-own-art.scrollable-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: calc(100vh - 400px) ;
+}
+
 #all-article {
   width: 103%;
 }

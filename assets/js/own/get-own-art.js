@@ -1,5 +1,6 @@
 let tbArticle_body = document.getElementById("tbArticle-body");
 const loading = document.getElementById("loadingOverlay");
+let pageOwnArt = 1;
 
 function fmDate(createDate){
     let fmCreateDate = new Date(createDate);
@@ -8,7 +9,7 @@ function fmDate(createDate){
 
 function getAllArt() {
   loading.style.display = "flex";
-  fetch(`${BASE_URL}/articles/own?_page=1&_per_page=10`, {
+  fetch(`${BASE_URL}/articles/own?search=&_page=${pageOwnArt}&_per_page=10&sortBy=createdAt&sortDir=asc`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -78,6 +79,11 @@ if (articleSearchByOwn) {
         }
     });
   }));
+}
+
+function seeMoreBtnArt(){
+  pageOwnArt += 1;
+  getAllArt();
 }
 
 // -----> to update article page <-----

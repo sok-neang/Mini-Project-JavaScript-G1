@@ -63,6 +63,7 @@ function getAll_Article() {
 }
 getAll_Article();
 
+// -----> function to view detail article <-----
 function viewDetail(id) {
   sessionStorage.setItem("articleID", id);
   location.href = "detail-article.html";

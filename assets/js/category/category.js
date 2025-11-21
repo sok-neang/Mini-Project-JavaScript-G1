@@ -46,7 +46,6 @@ function getAllCategory() {
 function moreCateg(){
   // alert()
   pageCateg += 1;
-  console.log(pageCateg)
   getAllCategory();
 }
 getAllCategory();
@@ -66,7 +65,6 @@ saveCategoryBtn.addEventListener("click", function () {
   })
     .then((res) => res.json())
     .then((data) => {
-      console.log(data)
       if (data["result"] === false) {
         ShowError.innerHTML = `<span style="color: red ;">${data["message"]} Please input new!</span>`;
       } else {
