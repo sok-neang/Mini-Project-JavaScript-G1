@@ -33,17 +33,13 @@ function EditProfile(event) {
     return;
   }
 
-  const toastEl = document.getElementById("liveToast");
-  const toastBody = document.getElementById("toastBody");
-  const toastIcon = document.querySelector(".toast-icon");
-
   let data = {
     firstName: firstName,
     lastName: lastName,
     email: email,
   };
-
-  fetch(`http://blogs.csm.linkpc.net/api/v1/profile`, {
+  loading.style.display = "flex";
+  fetch(`${BASE_URL}/profile`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -54,14 +50,11 @@ function EditProfile(event) {
     .then((res) => res.json())
     .then((data) => {
       if (data.result == true) {
-        toastIcon.style.backgroundColor = "#28a745";
-        toastBody.innerHTML = "Update profile successfully";
-        if (toastEl) new bootstrap.Toast(toastEl).show();
+        showToast('Success', 'Update profile successfully', 'success');
+        loading.style.display = "flex";
         getProfile();
       } else {
-        toastIcon.style.backgroundColor = "#dc3545";
-        toastBody.innerHTML = data.message;
-        if (toastEl) new bootstrap.Toast(toastEl).show();
+        showToast('Error', data.message, 'error');
         getProfile();
       }
     });

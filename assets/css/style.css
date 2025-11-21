@@ -517,6 +517,7 @@ img {
   box-shadow: 0 0 15px #00ff99, 0 0 30px #00cc77;
 }
 
+.custom-toast.fail .toast-fail,
 .custom-toast.error .toast-fail {
   background: #ff3366;
   box-shadow: 0 0 15px #ff3366, 0 0 30px #cc0033;

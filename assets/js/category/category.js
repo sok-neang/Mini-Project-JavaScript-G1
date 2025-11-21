@@ -103,6 +103,17 @@ function editCategory(id) {
 document
   .getElementById("updateCategoryBtn")
   .addEventListener("click", function () {
+    if (editCategoryName.value == "") {
+      document.getElementById("errorEdCatag").innerText =
+        "Please Input Category!";
+      return;
+    } else {
+      // -----> to hide modal
+      const modal = bootstrap.Modal.getInstance(
+        document.getElementById("editCategoryModal")
+      );
+      modal.hide();
+    }
     loading.style.display = "flex";
     fetch(BASE_URL + `/categories/${category_id}`, {
       method: "PUT",
@@ -148,7 +159,7 @@ function deleteCategory(id) {
 
 function searchCateg() {
   let valueSearch = document.getElementById("categorySearch").value.trim();
-  category_tableBody.innerHTML = '';
+  category_tableBody.innerHTML = "";
   fetch(
     `${BASE_URL}/categories?_page=${pageCateg}&_per_page=10&sortBy=name&sortDir=DESC&search=${valueSearch}`
   )

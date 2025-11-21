@@ -9,7 +9,7 @@ function fmDate(createDate){
 
 function getAllArt() {
   loading.style.display = "flex";
-  fetch(`${BASE_URL}/articles/own?search=&_page=${pageOwnArt}&_per_page=10&sortBy=createdAt&sortDir=asc`, {
+  fetch(`${BASE_URL}/articles/own?search=&_page=${pageOwnArt}&_per_page=10&sortBy=createdAt&sortDir=desc`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",

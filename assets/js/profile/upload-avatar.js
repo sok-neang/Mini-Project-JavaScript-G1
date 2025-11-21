@@ -9,7 +9,7 @@ function uploadAvatar() {
 
     let formData = new FormData();
     formData.append('avatar', avatar);
-
+    loading.style.display = "flex";
     fetch('http://blogs.csm.linkpc.net/api/v1/profile/avatar', {
         method: 'POST',
         headers: {
@@ -19,7 +19,8 @@ function uploadAvatar() {
     })
         .then(res => res.json())
         .then(data => {
-            showToast("Avatar uploaded successfully", "success");
+            showToast("Success", "Avatar uploaded successfully", "success");
+            loading.style.display = "none";
             getProfile();
         })
 }

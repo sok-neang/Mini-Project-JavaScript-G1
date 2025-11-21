@@ -98,23 +98,22 @@ window.onload = function () {
           "Please Select Categoory!";
         validInput = false;
       }
-        // -----> Check if content is empty (removing HTML tags)
+      // -----> Check if content is empty (removing HTML tags)
       const tempDiv = document.createElement("div");
       tempDiv.innerHTML = content;
       const textContent = tempDiv.textContent || tempDiv.innerText || "";
 
-      if (textContent.trim().length <=1) {
+      if (textContent.trim().length <= 1) {
         document.getElementById('errorContent').innerText = 'Please Input Content!';
         validInput = false;
       }
-      if (!validInput){
-        showToast('Invalid Input!!!!.');
+      if (!validInput) {
+        showToast('Error', 'Invalid Input!!!!.', 'error');
         return
       }
-      
       // -----> end validate on input <-----
-      loading.style.display = "flex";
 
+      loading.style.display = "flex";
       // -----> Post acrtile fetch <-----
       fetch(`${BASE_URL}/articles`, {
         method: "POST",
@@ -128,7 +127,6 @@ window.onload = function () {
         .then((res) => res.json())
         .then(function (created) {
           var articleId = created.data.id;
-          showToast('Created New Article Succese!');
           // If image is uploaded, send it; otherwise skip
           if (image) {
             var formData = new FormData();
@@ -145,10 +143,14 @@ window.onload = function () {
         })
         .then((thumbnailResponse) => {
           loading.style.display = "none";
+          showToast('Created New Article Successfully!');
           form.reset();
           if (quill) quill.setContents([]);
           if (previewContainer) previewContainer.classList.add("d-none");
-          window.location.href = "all-articles.html";
+          // Delay redirect to show toast
+          setTimeout(() => {
+            window.location.href = "all-articles.html";
+          }, 1500);
         })
         .catch((err) => {
           loading.style.display = "none";
@@ -158,6 +160,7 @@ window.onload = function () {
             else if (err.message) msg = err.message;
             else if (err.errors) msg = Object.values(err.errors).join(", ");
           }
+          showToast('Error', msg, 'error');
         });
     };
   }

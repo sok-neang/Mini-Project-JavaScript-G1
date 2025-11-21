@@ -7,9 +7,12 @@ let imgs = document.querySelectorAll('.profile');
 let adnim_name = document.querySelectorAll('.name');
 let anim_email = document.getElementById('email');
 
+const loading = document.getElementById("loadingOverlay");
+
 
 function getProfile(){
-        fetch(`http://blogs.csm.linkpc.net/api/v1/auth/profile`, {
+    loading.style.display = "flex";
+        fetch(`${BASE_URL}/auth/profile`, {
     method: 'GET',
     headers: {
         'Authorization': `Bearer ${myToken}`
@@ -27,7 +30,7 @@ function getProfile(){
     document.getElementById('firstName').value = data.data.firstName;
     document.getElementById('lastName').value = data.data.lastName;
     document.getElementById('email').value = data.data.email;
-
+    loading.style.display = "none";
 })
 }
 
