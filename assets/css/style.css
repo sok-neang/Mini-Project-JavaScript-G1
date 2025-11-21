@@ -1250,6 +1250,12 @@ img {
   height: calc(100vh - 220px);
 }
 
+.detail-content.scrollable-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: calc(100vh - 250px);
+}
+
 .table-category.scrollable-content,
 .table-own-art.scrollable-content {
   overflow-y: auto;

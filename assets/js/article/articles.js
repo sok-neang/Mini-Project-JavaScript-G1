@@ -128,6 +128,7 @@ window.onload = function () {
         .then((res) => res.json())
         .then(function (created) {
           var articleId = created.data.id;
+          showToast('Created New Article Succese!');
           // If image is uploaded, send it; otherwise skip
           if (image) {
             var formData = new FormData();
@@ -144,7 +145,6 @@ window.onload = function () {
         })
         .then((thumbnailResponse) => {
           loading.style.display = "none";
-          showToast('Created New Article Succese!');
           form.reset();
           if (quill) quill.setContents([]);
           if (previewContainer) previewContainer.classList.add("d-none");

@@ -18,7 +18,7 @@ function article_Detail(){
                     <img src="${article.thumbnail}" class="img-fluid object-fit-cover rounded-3" 
                         alt="Article Thumbnail" height="400px" style="max-height: 400px; width: 100%;">
                     <div class="article-header">
-                        <h2 class="fw-bolder my-4">${article.title}</h2>
+                        <h2 class="fw-bolder my-4">Title : ${article.title}</h2>
                         
                         <div class="d-flex align-items-center justify-content-between small">
                             <div class="d-flex align-items-center gap-3">
@@ -31,7 +31,7 @@ function article_Detail(){
                         </div>
                     </div>
                     <div class="article-content fs-5 text-break">
-                        <p>${article.content}</p> 
+                        <p>Content : ${article.content}</p> 
                     </div>
                     <div class="mt-4 pt-3 border-top">
                         <span class="badge bg-primary-subtle text-primary-emphasis rounded-pill p-2">

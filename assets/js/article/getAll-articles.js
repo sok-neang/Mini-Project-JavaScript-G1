@@ -11,7 +11,7 @@ function fmDate(createDate) {
 function getAll_Article() {
   loading.style.display = "flex";
   fetch(
-    `${BASE_URL}/articles?search=&_page=${page}&_per_page=9&sortBy=content&sortDir=asc`,
+    `${BASE_URL}/articles?search=&_page=${page}&_per_page=9&sortBy=createdAt&sortDir=desc`,
     {
       method: "GET",
       headers: {
