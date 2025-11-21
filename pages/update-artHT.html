@@ -12,91 +12,132 @@
 
     <link rel="stylesheet" href="../assets/css/style.css">
 
-    <style>
-        /* Custom styling for centering and max-width */
-        .content-update {
-            max-width: 1000px;
-            /* Adjust as needed */
-            margin: auto;
-        }
-    </style>
+    <!-- Quill Editor CSS -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
 </head>
 
 <body>
 
-    <div class="content-update py-5 px-3 m-auto">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="fw-bold">
-                <i class="bi bi-pencil-square text-primary"></i> Update Article
-            </h2>
+    <div class="content-update py-5 px-3 m-auto page-content">
+        <!-- Page Header with Gradient -->
+        <div class="mb-4">
+            <div class="bg-gradient rounded-4 p-4 shadow-sm">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="icon-wrapper bg-white bg-opacity-25 rounded-circle p-3">
+                        <i class="bi bi-pencil-square fs-3 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="fw-bold text-white mb-1">Update Article</h2>
+                        <p class="text-white text-opacity-75 mb-0">Edit and update your article content</p>
+                    </div>
+                    <!-- to clear error cuz if don't have id="modeBtn" it's error null -->
+                    <button id="modeBtn" class="btn btn-secondary opacity-0"></button>
+                </div>
+            </div>
         </div>
 
-        <div class="row g-4">
+        <div class="row g-4 mx-0">
 
-            <div class="col-lg-4">
-                <div class="card border-0 shadow-sm rounded-4 p-3 h-100">
+            <!-- Image Upload Card -->
+            <div class="col-12 col-lg-4 px-0 pe-lg-2">
+                <div class="card border-0 shadow rounded-4 overflow-hidden h-100 image-card">
+                    <div class="card-header bg-gradient border-0 p-3">
+                        <h6 class="fw-semibold text-white mb-0 text-center">
+                            <i class="bi bi-image me-2"></i>Article Thumbnail
+                        </h6>
+                    </div>
                     <div class="card-body p-4 text-center">
-                        <div class="mb-4">
+                        <div class="mb-3">
                             <label class="form-label fw-semibold">Image <span class="text-danger">*</span></label>
 
                             <input type="file" class="form-control form-control-lg d-none" id="articleImage"
-                                onchange="getImage()" required>
+                                onchange="getImage()" accept="image/*" required>
 
-                            <div class="mt-3" onclick="triggerFileInput()" style="cursor: pointer;">
+                            <div class="mt-3 image-upload-container" onclick="triggerFileInput()"
+                                style="cursor: pointer;">
 
-                                <div class="mx-auto mb-3 border rounded-3 shadow-sm overflow-hidden position-relative"
-                                    style="width:200px; height:200px;">
-                                    <img id="imgArt" src="https://via.placeholder.com/200?text=Click+to+Upload"
+                                <div class="mx-auto mb-3 border-3 border border-primary rounded-3 shadow overflow-hidden position-relative"
+                                    style="width:220px; height:220px;">
+                                    <img id="imgArt" src=""
                                         class="img-fluid w-100 h-100 object-fit-cover" alt="Article Image Preview">
 
-                                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
-                                        style="background: rgba(0, 0, 0, 0.2); opacity: 0; transition: opacity 0.2s;">
-                                        <i class="bi bi-camera text-white h3"></i>
+                                    <div class="image-hover-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center flex-column"
+                                        style="background: rgba(111, 66, 193, 0.85); opacity: 0; transition: opacity 0.3s;">
+                                        <i class="bi bi-camera-fill text-white" style="font-size: 3rem;"></i>
+                                        <p class="text-white mt-2 mb-0 fw-semibold">Change Image</p>
                                     </div>
                                 </div>
 
-                                <button type="button" class="btn btn-primary btn-sm">
-                                    <i class="bi bi-upload me-1"></i> Change Image
+                                <button type="button" class="btn btn-change-image text-white px-4 py-2">
+                                    <i class="bi bi-upload me-2"></i> Choose New Image
                                 </button>
                             </div>
-
+                            <small class="text-muted d-block mt-2" id="errorImage"></small>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="col-lg-8">
-                <div class="card border-0 shadow-sm rounded-4 p-3">
-                    <div class="card-body p-4">
-                        <form onsubmit="updateArt(event)">
+            <!-- Form Card -->
+            <div class="col-12 col-lg-8 px-0 ps-lg-2">
+                <div class="card border-0 shadow rounded-4 overflow-hidden h-100 d-flex flex-column">
+                    <div class="card-header bg-gradient border-0 p-4">
+                        <h5 class="fw-semibold text-white mb-0">
+                            <i class="bi bi-file-earmark-text me-2"></i>Article Information
+                        </h5>
+                    </div>
+                    <div class="card-body p-4 flex-grow-1 overflow-auto">
+                        <form onsubmit="updateArt(event)" class="h-100 d-flex flex-column">
 
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control form-control-lg" id="articleTitle" required>
-                                <small class="text-muted">Main title of your article.</small>
+                            <!-- Title -->
+                            <div class="mb-3 form-group-modern">
+                                <label class="form-label fw-semibold d-flex align-items-center gap-2">
+                                    <i class="bi bi-type text-primary"></i>
+                                    Title <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control form-control-lg bg-transparent" id="articleTitle"
+                                    placeholder="Enter article title">
+                                <small class="text-muted mssTitle" id="titleError"></small>
                             </div>
 
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold">Category <span
-                                        class="text-danger">*</span></label>
-                                <select class="form-select form-select-lg" id="articleCategory" required>
-                                    <option value="" disabled selected id="checkGateg">Select a category...</option>
+                            <!-- Category -->
+                            <div class="mb-3 form-group-modern" style="animation-delay: 0.1s;">
+                                <label class="form-label fw-semibold d-flex align-items-center gap-2">
+                                    <i class="bi bi-folder text-primary"></i>
+                                    Category <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select form-select-lg" id="articleCategory">
+                                    <option value="" disabled selected id="checkGateg"></option>
                                 </select>
+                                <small class="text-muted" id="categError"></small>
                             </div>
 
-                            <div class="mb-4">
-                                <label class="form-label fw-semibold">Content <span class="text-danger">*</span></label>
-                                <textarea class="form-control" id="articleContent" rows="6" required></textarea>
+                            <!-- Content -->
+                            <div class="mb-3 form-group-modern flex-grow-1 d-flex flex-column"
+                                style="animation-delay: 0.2s;">
+                                <label class="form-label fw-semibold d-flex align-items-center gap-2">
+                                    <i class="bi bi-textarea-t text-primary"></i>
+                                    Article Content <span class="text-danger">*</span>
+                                </label>
+                                <small class="form-text text-muted mb-2 d-block" id="contentError"></small>
+                                <div id="editor-container" class="editor-modern flex-grow-1"
+                                    style="min-height: 350px;"></div>
+                                <textarea class="form-control form-control-modern d-none" id="articleContent" rows="3"
+                                    placeholder="Write your article content here..."></textarea>
                             </div>
 
-                            <hr>
-                            <div class="d-flex justify-content-end gap-2">
-                                <a href="all-articles.html" class="btn btn-outline-secondary px-4">
-                                    Back
+                            <!-- Divider -->
+                            <hr class="my-3" style="border-color: rgba(123, 87, 224, 0.15);">
+
+                            <!-- Action Buttons -->
+                            <div
+                                class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 mt-auto">
+                                <a href="all-articles.html" class="btn btn-outline-secondary px-4 py-2 w-100 w-sm-auto">
+                                    <i class="bi bi-arrow-left me-2"></i>Back to Articles
                                 </a>
-                                <button type="submit" class="btn btn-primary px-4" id="btnUpdate"
-                                    style="background-color:#6f42c1; border-color:#6f42c1;">
-                                    <i class="bi bi-save me-1"></i> Update Article
+                                <button type="submit" class="btn btn-primary px-5 py-2 w-100 w-sm-auto" id="btnUpdate"
+                                    style="background: linear-gradient(135deg, #6f42c1, #9d6dd9); border: none;">
+                                    <i class="bi bi-save me-2"></i>Update Article
                                 </button>
                             </div>
 
@@ -119,6 +160,9 @@
             </div>
         </div>
     </section>
+
+    <!-- Quill Editor JS -->
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
     <script src="../assets/js/own/update-art.js"></script>
     <script src="../assets/vendor/toast.js"></script>
     <script src="../assets/vendor/dark-mode.js"></script>

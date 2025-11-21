@@ -1,5 +1,6 @@
 let tbArticle_body = document.getElementById("tbArticle-body");
 const loading = document.getElementById("loadingOverlay");
+let pageOwnArt = 1;
 
 function fmDate(createDate){
     let fmCreateDate = new Date(createDate);
@@ -8,7 +9,7 @@ function fmDate(createDate){
 
 function getAllArt() {
   loading.style.display = "flex";
-  fetch(`${BASE_URL}/articles/own`, {
+  fetch(`${BASE_URL}/articles/own?search=&_page=${pageOwnArt}&_per_page=10&sortBy=createdAt&sortDir=asc`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -18,9 +19,10 @@ function getAllArt() {
     .then((res) => res.json())
     .then((data) => {
       let itemsArt = data.data.items;
+      tbArticle_body.innerHTML = ""; // clear row
       itemsArt.forEach((element) => {
         tbArticle_body.innerHTML += `
-            <tr>
+            <tr id="row-${element.id}">
                 <td>
                     <div class="article-thumbnail">
                         <img src="${element.thumbnail}" alt="Thumbnail"
@@ -50,15 +52,10 @@ function getAllArt() {
             </tr>
         `;
       });
-      loading.style.display = "none";
+      loading.style.display = "none"; 
     })
 }
 getAllArt();
-
-function updateArt(idArt){
-  localStorage.setItem('idArt', idArt);
-  location.href = 'update-artHT.html';
-}
 
 // remove style from bntDelete cuz it's have error when we click btn close in modal 
 document.getElementById('btnClose').onclick = () => {
@@ -74,7 +71,6 @@ if (articleSearchByOwn) {
     let visibleCount = 0;
     tableRows.forEach(row => {
         const categoryName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
-
         if (categoryName.includes(searchTerm)) {
             row.style.display = '';
             visibleCount++;
@@ -83,4 +79,15 @@ if (articleSearchByOwn) {
         }
     });
   }));
+}
+
+function seeMoreBtnArt(){
+  pageOwnArt += 1;
+  getAllArt();
+}
+
+// -----> to update article page <-----
+function updateArt(idArt){
+  localStorage.setItem('idArt', idArt);
+  location.href = 'update-artHT.html';
 }

@@ -1,6 +1,5 @@
 const myToken = localStorage.getItem('token');
 const BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
-
 // -----> Profile Info in home page <-----
 let imgs = document.querySelectorAll('.profile');
 let adnim_name = document.querySelectorAll('.name');

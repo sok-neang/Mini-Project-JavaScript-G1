@@ -29,7 +29,6 @@ function getProfile(){
     document.getElementById('email').value = data.data.email;
 
 })
-console.log(Location)   
 }
 
 getProfile();

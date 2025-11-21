@@ -1,7 +1,4 @@
 // Get creator id from sessionStorage when page loads
-const BASE_URL = 'http://blogs.csm.linkpc.net/api/v1';
-const myToken = localStorage.getItem('token');
-
 function get_creator(){
     const creatorId = sessionStorage.getItem('creatorID');
     const articleID = sessionStorage.getItem('articleID');
