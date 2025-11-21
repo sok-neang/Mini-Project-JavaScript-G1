@@ -19,6 +19,7 @@ function delete_avatar(event) {
     .then(data => {
         if (data.result === true) {
             showToast("Avatar deleted successfully", "success");
+            getProfile();
         } else {
             showToast(data.message || 'Failed to delete avatar', "error");
         }
