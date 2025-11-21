@@ -261,25 +261,25 @@ window.updateArt = function (event) {
   }
 };
 
-// Ensure loading overlay is hidden if there's an error
-window.addEventListener("DOMContentLoaded", function () {
-  // Set a timeout to hide loading if it takes too long
-  setTimeout(function () {
-    const loading = document.getElementById("loadingOverlay");
-    if (loading && loading.style.display !== "none") {
-      console.warn("Loading took too long, hiding overlay");
-      loading.style.display = "none";
-    }
-  }, 5000);
-});
+// // Ensure loading overlay is hidden if there's an error
+// window.addEventListener("DOMContentLoaded", function () {
+//   // Set a timeout to hide loading if it takes too long
+//   setTimeout(function () {
+//     const loading = document.getElementById("loadingOverlay");
+//     if (loading && loading.style.display !== "none") {
+//       console.warn("Loading took too long, hiding overlay");
+//       loading.style.display = "none";
+//     }
+//   }, 5000);
+// });
 
-// Catch any script errors and hide loading
-window.addEventListener("error", function (e) {
-  const loading = document.getElementById("loadingOverlay");
-  if (loading) {
-    loading.style.display = "none";
-  }
-});
+// // Catch any script errors and hide loading
+// window.addEventListener("error", function (e) {
+//   const loading = document.getElementById("loadingOverlay");
+//   if (loading) {
+//     loading.style.display = "none";
+//   }
+// });
 
 // -----> end quill block <-----
 // -----> start call all function <-----

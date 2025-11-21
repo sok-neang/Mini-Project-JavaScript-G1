@@ -1,5 +1,7 @@
 let all_articles = document.getElementById("all-article");
 let page = 1;
+const loading = document.getElementById("loadingOverlay");
+
 
 function fmDate(createDate) {
   let fmCreateDate = new Date(createDate);
@@ -7,6 +9,7 @@ function fmDate(createDate) {
 }
 
 function getAll_Article() {
+  loading.style.display = "flex";
   fetch(
     `${BASE_URL}/articles?search=&_page=${page}&_per_page=9&sortBy=content&sortDir=asc`,
     {
@@ -60,6 +63,7 @@ function getAll_Article() {
         `;
       });
     });
+    loading.style.display = "none";
 }
 getAll_Article();
 
@@ -88,6 +92,7 @@ function searchArticles() {
   const searchInput = document.getElementById("search-input").value;
   all_articles.innerHTML = "";
   page = 1;
+  console.log(searchInput);
   fetch(`${BASE_URL}/articles?search=${encodeURIComponent(searchInput)}&_page=${page}&_per_page=9&sortBy=content&sortDir=asc`,
     {
       method: "GET",

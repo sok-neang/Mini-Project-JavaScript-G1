@@ -85,6 +85,10 @@ window.onload = function () {
 
       // -----> Start validate on input <-----
       let validInput = true;
+      // -----> clear error
+      document.getElementById("errorTitle").innerText = '';
+      document.getElementById("errorCatagory").innerText = '';
+      document.getElementById('errorContent').innerText = '';
       if (!title) {
         document.getElementById("errorTitle").innerText = "Please Input Title!";
         validInput = false;
@@ -94,29 +98,21 @@ window.onload = function () {
           "Please Select Categoory!";
         validInput = false;
       }
-      if (!image) {
-        document.getElementById("errorImage").innerText =
-          "Please Choese Image!";
-        validInput = false;
-      }
-      console.log(content);
-      if (!content) {
-        document.getElementById("errorContent").innerText =
-          "Please Input Content!";
-        validInput = false;
-      }
-      if (!validInput) return;
-      // -----> end validate on input <-----
-
-      // Check if content is empty (removing HTML tags)
+        // -----> Check if content is empty (removing HTML tags)
       const tempDiv = document.createElement("div");
       tempDiv.innerHTML = content;
       const textContent = tempDiv.textContent || tempDiv.innerText || "";
 
-      if (textContent.trim().length < 10) {
-        showToast("Error", "Content must be at least 10 characters", "error");
-        return;
+      if (textContent.trim().length <=1) {
+        document.getElementById('errorContent').innerText = 'Please Input Content!';
+        validInput = false;
       }
+      if (!validInput){
+        showToast('Invalid Input!!!!.');
+        return
+      }
+      
+      // -----> end validate on input <-----
       loading.style.display = "flex";
 
       // -----> Post acrtile fetch <-----

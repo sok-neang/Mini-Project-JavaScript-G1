@@ -13,13 +13,13 @@ let pageCateg = 1;
 function getAllCategory() {
   loading.style.display = "flex";
   fetch(
-     `${BASE_URL}/categories?_page=${pageCateg}&_per_page=10&sortBy=createdAt&sortDir=DESC`
+    `${BASE_URL}/categories?_page=${pageCateg}&_per_page=10&sortBy=createdAt&sortDir=DESC`
   )
     .then((res) => res.json())
     .then((data) => {
       loading.style.display = "none";
       let category = data.data.items;
-      
+
       category.forEach((el) => {
         category_tableBody.innerHTML += `<tr data-category="${el.name}" id="row-${el.id}">
                 <td class="fw-medium">${el.name}</td>
@@ -43,14 +43,14 @@ function getAllCategory() {
     });
 }
 // -----> see more category <-----
-function moreCateg(){
+function moreCateg() {
   // alert()
   pageCateg += 1;
   getAllCategory();
 }
 getAllCategory();
 
-// ----->
+// -----> create new article <-----
 saveCategoryBtn.addEventListener("click", function () {
   loading.style.display = "flex";
   fetch(BASE_URL + "/categories", {
@@ -76,8 +76,8 @@ saveCategoryBtn.addEventListener("click", function () {
           document.getElementById("createCategoryModal")
         );
         modal.hide();
-
         showToast(data.message);
+        category_tableBody.innerHTML = "";
         getAllCategory();
       }
       loading.style.display = "none";
@@ -123,11 +123,11 @@ document
   });
 
 // -----> Delete Category <-----
-// let myModal = new bootstrap.Modal(document.getElementById('deleteCategoryModal'));
 function deleteCategory(id) {
   document
     .getElementById("deleteCategoryBtn")
     .addEventListener("click", function () {
+      loading.style.display = "flex";
       fetch(BASE_URL + `/categories/${id}`, {
         method: "DELETE",
         headers: {
@@ -141,38 +141,40 @@ function deleteCategory(id) {
           category_tableBody.innerHTML = "";
           getAllCategory();
         });
+      loading.style.display = "none";
     });
 }
 
-// Sidebar Dropdown Toggle
-const myArticlesDropdown = document.getElementById("myArticlesDropdown");
-if (myArticlesDropdown) {
-  myArticlesDropdown.addEventListener("click", function (e) {
-    e.preventDefault();
-    const parentLi = this.closest(".menu-item-dropdown");
-    parentLi.classList.toggle("open");
-  });
-}
+// -----> search category <-----
 
-// Search functionality
-const categorySearch = document.getElementById("categorySearch");
-if (categorySearch) {
-  categorySearch.addEventListener("input", function (e) {
-    const searchTerm = e.target.value.toLowerCase();
-    const tableRows = document.querySelectorAll(".category-table tbody tr");
-    let visibleCount = 0;
-
-    tableRows.forEach((row) => {
-      const categoryName = row
-        .querySelector("td:first-child")
-        .textContent.toLowerCase();
-
-      if (categoryName.includes(searchTerm)) {
-        row.style.display = "";
-        visibleCount++;
-      } else {
-        row.style.display = "none";
-      }
+function searchCateg() {
+  let valueSearch = document.getElementById("categorySearch").value.trim();
+  category_tableBody.innerHTML = '';
+  fetch(
+    `${BASE_URL}/categories?_page=${pageCateg}&_per_page=10&sortBy=name&sortDir=DESC&search=${valueSearch}`
+  )
+    .then((res) => res.json())
+    .then((data) => {
+      let category = data.data.items;
+      category.forEach((el) => {
+        category_tableBody.innerHTML += `<tr data-category="${el.name}" id="row-${el.id}">
+                <td class="fw-medium">${el.name}</td>
+                <td>
+                    <div class="action-buttons">
+                        <button data-bs-target="#editCategoryModal" data-bs-toggle="modal"
+                            class="btn btn-sm btn-outline-primary edit-category-btn"
+                            title="Edit" data-name="${el.name}" onclick="editCategory(${el.id})">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button
+                            data-bs-toggle="modal" data-bs-target="#deleteCategoryModal"
+                            class="btn btn-sm btn-outline-danger delete-category-btn"
+                            title="Delete" onclick="deleteCategory(${el.id})">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>`;
+      });
     });
-  });
 }

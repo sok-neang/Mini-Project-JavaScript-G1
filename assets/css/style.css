@@ -718,6 +718,14 @@ img {
   color: var(--text-medium);
 }
 
+.modal .form-control-custom {
+  border-color: var(--active-purple) !important;
+}
+
+.modal .form-control-custom::placeholder {
+  color: var(--text-color);
+}
+
 .article-card {
   border: 1px solid rgba(123, 87, 224, 0.12);
   border-radius: 16px;
